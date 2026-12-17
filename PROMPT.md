@@ -12,3 +12,5 @@ Write exactly these six HTML files in the current folder. Each holds one inline 
 Get proportions right: five fingers with correct joint counts and lengths, a thumb that attaches correctly, eyes at mid-head, ears between brow and nose lines. Use shading (gradients) for form.
 
 Write and edit files only in this folder. Do not commit, do not touch anything outside it. When done, reply with one line per file.
+
+Sign every drawing: in the bottom-right corner of each SVG, as an SVG <text> element, write "DATE · MODEL · EFFORT" with the values below.
