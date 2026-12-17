@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>face-profile · js</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #17141c; display: flex; align-items: center; justify-content: center; }
+  svg { width: min(94vmin, 640px); height: auto; border-radius: 10px; box-shadow: 0 14px 44px rgba(0,0,0,.55); }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'Realistic adult human face, side profile');
+
+  function el(name, attrs, parent) {
+    var n = document.createElementNS(NS, name);
+    if (attrs) { for (var k in attrs) { n.setAttribute(k, attrs[k]); } }
+    if (parent) { parent.appendChild(n); }
+    return n;
+  }
+
+  el('title', null, svg).textContent = 'face-profile · js'; var defs = el('defs', null, svg);
+  function grad(id, kind, attrs, stops) {
+    var g = el(kind + 'Gradient', null, defs);
+    g.setAttribute('id', id);
+    for (var k in attrs) { g.setAttribute(k, attrs[k]); }
+    for (var i = 0; i < stops.length; i++) {
+      el('stop', { offset: stops[i][0], 'stop-color': stops[i][1], 'stop-opacity': stops[i][2] }, g);
+    }
+    return 'url(#' + id + ')';
+  }
+
+  var bg = grad('bg', 'radial', { cx: '50%', cy: '36%', r: '80%' }, [['0%', '#4b4454', '1'], ['100%', '#1e1b25', '1']]);
+  var halo = grad('halo', 'radial', { cx: '50%', cy: '50%', r: '50%' }, [['0%', '#6a6176', '0.55'], ['100%', '#6a6176', '0']]);
+  var face = grad('face', 'radial', { cx: '42%', cy: '30%', r: '78%' }, [['0%', '#f4d2ab', '1'], ['42%', '#eabd93', '1'], ['76%', '#d89f6d', '1'], ['100%', '#c68c5a', '1']]);
+  var neck = grad('neck', 'linear', { x1: '0', y1: '0', x2: '0', y2: '1' }, [['0%', '#dfa873', '1'], ['60%', '#c68c5a', '1'], ['100%', '#a5713f', '1']]);
+  var hair = grad('hair', 'linear', { x1: '0', y1: '0', x2: '0', y2: '1' }, [['0%', '#503a2c', '1'], ['55%', '#38271c', '1'], ['100%', '#241811', '1']]);
+  var blush = grad('blush', 'radial', { cx: '50%', cy: '50%', r: '50%' }, [['0%', '#dd8f66', '0.5'], ['100%', '#dd8f66', '0']]);
+  var shirt = grad('shirt', 'linear', { x1: '0', y1: '0', x2: '0', y2: '1' }, [['0%', '#414b5a', '1'], ['100%', '#212833', '1']]);
+  var iris = grad('iris', 'linear', { x1: '0', y1: '0', x2: '0', y2: '1' }, [['0%', '#75946a', '1'], ['100%', '#3c5233', '1']]);
+
+  el('rect', { width: '512', height: '512', fill: bg }, svg);
+  el('circle', { cx: '256', cy: '270', r: '220', fill: halo }, svg);
+
+  el('path', { d: 'M252,422 L252,470 Q300,486 356,470 L360,416 Q306,434 252,422 Z', fill: neck }, svg);
+  el('path', { d: 'M216,424 Q280,450 352,420 Q286,444 216,424 Z', fill: '#a06b3e', opacity: '0.55' }, svg);
+  el('path', { d: 'M252,438 L258,466 Q270,474 284,468 L282,442 Q266,456 252,438 Z', fill: '#a06b3e', opacity: '0.3' }, svg);
+  el('path', { d: 'M0,512 L0,442 Q140,410 256,430 Q390,412 512,446 L512,512 Z', fill: shirt }, svg);
+  el('path', { d: 'M246,432 Q300,452 356,430 Q300,462 246,432 Z', fill: '#2a3340' }, svg);
+
+  el('path', { d: 'M246,62 C320,56 386,82 410,134 C430,182 432,242 414,294 C398,342 370,372 336,386 C322,393 306,396 294,396 C282,396 270,404 256,414 C242,424 226,428 212,428 C198,428 188,426 180,420 C170,413 166,404 162,396 C160,390 156,384 152,378 C149,372 148,367 150,362 C152,357 150,352 147,347 C144,342 144,336 149,332 C155,328 157,325 155,320 C143,318 134,313 129,306 C124,299 124,291 131,284 C137,278 143,274 149,270 C159,264 165,256 169,248 C173,240 176,232 178,224 C180,216 182,205 184,193 C188,171 194,147 204,125 C210,113 216,101 224,91 C232,81 238,70 246,62 Z', fill: face }, svg);
+
+  var ear = el('g', { transform: 'rotate(-6 326 286)' }, svg);
+  el('ellipse', { cx: '326', cy: '286', rx: '22', ry: '44', fill: '#dca573' }, ear);
+  el('path', { d: 'M326,268 C318,280 316,296 320,308 C324,318 330,320 334,315 C330,306 328,292 332,280 C334,271 331,266 326,268 Z', fill: '#b07d4d', opacity: '0.85' }, ear);
+  el('path', { d: 'M328,244 C314,264 308,292 314,320 C318,338 328,348 338,348', fill: 'none', stroke: '#b07d4d', 'stroke-width': '3', 'stroke-linecap': 'round', opacity: '0.8' }, ear);
+
+  el('path', { d: 'M176,242 Q184,256 190,266 Q194,272 198,274 Q191,276 186,268 Q179,256 174,246 Z', fill: '#cf9664', opacity: '0.5' }, svg);
+  el('path', { d: 'M186,251 Q204,242 222,249 Q206,258 186,251 Z', fill: '#f3ebe0' }, svg);
+  el('circle', { cx: '206', cy: '249', r: '8', fill: iris }, svg);
+  el('circle', { cx: '206', cy: '249', r: '8', fill: 'none', stroke: '#2e4a2a', 'stroke-width': '1.8' }, svg);
+  el('circle', { cx: '207', cy: '249.5', r: '3.8', fill: '#1d130c' }, svg);
+  el('circle', { cx: '203.5', cy: '246', r: '2', fill: '#ffffff', opacity: '0.9' }, svg);
+  el('path', { d: 'M184,250 Q204,240 224,249', fill: 'none', stroke: '#5a3c26', 'stroke-width': '4', 'stroke-linecap': 'round' }, svg);
+  el('path', { d: 'M186,242 Q204,233 220,241', fill: 'none', stroke: '#a5713f', 'stroke-width': '1.8', opacity: '0.5' }, svg);
+  el('path', { d: 'M188,254 Q204,260 220,255', fill: 'none', stroke: '#a5713f', 'stroke-width': '1.5', opacity: '0.5' }, svg);
+  el('path', { d: 'M187,250 L181,247 M187,250 L182,251.5', fill: 'none', stroke: '#2b1a0f', 'stroke-width': '2', 'stroke-linecap': 'round' }, svg);
+
+  el('path', { d: 'M178,230 Q194,224 214,226', fill: 'none', stroke: '#2e2015', 'stroke-width': '7', 'stroke-linecap': 'round' }, svg);
+  el('path', { d: 'M178,230 Q186,226 196,225', fill: 'none', stroke: '#2e2015', 'stroke-width': '8.5', 'stroke-linecap': 'round' }, svg);
+
+  el('path', { d: 'M174,246 C170,260 164,280 154,296 C146,308 138,316 132,320', fill: 'none', stroke: '#b07d4d', 'stroke-width': '3', opacity: '0.6' }, svg);
+  el('path', { d: 'M140,330 Q148,336 158,336 Q150,342 142,341 Q136,336 140,330 Z', fill: '#7f4f2c', opacity: '0.9' }, svg);
+  el('path', { d: 'M140,328 Q154,338 170,338 Q154,346 140,328 Z', fill: '#a5713f', opacity: '0.4' }, svg);
+  el('path', { d: 'M150,290 C144,296 140,304 137,312', fill: 'none', stroke: '#f9e6c6', 'stroke-width': '3.5', opacity: '0.5', 'stroke-linecap': 'round' }, svg);
+
+  el('ellipse', { cx: '196', cy: '300', rx: '20', ry: '13', fill: blush }, svg);
+  el('path', { d: 'M186,286 Q196,296 202,310 Q194,306 188,296 Z', fill: '#c68c5a', opacity: '0.35' }, svg);
+  el('path', { d: 'M186,368 Q208,396 238,412 Q218,420 194,404 Z', fill: '#c68c5a', opacity: '0.4' }, svg);
+
+  el('path', { d: 'M145,346 Q153,340 159,350 Q156,356 152,359 Q147,354 145,346 Z', fill: '#b1715a' }, svg);
+  el('path', { d: 'M147,361 Q154,355 160,365 Q157,372 152,374 Q146,369 147,361 Z', fill: '#c07f66' }, svg);
+  el('path', { d: 'M147,355 Q153,360 160,358', fill: 'none', stroke: '#7c3f2f', 'stroke-width': '2.4', 'stroke-linecap': 'round' }, svg);
+  el('path', { d: 'M148,363 Q152,367 156,366', fill: 'none', stroke: '#eec39b', 'stroke-width': '1.5', opacity: '0.5' }, svg);
+  el('path', { d: 'M158,336 Q156,352 150,364', fill: 'none', stroke: '#b07d4d', 'stroke-width': '2.2', opacity: '0.4' }, svg);
+  el('path', { d: 'M164,398 Q180,406 198,406', fill: 'none', stroke: '#b07d4d', 'stroke-width': '2', opacity: '0.45' }, svg);
+
+  el('path', { d: 'M148,366 Q170,392 204,406 Q228,414 254,416 Q228,424 198,422 Q166,416 146,398 Q134,380 148,366 Z', fill: '#5c4a3a', opacity: '0.15' }, svg);
+
+  el('path', { d: 'M232,100 C236,60 300,44 366,62 C418,78 444,116 444,166 C444,218 430,266 408,298 C390,324 366,340 342,348 C334,351 326,351 320,349 C334,342 342,332 344,320 C352,328 364,331 374,326 C382,321 386,312 388,304 C398,266 400,220 394,180 C386,132 356,100 318,88 C288,78 260,82 240,98 C236,92 236,84 240,76 C246,66 256,62 268,62 C260,56 250,58 242,64 C234,70 230,80 232,88 C236,84 242,82 248,86 C244,94 234,100 232,100 Z', fill: hair }, svg);
+  el('path', { d: 'M224,102 C214,110 208,122 206,136 C204,148 204,160 206,172 C202,170 198,170 196,174 C194,178 194,184 198,188 C194,194 192,204 194,214 C186,206 180,202 176,202 C174,214 174,226 176,238 C168,230 164,224 162,218 C160,230 160,242 162,252 C154,244 150,238 148,232 C148,244 150,256 154,266 C148,260 146,252 146,244 C148,258 154,270 162,280 C156,278 152,274 148,268 C152,282 160,292 170,298 C164,298 160,296 156,292 C162,304 172,312 184,316 C178,318 172,316 166,312 C174,326 188,334 202,336 C208,338 212,338 216,336 C208,342 202,350 200,360 C188,338 184,316 188,294 C192,268 200,244 212,222 C220,206 224,190 224,174 C224,150 226,128 230,108 Z', fill: hair }, svg);
+  el('path', { d: 'M250,78 C286,68 330,74 372,94', fill: 'none', stroke: '#241811', 'stroke-width': '2', opacity: '0.5' }, svg);
+  el('path', { d: 'M404,138 C424,174 432,218 426,260', fill: 'none', stroke: '#241811', 'stroke-width': '2', opacity: '0.45' }, svg);
+  el('path', { d: 'M210,138 C206,158 204,180 204,202', fill: 'none', stroke: '#241811', 'stroke-width': '1.8', opacity: '0.4' }, svg);
+  el('path', { d: 'M196,238 C190,256 188,276 190,296', fill: 'none', stroke: '#241811', 'stroke-width': '1.8', opacity: '0.35' }, svg);
+
+  el('text', { x: '500', y: '500', 'font-family': 'ui-monospace, Menlo, Consolas, monospace', 'font-size': '11', fill: '#8d8596', 'text-anchor': 'end' }, svg).textContent = '2026-12-17 · opencode-go/deepseek-v4-pro · max';
+
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hands and faces test bench</title>
+<meta name="claude:search" content="A test bench comparing how four open-weight AI models draw human faces and hands. Each model drew six views, three of a face and three of a hand, once as hand-written SVG and once as SVG built by JavaScript. The page shows every drawing in a grid, one band per model.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mint:#b8f5d0;--line:light-dark(#ddd,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--mint);color:#111;padding:32px 16px}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px;font-weight:700}
+header p{margin:0;max-width:70ch}
+main{padding:0 16px 48px}
+section{border-top:1px solid var(--line);padding-top:24px;margin-top:32px}
+h2{font-size:24px;margin:0 0 4px}
+h3{font-size:16px;margin:16px 0 8px;font-weight:600}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+figure{margin:0}
+.box{display:block;aspect-ratio:1;position:relative;overflow:hidden;background:light-dark(#f4f4f4,#1a1a1a);border-radius:6px}
+.box img,.box iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+.box iframe{width:512px;height:512px;transform-origin:0 0}
+.miss{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.6}
+figcaption{font-size:13px;margin-top:4px}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Which open model draws hands and faces best?</h1>
+<p>Four open-weight models on the same prompt, at maximum thinking effort: three views of a face and three of a hand, each drawn once as hand-written SVG and once as SVG built by plain JavaScript. Click a drawing to open it alone.</p>
+</div></header>
+<main id="bench"></main>
+<script>
+{
+const MODELS=['deepseek-v4-pro','glm-5.4','kimi-k3.1-pro','minimax-m4'];
+const VIEWS=['face-front','face-three-quarter','face-profile','hand-palm','hand-back','hand-side'];
+const KINDS=[{k:'svg',label:'Hand-written SVG',ext:'svg'},{k:'js',label:'SVG built by JavaScript',ext:'html'}];
+const path=(m,k,v)=>`${m}/${k.k}/${v}.${k.ext}`;
+const tile=(m,k,v)=>`<figure><a class="box" href="${path(m,k,v)}" data-p="${path(m,k,v)}" data-k="${k.k}"></a><figcaption>${v.replace(/-/g,' ')}</figcaption></figure>`;
+document.getElementById('bench').innerHTML=MODELS.map(m=>`<section id="${m.replace(/\./g,'-')}"><h2>${m}</h2>`+
+  KINDS.map(k=>`<h3>${k.label}</h3><div class="row">${VIEWS.map(v=>tile(m,k,v)).join('')}</div>`).join('')+`</section>`).join('');
+const found={};
+const fill=async a=>{
+  const p=a.dataset.p;let ok=false;
+  try{ok=(await fetch(p,{method:'HEAD'})).ok}catch(e){}
+  found[p]=ok;
+  if(!ok){a.innerHTML='<span class="miss">not drawn</span>';a.removeAttribute('href');return}
+  if(a.dataset.k==='svg'){const i=new Image();i.alt=p;i.src=p;a.append(i)}
+  else{const f=document.createElement('iframe');f.src=p;f.title=p;f.tabIndex=-1;f.style.pointerEvents='none';a.append(f);
+    const fit=()=>f.style.transform=`scale(${a.clientWidth/512})`;new ResizeObserver(fit).observe(a);fit()}
+};
+const all=[...document.querySelectorAll('.box')];
+const ready=Promise.all(all.map(fill));
+const mc=navigator.modelContext||document.modelContext;
+if(mc?.registerTool){
+  mc.registerTool({name:'describe',description:'Says what this test bench shows: the models, the views and which drawings exist.',
+    inputSchema:{type:'object',properties:{}},
+    async execute(){await ready;return{content:[{type:'text',text:JSON.stringify({models:MODELS,views:VIEWS,kinds:KINDS.map(k=>k.k),drawings:found})}]}}});
+  mc.registerTool({name:'show_model',description:'Scrolls the page to one model\'s drawings.',
+    inputSchema:{type:'object',properties:{model:{type:'string',enum:MODELS}},required:['model']},
+    async execute({model}){const s=document.getElementById(model.replace(/\./g,'-'));s?.scrollIntoView();return{content:[{type:'text',text:JSON.stringify({shown:!!s})}]}}});
+}
+}
+</script>
+</body>
+</html>

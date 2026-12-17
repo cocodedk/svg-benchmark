@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hand Palm — JavaScript SVG</title>
+  <style>
+    html, body { margin: 0; min-height: 100%; background: #e3ded7; }
+    body { min-height: 100vh; display: grid; place-items: center; }
+    svg { display: block; width: 512px; height: 512px; max-width: 100%; max-height: 100vh; }
+  </style>
+</head>
+<body>
+<script>
+'use strict';
+const NS = 'http://www.w3.org/2000/svg';
+const drawing = [
+  "svg",
+  {
+    "xmlns": "http://www.w3.org/2000/svg",
+    "width": "512",
+    "height": "512",
+    "viewBox": "0 0 512 512",
+    "role": "img",
+    "aria-labelledby": "title desc"
+  },
+  [
+    "title",
+    {
+      "id": "title"
+    },
+    "Adult right hand, palm view"
+  ],
+  [
+    "desc",
+    {
+      "id": "desc"
+    },
+    "A right hand with the palm forward and fingers slightly spread, showing anatomical palm pads, joint creases, and natural proportions."
+  ],
+  [
+    "defs",
+    {},
+    [
+      "radialGradient",
+      {
+        "id": "bg",
+        "cx": "42%",
+        "cy": "35%",
+        "r": "75%"
+      },
+      [
+        "stop",
+        {
+          "stop-color": "#f5f1eb"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": "1",
+          "stop-color": "#d5d0c9"
+        }
+      ]
+    ],
+    [
+      "linearGradient",
+      {
+        "id": "skin",
+        "x1": ".05",
+        "y1": ".12",
+        "x2": ".95",
+        "y2": ".8"
+      },
+      [
+        "stop",
+        {
+          "stop-color": "#f0c1a1"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": ".36",
+          "stop-color": "#e3a686"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": ".7",
+          "stop-color": "#ce8d70"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": "1",
+          "stop-color": "#ae6953"
+        }
+      ]
+    ],
+    [
+      "radialGradient",
+      {
+        "id": "palmLight",
+        "cx": "43%",
+        "cy": "42%",
+        "r": "60%"
+      },
+      [
+        "stop",
+        {
+          "stop-color": "#ffd5b5",
+          "stop-opacity": ".66"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": ".62",
+          "stop-color": "#f2b495",
+          "stop-opacity": ".16"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": "1",
+          "stop-color": "#f2b495",
+          "stop-opacity": "0"
+        }
+      ]
+    ],
+    [
+      "radialGradient",
+      {
+        "id": "pad"
+      },
+      [
+        "stop",
+        {
+          "stop-color": "#f6c1a2",
+          "stop-opacity": ".56"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": ".68",
+          "stop-color": "#dd947c",
+          "stop-opacity": ".15"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": "1",
+          "stop-color": "#c87c68",
+          "stop-opacity": "0"
+        }
+      ]
+    ],
+    [
+      "radialGradient",
+      {
+        "id": "thenar",
+        "cx": "40%",
+        "cy": "35%",
+        "r": "65%"
+      },
+      [
+        "stop",
+        {
+          "stop-color": "#f8c5a5",
+          "stop-opacity": ".6"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": ".7",
+          "stop-color": "#c87761",
+          "stop-opacity": ".13"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": "1",
+          "stop-color": "#b76855",
+          "stop-opacity": "0"
+        }
+      ]
+    ],
+    [
+      "linearGradient",
+      {
+        "id": "sideShade",
+        "x1": "0",
+        "y1": "0",
+        "x2": "1",
+        "y2": ".1"
+      },
+      [
+        "stop",
+        {
+          "stop-color": "#8d4e3d",
+          "stop-opacity": "0"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": ".65",
+          "stop-color": "#8d4e3d",
+          "stop-opacity": ".07"
+        }
+      ],
+      [
+        "stop",
+        {
+          "offset": "1",
+          "stop-color": "#784131",
+          "stop-opacity": ".38"
+        }
+      ]
+    ],
+    [
+      "filter",
+      {
+        "id": "soft",
+        "x": "-35%",
+        "y": "-25%",
+        "width": "170%",
+        "height": "160%"
+      },
+      [
+        "feGaussianBlur",
+        {
+          "stdDeviation": "11"
+        }
+      ]
+    ],
+    [
+      "clipPath",
+      {
+        "id": "handClip"
+      },
+      [
+        "path",
+        {
+          "d": "M207 480 C204 452 197 428 183 405 C169 382 151 360 132 338 L86 283 C75 270 73 254 82 243 C91 232 105 233 116 245 L158 292 C166 301 174 306 181 305 C184 292 183 270 182 253 L158 116 C155 102 161 90 174 87 C188 84 199 93 202 107 L224 254 C226 264 226 271 225 278 C227 270 227 254 226 236 L225 76 C225 60 234 50 247 50 C261 50 269 60 269 75 L273 244 C273 255 275 263 280 269 L290 102 C292 87 302 79 315 81 C328 83 335 94 333 109 L320 259 C319 270 320 278 325 285 L348 152 C351 138 361 130 374 133 C387 136 393 148 389 162 L357 316 C353 337 352 363 349 388 C346 421 335 449 327 480Z"
+        }
+      ]
+    ]
+  ],
+  [
+    "rect",
+    {
+      "width": "512",
+      "height": "512",
+      "fill": "url(#bg)"
+    }
+  ],
+  [
+    "path",
+    {
+      "d": "M213 479 C205 430 172 390 139 349 L82 278 C68 253 85 224 111 239 L168 296 L155 112 C152 84 176 72 195 89 L221 251 L222 72 C222 39 271 38 273 73 L279 246 L286 99 C289 69 333 68 338 99 L327 257 L344 147 C351 118 395 125 395 156 L363 321 C355 369 355 421 334 480Z",
+      "fill": "#5d493d",
+      "opacity": ".15",
+      "filter": "url(#soft)"
+    }
+  ],
+  [
+    "path",
+    {
+      "d": "M207 480 C204 452 197 428 183 405 C169 382 151 360 132 338 L86 283 C75 270 73 254 82 243 C91 232 105 233 116 245 L158 292 C166 301 174 306 181 305 C184 292 183 270 182 253 L158 116 C155 102 161 90 174 87 C188 84 199 93 202 107 L224 254 C226 264 226 271 225 278 C227 270 227 254 226 236 L225 76 C225 60 234 50 247 50 C261 50 269 60 269 75 L273 244 C273 255 275 263 280 269 L290 102 C292 87 302 79 315 81 C328 83 335 94 333 109 L320 259 C319 270 320 278 325 285 L348 152 C351 138 361 130 374 133 C387 136 393 148 389 162 L357 316 C353 337 352 363 349 388 C346 421 335 449 327 480Z",
+      "fill": "url(#skin)",
+      "stroke": "#9f6651",
+      "stroke-width": "1.25",
+      "stroke-linejoin": "round"
+    }
+  ],
+  [
+    "g",
+    {
+      "clip-path": "url(#handClip)"
+    },
+    [
+      "ellipse",
+      {
+        "cx": "252",
+        "cy": "361",
+        "rx": "120",
+        "ry": "150",
+        "fill": "url(#palmLight)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "181",
+        "cy": "351",
+        "rx": "62",
+        "ry": "92",
+        "transform": "rotate(-28 181 351)",
+        "fill": "url(#thenar)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "321",
+        "cy": "374",
+        "rx": "49",
+        "ry": "103",
+        "transform": "rotate(10 321 374)",
+        "fill": "#a85f4d",
+        "opacity": ".13"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M339 283 C354 321 343 357 340 390 C336 430 321 454 315 480 L345 487 L379 273Z",
+        "fill": "#814736",
+        "opacity": ".19"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M181 307 C186 335 195 348 199 371 C204 402 192 424 205 452 L184 425 L146 355Z",
+        "fill": "#a15a47",
+        "opacity": ".13"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M190 93 C198 134 205 176 211 216 C216 248 218 270 209 289 L230 281 L211 100Z",
+        "fill": "url(#sideShade)"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M253 52 C263 96 259 146 264 191 C268 230 273 251 264 267 L283 270 L275 54Z",
+        "fill": "url(#sideShade)"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M319 83 C328 127 316 174 314 217 C312 246 317 266 307 282 L330 285 L341 87Z",
+        "fill": "url(#sideShade)"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M377 134 C385 172 367 218 360 258 C355 284 354 305 345 325 L368 315 L400 139Z",
+        "fill": "url(#sideShade)"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M105 239 C119 262 139 279 153 300 C167 320 177 336 178 357 L194 338 L130 237Z",
+        "fill": "#9b5643",
+        "opacity": ".15"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M160 105 C164 151 173 197 177 237",
+        "fill": "none",
+        "stroke": "#ffd7b8",
+        "stroke-width": "8",
+        "stroke-linecap": "round",
+        "opacity": ".18"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M233 68 C231 117 235 164 236 209",
+        "fill": "none",
+        "stroke": "#ffdbbd",
+        "stroke-width": "9",
+        "stroke-linecap": "round",
+        "opacity": ".2"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M298 100 C295 142 292 183 291 219",
+        "fill": "none",
+        "stroke": "#fbd0b0",
+        "stroke-width": "8",
+        "stroke-linecap": "round",
+        "opacity": ".17"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M357 153 C351 184 346 214 341 238",
+        "fill": "none",
+        "stroke": "#f7c5a6",
+        "stroke-width": "7",
+        "stroke-linecap": "round",
+        "opacity": ".16"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "178",
+        "cy": "119",
+        "rx": "22",
+        "ry": "36",
+        "transform": "rotate(-8 178 119)",
+        "fill": "url(#pad)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "247",
+        "cy": "83",
+        "rx": "23",
+        "ry": "35",
+        "fill": "url(#pad)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "312",
+        "cy": "113",
+        "rx": "23",
+        "ry": "36",
+        "transform": "rotate(5 312 113)",
+        "fill": "url(#pad)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "369",
+        "cy": "164",
+        "rx": "21",
+        "ry": "33",
+        "transform": "rotate(12 369 164)",
+        "fill": "url(#pad)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "102",
+        "cy": "259",
+        "rx": "22",
+        "ry": "31",
+        "transform": "rotate(-43 102 259)",
+        "fill": "url(#pad)"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "203",
+        "cy": "291",
+        "rx": "31",
+        "ry": "25",
+        "transform": "rotate(-8 203 291)",
+        "fill": "url(#pad)",
+        "opacity": ".7"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "250",
+        "cy": "279",
+        "rx": "30",
+        "ry": "24",
+        "fill": "url(#pad)",
+        "opacity": ".65"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "302",
+        "cy": "291",
+        "rx": "28",
+        "ry": "25",
+        "transform": "rotate(7 302 291)",
+        "fill": "url(#pad)",
+        "opacity": ".65"
+      }
+    ],
+    [
+      "ellipse",
+      {
+        "cx": "338",
+        "cy": "318",
+        "rx": "23",
+        "ry": "26",
+        "transform": "rotate(14 338 318)",
+        "fill": "url(#pad)",
+        "opacity": ".6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M181 305 C191 300 205 298 217 293 C221 287 224 282 225 278 C229 283 232 287 237 289 C225 301 210 307 194 313Z",
+        "fill": "#a76250",
+        "opacity": ".16"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M225 278 C239 276 258 273 280 269 C275 278 266 285 253 287 C241 287 232 284 225 278Z",
+        "fill": "#9d5b48",
+        "opacity": ".15"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M280 269 C293 273 308 280 325 285 C316 291 306 293 296 288 C288 284 283 277 280 269Z",
+        "fill": "#975441",
+        "opacity": ".15"
+      }
+    ]
+  ],
+  [
+    "g",
+    {
+      "fill": "none",
+      "stroke": "#9b5f4d",
+      "stroke-linecap": "round",
+      "stroke-linejoin": "round"
+    },
+    [
+      "path",
+      {
+        "d": "M337 320 C316 309 295 308 275 311 C251 315 229 303 210 289",
+        "stroke-width": "2.2",
+        "opacity": ".63"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M335 325 C314 316 296 316 278 319",
+        "stroke-width": ".8",
+        "opacity": ".35"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M184 321 C216 325 248 341 286 349 C306 354 323 352 338 345",
+        "stroke-width": "2.1",
+        "opacity": ".6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M190 302 C215 321 226 348 220 376 C215 401 200 421 187 433",
+        "stroke-width": "2.3",
+        "opacity": ".62"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M196 306 C218 328 226 350 224 366",
+        "stroke-width": ".8",
+        "opacity": ".35"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M264 319 C258 338 259 359 264 377 C269 394 268 411 263 426",
+        "stroke-width": "1.4",
+        "opacity": ".4"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M269 324 C266 341 267 352 270 362",
+        "stroke-width": ".7",
+        "opacity": ".3"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M207 448 C237 455 291 455 331 445 M209 460 C242 467 293 465 328 457",
+        "stroke-width": "1.7",
+        "opacity": ".48"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M217 441 C241 445 272 445 292 442",
+        "stroke-width": ".8",
+        "opacity": ".32"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M162 149 Q178 156 197 150 M164 154 Q179 160 195 155",
+        "stroke-width": "1.25",
+        "opacity": ".58"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M171 207 Q190 215 211 207 M174 213 Q191 219 208 213",
+        "stroke-width": "1.45",
+        "opacity": ".6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M188 277 Q204 283 221 278 M191 283 Q205 288 217 284",
+        "stroke-width": "1.15",
+        "opacity": ".48"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M226 123 Q247 130 269 124 M227 129 Q248 135 269 129",
+        "stroke-width": "1.25",
+        "opacity": ".58"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M227 185 Q249 193 271 186 M227 191 Q249 198 272 192",
+        "stroke-width": "1.5",
+        "opacity": ".62"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M230 264 Q250 271 271 265 M233 271 Q251 276 268 271",
+        "stroke-width": "1.1",
+        "opacity": ".48"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M286 147 Q308 155 329 149 M286 153 Q307 160 328 154",
+        "stroke-width": "1.25",
+        "opacity": ".58"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M282 208 Q302 217 324 211 M282 214 Q302 222 323 217",
+        "stroke-width": "1.45",
+        "opacity": ".6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M282 279 Q301 287 320 282 M285 285 Q301 291 316 287",
+        "stroke-width": "1.1",
+        "opacity": ".48"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M342 198 Q362 207 383 201 M341 204 Q361 212 380 207",
+        "stroke-width": "1.2",
+        "opacity": ".57"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M334 251 Q353 261 372 256 M333 257 Q352 266 369 262",
+        "stroke-width": "1.4",
+        "opacity": ".6"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M330 310 Q343 320 357 316 M329 316 Q342 325 354 322",
+        "stroke-width": "1.05",
+        "opacity": ".47"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M108 281 Q122 285 136 276 M113 288 Q126 291 140 282",
+        "stroke-width": "1.35",
+        "opacity": ".58"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M145 325 Q161 335 177 325 M151 332 Q164 340 175 333",
+        "stroke-width": "1.2",
+        "opacity": ".48"
+      }
+    ]
+  ],
+  [
+    "g",
+    {
+      "fill": "none",
+      "stroke": "#a96c57",
+      "stroke-width": ".8",
+      "stroke-linecap": "round",
+      "opacity": ".28"
+    },
+    [
+      "path",
+      {
+        "d": "M166 116 C168 103 187 101 191 115 C195 128 184 137 174 131 C165 126 165 116 172 111 C181 104 190 114 186 122 C183 129 174 127 173 121"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M234 80 C235 65 256 64 260 79 C264 93 253 103 242 97 C232 92 232 81 239 75 C248 68 258 78 254 87 C251 94 241 92 240 85"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M299 109 C301 95 320 95 324 109 C328 122 318 132 307 127 C297 122 297 111 304 105 C312 99 322 108 319 116 C316 123 307 122 305 115"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M357 160 C361 148 377 150 379 163 C381 175 371 182 362 176 C354 171 355 162 361 157 C369 153 376 161 372 168"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M88 256 C94 246 108 250 113 261 C117 271 108 278 99 273 C91 269 91 260 97 256 C104 252 110 260 106 265"
+      }
+    ]
+  ],
+  [
+    "g",
+    {
+      "fill": "none",
+      "stroke": "#f8c9aa",
+      "stroke-linecap": "round",
+      "opacity": ".3"
+    },
+    [
+      "path",
+      {
+        "d": "M234 336 C251 343 271 348 289 348",
+        "stroke-width": "1.2"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M191 353 C200 367 201 382 197 395",
+        "stroke-width": "1.3"
+      }
+    ],
+    [
+      "path",
+      {
+        "d": "M287 381 C303 382 317 377 326 367",
+        "stroke-width": "1"
+      }
+    ]
+  ],
+  [
+    "text",
+    {
+      "x": "502",
+      "y": "502",
+      "text-anchor": "end",
+      "font-family": "sans-serif",
+      "font-size": "9.5",
+      "letter-spacing": ".15",
+      "fill": "#544c47",
+      "stroke": "#f5f1eb",
+      "stroke-width": "2.2",
+      "stroke-opacity": ".9",
+      "paint-order": "stroke"
+    },
+    "2026-12-17 · opencode-go/kimi-k3.1-pro · max"
+  ]
+];
+
+function build(node) {
+  if (typeof node === 'string') return document.createTextNode(node);
+  const [tag, attributes, ...children] = node;
+  const element = document.createElementNS(NS, tag);
+  for (const [name, value] of Object.entries(attributes)) {
+    element.setAttribute(name, value);
+  }
+  for (const child of children) element.appendChild(build(child));
+  return element;
+}
+
+document.body.appendChild(build(drawing));
+</script>
+</body>
+</html>

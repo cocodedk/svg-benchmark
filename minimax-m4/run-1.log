@@ -1,0 +1,3 @@
+429: {"type":"GoUsageLimitError","message":"OpenCode Go usage limit reached (5-hour, resets in 5m). To keep going now, turn on Use balance at https://opencode.ai/console/wrk_01KG8MTEWGTT8ZHASHA8KZHCAW/go?use_balance=1 (it switches back to your Go allowance when the limit resets)."}
+pi-box: the box changed or made 78 git-ignored files; read them before running them: /tmp/tmp.495X4gu0N6.changed
+exit 1

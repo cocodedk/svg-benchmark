@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>face-front</title>
+<style>html,body{margin:0;background:#fff}svg{display:block}</style>
+</head>
+<body>
+<script>
+// face-front: adult face, front view, built entirely with createElementNS
+(function () {
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = el('svg', { viewBox: '0 0 512 512', width: 512, height: 512 }, document.body);
+
+  // ---------- helpers ----------
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag), k;
+    for (k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);          // defaults to the svg root
+    return e;
+  }
+  function node(parent, s) {           // text node (string fallback for non-DOM stubs)
+    parent.appendChild(document.createTextNode ? document.createTextNode(s) : s);
+  }
+  function P(tag, d, attrs, parent) { return el(tag, mix({ d: d }, attrs), parent); }
+  function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b || {}) o[k] = b[k]; return o; }
+  function f(n) { return Math.round(n * 10) / 10; }
+  function pt(x, y) { return f(x) + ',' + f(y); }
+  function cub(p) { return 'C' + pt(p[0][0], p[0][1]) + ' ' + pt(p[1][0], p[1][1]) + ' ' + pt(p[2][0], p[2][1]); }  // c1 c2 end
+  function mirror(p) { return p.map(function (q) { return [512 - q[0], q[1]]; }); }
+  // cubic bezier path from a start point and a list of 3-point segments
+  function curve(start, segs) {
+    var d = 'M' + pt(start[0], start[1]);
+    segs.forEach(function (s) { d += cub(s); });
+    return d;
+  }
+  function stops(grad, list) {
+    list.forEach(function (s) {
+      el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] === undefined ? 1 : s[2] }, grad);
+    });
+  }
+  function lin(id, attrs, list) { var g = el('linearGradient', mix({ id: id }, attrs), defs); stops(g, list); return g; }
+  function rad(id, attrs, list) { var g = el('radialGradient', mix({ id: id }, attrs), defs); stops(g, list); return g; }
+  function blob(cx, cy, rx, ry, fill, op, rot) {
+    var a = { cx: cx, cy: cy, rx: rx, ry: ry, fill: fill, opacity: op };
+    if (rot) a.transform = 'rotate(' + rot + ' ' + cx + ' ' + cy + ')';
+    return el('ellipse', a, clip);
+  }
+  function stroke(d, color, w, op, parent) {
+    return P('path', d, { fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linecap': 'round', opacity: op }, parent || svg);
+  }
+
+  var defs = el('defs', null, svg);
+
+  // ---------- palette / gradients ----------
+  rad('bg', { cx: 0.5, cy: 0.42, r: 0.72 }, [[0, '#f6f2ec'], [1, '#cbc4b9']]);
+  lin('skin', { gradientUnits: 'userSpaceOnUse', x1: 150, y1: 60, x2: 380, y2: 440 },
+    [[0, '#f2cbae'], [0.5, '#e7b596'], [1, '#d09a7d']]);
+  lin('skin2', { gradientUnits: 'userSpaceOnUse', x1: 200, y1: 0, x2: 330, y2: 0 },
+    [[0, '#e3ad8e'], [0.4, '#ebb89a'], [1, '#c98d70']]);
+  rad('dk', {}, [[0, '#4d2416', 0.6], [0.55, '#4d2416', 0.28], [1, '#4d2416', 0]]);
+  rad('lt', {}, [[0, '#fff6ee', 0.7], [0.5, '#fff6ee', 0.28], [1, '#fff6ee', 0]]);
+  rad('rj', {}, [[0, '#b5443c', 0.4], [1, '#b5443c', 0]]);
+  lin('side', { gradientUnits: 'userSpaceOnUse', x1: 230, y1: 0, x2: 392, y2: 0 },
+    [[0, '#4a2416', 0], [1, '#4a2416', 0.42]]);
+  lin('hair', { x1: 0, y1: 0, x2: 1, y2: 1 }, [[0, '#4a342a'], [0.5, '#2b1c16'], [1, '#170e0b']]);
+  rad('hl', {}, [[0, '#c9a286', 0.55], [1, '#c9a286', 0]]);
+  lin('sclera', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, '#bda79b'], [0.4, '#e9dfd8'], [1, '#f8f3ef']]);
+  rad('iris', {}, [[0, '#c08a45'], [0.45, '#8d5c2a'], [0.85, '#4e3217'], [1, '#26170b']]);
+  rad('ala', { cx: 0.35, cy: 0.3, r: 0.8 }, [[0, '#f1c6a8'], [1, '#c68a6c']]);
+  lin('ulip', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, '#9a554f'], [1, '#b96a62']]);
+  lin('llip', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, '#bf756e'], [0.55, '#d0857c'], [1, '#ad5b55']]);
+  lin('shirt', { x1: 0, y1: 0, x2: 0, y2: 1 }, [[0, '#d9dfe5'], [1, '#a8b2be']]);
+
+  // ---------- head proportions (crown-to-chin = 381) ----------
+  var CX = 256, CROWN = 52, H = 381, HW = 132;
+  var Y = {
+    brow: CROWN + 0.44 * H,      // 219.6  eyebrows
+    eye: CROWN + 0.5 * H,        // 242.5  eyes at mid-head
+    noseBase: CROWN + 0.73 * H,  // 330.1  bottom of the nose
+    mouth: CROWN + 0.82 * H,     // 364.4  lip line
+    chin: CROWN + H              // 433
+  };
+  var EYE_W = HW * 2 / 5;        // rule of fifths: one eye = 1/5 face width
+  var EYE_DX = EYE_W;            // eye centres one eye-width either side of the midline
+
+  // face outline: cranium arc, cheek to gonial angle, jaw to chin (right half, then mirrored)
+  var top = [CX, CROWN];
+  var right = [
+    [[CX + 0.6 * HW, CROWN], [CX + HW, CROWN + 0.17 * H], [CX + HW, CROWN + 0.4 * H]],
+    [[CX + HW, CROWN + 0.59 * H], [CX + 0.92 * HW, CROWN + 0.73 * H], [CX + 0.71 * HW, CROWN + 0.84 * H]],
+    [[CX + 0.61 * HW, CROWN + 0.92 * H], [CX + 0.38 * HW, CROWN + 0.995 * H], [CX, CROWN + H]]
+  ];
+  var pts = [top].concat(right[0], right[1], right[2]);   // flattened control points
+  var all = pts.concat(mirror(pts.slice().reverse()).slice(1));  // mirrored back up the left side
+  var segs = []; for (var i = 1; i < all.length; i += 3) segs.push([all[i], all[i + 1], all[i + 2]]);
+  var faceD = curve(all[0], segs) + 'Z';
+  el('path', { id: 'fp', d: faceD }, defs);
+  var fc = el('clipPath', { id: 'fc' }, defs); el('path', { d: faceD }, fc);
+
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' }, svg);
+
+  // ---------- neck, jaw shadow, shirt ----------
+  var neckW = HW * 0.53;
+  var nk = el('clipPath', { id: 'nk' }, defs);
+  P('path', 'M' + pt(CX - neckW, 330) + 'L' + pt(CX + neckW, 330) + 'L' + pt(CX + neckW, 440) +
+    'C' + pt(CX + neckW, 470) + ' ' + pt(CX + neckW - 6, 484) + ' ' + pt(CX + neckW - 18, 486) +
+    'L' + pt(CX - neckW + 18, 486) + 'C' + pt(CX - neckW + 6, 484) + ' ' + pt(CX - neckW, 470) + ' ' + pt(CX - neckW, 440) + 'Z', {}, nk);
+  var neckG = el('g', { 'clip-path': 'url(#nk)' }, svg);
+  el('rect', { x: CX - neckW - 6, y: 320, width: 2 * neckW + 12, height: 170, fill: 'url(#skin2)' }, neckG);
+  for (var i = 1; i <= 24; i++) el('path', { d: faceD, transform: 'translate(0,' + i * 3 + ')', opacity: 0.04, fill: '#3a1a0e' }, neckG);
+  el('ellipse', { cx: CX + 56, cy: 420, rx: 22, ry: 70, fill: 'url(#dk)', opacity: 0.6 }, neckG);
+  el('ellipse', { cx: CX - 56, cy: 420, rx: 18, ry: 70, fill: 'url(#dk)', opacity: 0.3 }, neckG);
+  el('ellipse', { cx: CX, cy: 452, rx: 20, ry: 22, fill: 'url(#dk)', opacity: 0.3 }, neckG);
+  el('ellipse', { cx: CX - 18, cy: 456, rx: 12, ry: 26, fill: 'url(#lt)', opacity: 0.35 }, neckG);
+
+  var nx = neckW;
+  P('path', 'M0,512L0,504C' + pt(70, 492) + ' ' + pt(140, 478) + ' ' + pt(CX - nx, 470) +
+    'C' + pt(CX - nx + 12, 468) + ' ' + pt(CX - 52, 472) + ' ' + pt(CX - 44, 478) +
+    'C' + pt(CX - 30, 490) + ' ' + pt(CX + 30, 490) + ' ' + pt(CX + 44, 478) +
+    'C' + pt(CX + 52, 472) + ' ' + pt(CX + nx - 12, 468) + ' ' + pt(CX + nx, 470) +
+    'C' + pt(372, 478) + ' ' + pt(442, 492) + ' 512,504L512,512Z', { fill: 'url(#shirt)' });
+  var collar = 'M' + pt(CX - nx, 470) + 'C' + pt(CX - 56, 474) + ' ' + pt(CX - 30, 492) + ' ' + pt(CX, 492) +
+    'C' + pt(CX + 30, 492) + ' ' + pt(CX + 56, 474) + ' ' + pt(CX + nx, 470);
+  function collarD(dy) {
+    return 'M' + pt(CX - nx, 470 + dy) + 'C' + pt(CX - 56, 474 + dy) + ' ' + pt(CX - 30, 492 + dy) + ' ' + pt(CX, 492 + dy) +
+      'C' + pt(CX + 30, 492 + dy) + ' ' + pt(CX + 56, 474 + dy) + ' ' + pt(CX + nx, 470 + dy);
+  }
+  stroke(collarD(0), '#b3bcc6', 11, 1);
+  stroke(collarD(-6), '#8e99a5', 1.5, 0.7);
+  el('ellipse', { cx: 120, cy: 512, rx: 90, ry: 20, fill: 'url(#dk)', opacity: 0.25 });
+  el('ellipse', { cx: 400, cy: 512, rx: 90, ry: 20, fill: 'url(#dk)', opacity: 0.25 });
+
+  // ---------- ears: top at brow line, lobe at nose base ----------
+  function ear(s) {                 // s = +1 right, -1 left
+    var x = function (v) { return CX + s * v; };
+    var d = 'M' + pt(x(128), Y.brow) +
+      'C' + pt(x(140), Y.brow - 7) + ' ' + pt(x(150), Y.brow + 10) + ' ' + pt(x(152), Y.brow + 37) +
+      'C' + pt(x(154), Y.brow + 64) + ' ' + pt(x(148), Y.brow + 86) + ' ' + pt(x(136), Y.brow + 98) +
+      'C' + pt(x(129), Y.brow + 107) + ' ' + pt(x(117), Y.brow + 111) + ' ' + pt(x(109), Y.brow + 107) +
+      'C' + pt(x(102), Y.brow + 103) + ' ' + pt(x(102), Y.brow + 92) + ' ' + pt(x(106), Y.brow + 81) +
+      'C' + pt(x(99), Y.brow + 57) + ' ' + pt(x(103), Y.brow + 20) + ' ' + pt(x(128), Y.brow) + 'Z';
+    P('path', d, { fill: 'url(#skin2)' });
+    if (s > 0) P('path', d, { fill: '#4a2416', opacity: 0.16 });
+    stroke('M' + pt(x(130), Y.brow + 5) + 'C' + pt(x(140), Y.brow - 1) + ' ' + pt(x(147), Y.brow + 14) + ' ' + pt(x(149), Y.brow + 36) +
+      'C' + pt(x(150), Y.brow + 58) + ' ' + pt(x(146), Y.brow + 78) + ' ' + pt(x(137), Y.brow + 90), s > 0 ? '#f4cfb2' : '#f6d4b8', 2.5, s > 0 ? 0.45 : 0.6);
+    stroke('M' + pt(x(133), Y.brow + 20) + 'C' + pt(x(140), Y.brow + 26) + ' ' + pt(x(142), Y.brow + 38) + ' ' + pt(x(140), Y.brow + 52) +
+      'C' + pt(x(139), Y.brow + 65) + ' ' + pt(x(134), Y.brow + 76) + ' ' + pt(x(129), Y.brow + 82), '#5a2e1e', 3.5, s > 0 ? 0.22 : 0.18);
+    el('ellipse', { cx: x(132), cy: Y.brow + 57, rx: 6, ry: 14, fill: 'url(#dk)', opacity: s > 0 ? 0.6 : 0.5 });
+    el('ellipse', { cx: x(122), cy: Y.brow + 100, rx: 12, ry: 8, fill: 'url(#rj)', opacity: 0.5 });
+    el('ellipse', { cx: x(123), cy: Y.brow + 98, rx: 10, ry: 7, fill: 'url(#lt)', opacity: s > 0 ? 0.5 : 0.6 });
+  }
+  ear(1); ear(-1);
+
+  // ---------- face and form shading ----------
+  el('path', { d: faceD, fill: 'url(#skin)' });
+  var clip = el('g', { 'clip-path': 'url(#fc)' }, svg);
+  el('rect', { width: 512, height: 512, fill: 'url(#side)' }, clip);
+  var EY = Y.eye, NB = Y.noseBase, MY = Y.mouth;
+  // forehead
+  blob(CX - 44, 182, 72, 40, 'url(#lt)', 0.55); blob(CX + 44, 190, 50, 34, 'url(#lt)', 0.2);
+  blob(CX, 148, 112, 14, 'url(#dk)', 0.3);
+  blob(CX - 106, 215, 20, 46, 'url(#dk)', 0.4); blob(CX + 108, 215, 22, 48, 'url(#dk)', 0.55);
+  // brow ridge / sockets
+  blob(CX - EYE_DX, 228, 36, 11, 'url(#dk)', 0.35); blob(CX + EYE_DX, 228, 36, 11, 'url(#dk)', 0.45);
+  blob(CX, 222, 8, 12, 'url(#dk)', 0.2);
+  blob(CX - 24, EY + 10, 9, 6, 'url(#dk)', 0.35); blob(CX + 24, EY + 10, 9, 6, 'url(#dk)', 0.4);
+  blob(CX - EYE_DX, EY + 21, 20, 6, 'url(#dk)', 0.22); blob(CX + EYE_DX, EY + 21, 20, 6, 'url(#dk)', 0.28);
+  // cheeks
+  blob(CX - 56, 288, 36, 22, 'url(#lt)', 0.6); blob(CX + 60, 292, 30, 20, 'url(#lt)', 0.25);
+  blob(CX - 58, 292, 30, 16, 'url(#rj)', 0.5); blob(CX + 62, 298, 28, 16, 'url(#rj)', 0.4);
+  blob(CX + 48, 346, 26, 22, 'url(#dk)', 0.4); blob(CX - 48, 346, 26, 20, 'url(#dk)', 0.2);
+  // nose (bridge, sides, tip, base)
+  blob(CX - 13.5, 288, 6, 40, 'url(#dk)', 0.25); blob(CX + 13.5, 290, 7, 42, 'url(#dk)', 0.35);
+  P('path', curve([CX - 6, 228], [[[CX - 9, 262], [CX - 13, 292], [CX - 16, 310]], [[CX - 10, 316], [CX + 10, 316], [CX + 16, 310]], [[CX + 13, 292], [CX + 9, 262], [CX + 6, 228]]]) + 'Z', { fill: 'url(#lt)', opacity: 0.3 }, clip);
+  blob(CX, 270, 4, 48, 'url(#lt)', 0.3); blob(CX - 1, 317, 8, 6, 'url(#lt)', 0.55);
+  blob(CX - 20, 322, 9, 7, 'url(#dk)', 0.3); blob(CX + 20, 322, 9, 7, 'url(#dk)', 0.4);
+  blob(CX, NB + 4, 22, 5, 'url(#dk)', 0.55);
+  // mouth region, chin, jaw
+  blob(CX - 43, 348, 5, 26, 'url(#dk)', 0.25, 18); blob(CX + 43, 348, 5, 26, 'url(#dk)', 0.3, -18);
+  blob(CX, 343, 3, 9, 'url(#dk)', 0.25); blob(CX - 6, 344, 2, 8, 'url(#lt)', 0.4); blob(CX + 6, 344, 2, 8, 'url(#lt)', 0.3);
+  blob(CX, 390, 20, 5, 'url(#dk)', 0.5); blob(CX - 4, 408, 18, 12, 'url(#lt)', 0.45);
+  blob(CX, 428, 30, 8, 'url(#dk)', 0.3);
+  blob(CX + 44, 396, 42, 10, 'url(#dk)', 0.3, -38); blob(CX - 44, 396, 42, 10, 'url(#dk)', 0.15, 38);
+  blob(CX, 398, 78, 48, '#5a4a60', 0.06);
+
+  // ---------- eyebrows (thick at the head, tapering to the tail) ----------
+  function brow(s) {
+    var x = function (v) { return CX + s * v; };
+    var d = 'M' + pt(x(14), Y.brow + 6) +
+      'C' + pt(x(36), Y.brow + 1) + ' ' + pt(x(60), Y.brow - 1) + ' ' + pt(x(90), Y.brow + 12) +
+      'C' + pt(x(82), Y.brow + 2) + ' ' + pt(x(70), Y.brow - 10) + ' ' + pt(x(48), Y.brow - 11) +
+      'C' + pt(x(28), Y.brow - 12) + ' ' + pt(x(18), Y.brow - 6) + ' ' + pt(x(14), Y.brow + 6) + 'Z';
+    blob(x(54), Y.brow, 36, 8, 'url(#dk)', s > 0 ? 0.3 : 0.22);
+    P('path', d, { fill: '#2e1d14', opacity: 0.94 });
+    stroke('M' + pt(x(24), Y.brow + 2) + 'C' + pt(x(40), Y.brow - 3) + ' ' + pt(x(58), Y.brow - 5) + ' ' + pt(x(76), Y.brow + 4) +
+      'M' + pt(x(30), Y.brow - 5) + 'C' + pt(x(44), Y.brow - 9) + ' ' + pt(x(60), Y.brow - 9) + ' ' + pt(x(72), Y.brow - 4) +
+      'M' + pt(x(32), Y.brow - 1) + 'C' + pt(x(46), Y.brow - 6) + ' ' + pt(x(60), Y.brow - 7) + ' ' + pt(x(76), Y.brow - 1), '#5a3d2c', 1, 0.45);
+    var hairs = '';
+    for (var k = 0; k < 3; k++) hairs += 'M' + pt(x(20 + k * 14), Y.brow + 2) + 'L' + pt(x(26 + k * 14), Y.brow - 6);
+    for (k = 0; k < 3; k++) hairs += 'M' + pt(x(36 + k * 14), Y.brow) + 'L' + pt(x(40 + k * 14), Y.brow - 8);
+    stroke(hairs, '#1a100b', 0.9, 0.5);
+  }
+  brow(1); brow(-1);
+
+  // ---------- eyes: almond opening, iris under the upper lid, lids and lashes ----------
+  function eye(s) {
+    var cx = CX + s * EYE_DX, w = EYE_W / 2, y0 = EY + 2.5;
+    var x = function (v) { return cx + s * v; };
+    var inner = [x(-w), y0], outer = [x(w), y0 - 4];
+    var upper = [[x(-w + 8), y0 - 15], [x(w - 16), y0 - 18], outer];     // lid margin, apex slightly nasal
+    var lower = [[x(w - 12), y0 + 6], [x(-w + 14), y0 + 8], inner];       // lower lid trough
+    var open = curve(inner, [upper, lower]) + 'Z';
+    var cp = el('clipPath', { id: 'ec' + s }, defs); el('path', { d: open }, cp);
+    P('path', open, { fill: 'url(#sclera)' });
+    var g = el('g', { 'clip-path': 'url(#ec' + s + ')' }, svg);
+    var r = 11.5, ic = [cx, EY - 1.5];
+    el('circle', { cx: ic[0], cy: ic[1], r: r, fill: 'url(#iris)' }, g);
+    el('ellipse', { cx: ic[0], cy: ic[1] - 7, rx: r + 0.5, ry: 5, fill: '#1a0d06', opacity: 0.4 }, g);
+    el('circle', { cx: ic[0], cy: ic[1], r: r * 0.4, fill: '#120a08' }, g);
+    el('ellipse', { cx: ic[0] - 4, cy: ic[1] - 4.5, rx: 3.4, ry: 2.8, fill: '#fff', opacity: 0.88 }, g);
+    el('circle', { cx: ic[0] + 4.5, cy: ic[1] + 4, r: 1.5, fill: '#fff', opacity: 0.35 }, g);
+    el('ellipse', { cx: ic[0], cy: EY - 10, rx: 26, ry: 5, fill: '#2a1a12', opacity: 0.35 }, g);
+    el('ellipse', { cx: cx, cy: EY - 10, rx: 20, ry: 4, fill: 'url(#lt)', opacity: 0.2 });   // lid platform highlight
+    // thick lash line: lid margin and a parallel curve 2px above
+    var up2 = [[x(-w + 8), y0 - 17], [x(w - 16), y0 - 20], outer];
+    P('path', 'M' + pt(inner[0], inner[1]) + cub(up2) + cub([upper[1], upper[0], inner]) + 'Z', { fill: '#1a0f0a' });
+    // crease, lower lid light and lash shadow, caruncle, outer lashes
+    stroke('M' + pt(x(-w + 3), y0 - 3) + cub([[x(-w + 11), y0 - 19], [x(w - 13), y0 - 22], [x(w + 3), y0 - 8]]), '#8a5a46', 1, 0.5);
+    stroke('M' + pt(x(-w + 2), y0 + 3) + cub([[x(-11), y0 + 8], [x(13), y0 + 6], [x(w), y0 - 3]]), '#f6ddc8', 1.2, 0.3);
+    stroke('M' + pt(x(-w + 2), y0 + 4) + cub([[x(-11), y0 + 9], [x(13), y0 + 7], [x(w), y0 - 2]]), '#6b4634', 0.9, 0.3);
+    el('ellipse', { cx: x(-w + 1.5), cy: y0 - 0.5, rx: 2.2, ry: 1.8, fill: '#d9958a' });
+    var la = 'M' + pt(x(w - 6), y0 - 8) + 'L' + pt(x(w - 2), y0 - 13) + 'M' + pt(x(w - 3), y0 - 6) + 'L' + pt(x(w + 2), y0 - 10) +
+      'M' + pt(x(w - 9), y0 - 11) + 'L' + pt(x(w - 6), y0 - 16) + 'M' + pt(x(w - 13), y0 - 14) + 'L' + pt(x(w - 11), y0 - 19);
+    stroke(la, '#1a0f0a', 1, 1);
+  }
+  eye(1); eye(-1);
+
+  // ---------- nose: alae, nostrils, columella, alar creases ----------
+  [[-1, 0.45], [1, 0.45]].forEach(function (o) {
+    var s = o[0];
+    el('ellipse', { cx: CX + s * 21, cy: 319, rx: 10, ry: 9, fill: 'url(#ala)' });
+    el('ellipse', { cx: CX + s * 19, cy: 323, rx: 6, ry: 4, fill: 'url(#rj)', opacity: o[1] });
+    P('path', 'M' + pt(CX + s * 24, 325) + 'C' + pt(CX + s * 20, 321) + ' ' + pt(CX + s * 11, 321) + ' ' + pt(CX + s * 8, 327) +
+      'C' + pt(CX + s * 11, 331) + ' ' + pt(CX + s * 20, 331) + ' ' + pt(CX + s * 24, 325) + 'Z', { fill: '#3a1e14', opacity: 0.9 });
+    stroke('M' + pt(CX + s * 29, 311) + 'C' + pt(CX + s * 34, 318) + ' ' + pt(CX + s * 32, 327) + ' ' + pt(CX + s * 25, 332), '#5a2e1e', 1.2, s > 0 ? 0.45 : 0.35);
+  });
+  el('ellipse', { cx: CX, cy: 325, rx: 3.5, ry: 4, fill: 'url(#lt)', opacity: 0.55 });
+
+  // ---------- lips: cupid's bow upper lip, fuller lower lip ----------
+  function lipPath(upper) {
+    var x0 = CX - 44, x1 = CX + 44, y = MY - 0.4;
+    var half = upper
+      ? [[[CX - 34, y - 5], [CX - 22, y - 10], [CX - 11, y - 9]], [[CX - 6, y - 8], [CX - 3, y - 6], [CX, y - 5.5]]]
+      : [[[CX - 32, y + 3], [CX - 16, y + 3.5], [CX, y + 3]]];
+    var mid = upper ? [[[CX + 3, y - 6], [CX + 6, y - 8], [CX + 11, y - 9]], [[CX + 22, y - 10], [CX + 34, y - 5], [x1, y]]]
+      : [[[CX + 16, y + 3.5], [CX + 32, y + 3], [x1, y]]];
+    var back = upper
+      ? [[[CX + 32, y + 3], [CX + 16, y + 3.5], [CX, y + 3]], [[CX - 16, y + 3.5], [CX - 32, y + 3], [x0, y]]]
+      : [[[CX + 36, y + 12], [CX + 20, y + 20], [CX, y + 20]], [[CX - 20, y + 20], [CX - 36, y + 12], [x0, y]]];
+    return curve([x0, y], half.concat(mid, back)) + 'Z';
+  }
+  P('path', lipPath(true), { fill: 'url(#ulip)' });
+  P('path', lipPath(false), { fill: 'url(#llip)' });
+  el('ellipse', { cx: CX - 6, cy: MY + 9, rx: 13, ry: 4.5, fill: 'url(#lt)', opacity: 0.4 });
+  el('ellipse', { cx: CX, cy: MY + 5, rx: 26, ry: 2.2, fill: 'url(#dk)', opacity: 0.3 });
+  stroke('M' + pt(CX - 44, MY - 0.4) + 'C' + pt(CX - 32, MY + 2.6) + ' ' + pt(CX - 16, MY + 3.1) + ' ' + pt(CX, MY + 2.6) +
+    'C' + pt(CX + 16, MY + 3.1) + ' ' + pt(CX + 32, MY + 2.6) + ' ' + pt(CX + 44, MY - 0.4), '#5a2420', 1.1, 0.7);
+  el('ellipse', { cx: CX - 45, cy: MY - 0.4, rx: 3, ry: 2.5, fill: 'url(#dk)', opacity: 0.8 });
+  el('ellipse', { cx: CX + 45, cy: MY - 0.4, rx: 3, ry: 2.5, fill: 'url(#dk)', opacity: 0.8 });
+  stroke('M' + pt(CX - 40, MY - 7) + 'C' + pt(CX - 26, MY - 12) + ' ' + pt(CX - 10, MY - 13) + ' ' + pt(CX, MY - 11) +
+    'C' + pt(CX + 10, MY - 13) + ' ' + pt(CX + 26, MY - 12) + ' ' + pt(CX + 40, MY - 7), '#f3cdb0', 1.1, 0.3);
+
+  // ---------- hair: cap with widow's peak and sideburns ----------
+  var hy = 136;
+  P('path', 'M' + pt(CX, 44) + 'C' + pt(336, 44) + ' 394,104 394,196C394,208 392,216 388,222' +
+    'C385,234 384,246 382,258C380,261 377,260 377,254C377,238 376,218 378,200' +
+    'C357,158 318,145 288,142C274,141 262,138 256,136C250,138 238,141 224,142C194,145 155,158 134,200' +
+    'C136,218 135,238 135,254C135,260 132,261 130,258C128,246 127,234 124,222C120,216 118,208 118,196C118,104 176,44 256,44Z', { fill: 'url(#hair)' });
+  el('ellipse', { cx: 205, cy: 84, rx: 95, ry: 28, fill: 'url(#hl)', transform: 'rotate(-18 205 84)' });
+  el('ellipse', { cx: 330, cy: 110, rx: 60, ry: 22, fill: 'url(#hl)', opacity: 0.5, transform: 'rotate(30 330 110)' });
+  stroke('M160,130C190,82 250,58 330,64M140,165C165,122 215,92 280,84M180,110C220,74 290,64 350,88M120,140C150,110 190,90 230,84M300,100C330,104 356,124 372,150', '#7a5543', 1.5, 0.35);
+  stroke('M200,146C214,142 230,139 246,136M266,136C284,139 302,144 318,150M372,152C376,162 377,174 377,186', '#2b1c16', 1.2, 0.6);
+  stroke('M196,152C200,146 206,142 212,140M316,152C312,146 306,142 300,140', '#2b1c16', 1, 0.7);
+
+  // ---------- signature ----------
+  var t = el('text', { x: 500, y: 503, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#1c1c1c' }, svg);
+  node(t, '2026-12-17 · opencode-go/glm-5.4 · max');
+})();
+</script>
+</body>
+</html>

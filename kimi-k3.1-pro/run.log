@@ -1,0 +1,14 @@
+svg/face-front.svg
+svg/face-three-quarter.svg
+svg/face-profile.svg
+svg/hand-palm.svg
+svg/hand-back.svg
+svg/hand-side.svg
+js/face-front.html
+js/face-three-quarter.html
+js/face-profile.html
+js/hand-palm.html
+js/hand-back.html
+js/hand-side.html
+pi-box: the box changed or made 83 git-ignored files; read them before running them: /tmp/tmp.BIMKnlTkaY.changed
+exit 0
