@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Face - profile view</title>
+<style>html,body{margin:0;background:#1b1b1f}svg{display:block}</style>
+</head>
+<body>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+  document.body.appendChild(svg);
+  const defs = document.createElementNS(NS, 'defs');
+  svg.appendChild(defs);
+
+  // ---------- helpers ----------
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (v === null || v === undefined) continue;
+      e.setAttribute(k, v);
+    }
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  const num = function (v) { return Math.round(v * 10) / 10; };
+  function addStops(g, list) {
+    list.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] === undefined ? 1 : s[2] }, g); });
+  }
+  function linear(id, list, x1, y1, x2, y2, units) {
+    const g = el('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2, gradientUnits: units || 'objectBoundingBox' }, defs);
+    addStops(g, list);
+    return g;
+  }
+  function radial(id, list, cx, cy, r, units, fx, fy) {
+    const g = el('radialGradient', { id: id, cx: cx, cy: cy, r: r, fx: fx, fy: fy, gradientUnits: units || 'objectBoundingBox' }, defs);
+    addStops(g, list);
+    return g;
+  }
+  function blur(id, sd) {
+    const fl = el('filter', { id: id, x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs);
+    el('feGaussianBlur', { stdDeviation: sd }, fl);
+  }
+  function smooth(pts, closed) {
+    const n = pts.length;
+    const g = function (i) { return pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))]; };
+    let d = 'M' + pts[0][0] + ',' + pts[0][1];
+    const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      d += ' C' + num(p1[0] + (p2[0] - p0[0]) / 6) + ',' + num(p1[1] + (p2[1] - p0[1]) / 6) +
+           ' ' + num(p2[0] - (p3[0] - p1[0]) / 6) + ',' + num(p2[1] - (p3[1] - p1[1]) / 6) +
+           ' ' + p2[0] + ',' + p2[1];
+    }
+    return closed ? d + ' Z' : d;
+  }
+  function soft(parent, cx, cy, rx, ry, fill, op, flt, rot) {
+    const a = { cx: cx, cy: cy, rx: rx, ry: ry, fill: fill, opacity: op };
+    if (flt) a.filter = 'url(#' + flt + ')';
+    if (rot) a.transform = 'rotate(' + rot + ' ' + cx + ' ' + cy + ')';
+    return el('ellipse', a, parent);
+  }
+  function stroke(parent, d, color, w, op, flt) {
+    const a = { d: d, fill: 'none', stroke: color, 'stroke-width': w, opacity: op, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    if (flt) a.filter = 'url(#' + flt + ')';
+    return el('path', a, parent);
+  }
+
+  // ---------- palette ----------
+  const SKIN_LIGHT = '#f1cdb4', SKIN = '#e6b79d', SKIN_DARK = '#d2a084';
+  const SHADOW = '#8a4f32', DEEP = '#5c2d17', HI = '#fbe8d8', HAIR = '#2f1a10';
+  linear('bg', [[0, '#3b4049'], [1, '#141518']], 0, 0, 0, 1);
+  linear('skin', [[0, SKIN_LIGHT], [0.4, SKIN], [1, SKIN_DARK]], 0, 0, 1, 0);
+  linear('skinBody', [[0, '#dfb094'], [1, '#c99174']], 0, 0, 0, 1);
+  linear('neckShade', [[0, DEEP, 0.38], [0.35, DEEP, 0], [0.75, DEEP, 0], [1, DEEP, 0.3]], 0, 0, 1, 0);
+  radial('form', [[0, DEEP, 0], [0.72, DEEP, 0], [1, DEEP, 0.4]], 230, 250, 190, 'userSpaceOnUse');
+  linear('hair', [[0, '#5c3a26'], [0.45, HAIR], [1, '#150b07']], 0, 0, 0, 1);
+  radial('iris', [[0, '#b8834e'], [0.45, '#85502a'], [0.85, '#4d2c13'], [1, '#22120a']], 0.5, 0.5, 0.5);
+  linear('eyeWhite', [[0, '#9c8a80'], [0.3, '#d8cbc3'], [1, '#efe7e1']], 0, 0, 0, 1);
+  linear('lipTop', [[0, '#b06a62'], [1, '#98524c']], 0, 0, 0, 1);
+  linear('lipBot', [[0, '#c47a70'], [0.55, '#ad6059'], [1, '#8c4843']], 0, 0, 0, 1);
+  radial('shirt', [[0, '#3d4c61'], [1, '#1b222c']], 0.4, 0.1, 0.9);
+  blur('b2', 2); blur('b4', 4); blur('b8', 8); blur('b14', 14);
+
+  // ---------- background, neck, shoulders (subject faces left) ----------
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' });
+  const neckD = 'M196,320 L404,320 L412,470 L186,470 Z';
+  el('path', { d: neckD, fill: 'url(#skinBody)' });
+  el('path', { d: neckD, fill: 'url(#neckShade)' });
+  soft(svg, 265, 428, 80, 14, '#4a2412', 0.55, 'b14');        // under-jaw shadow
+  stroke(svg, 'M352,318 C330,360 300,410 240,456', HI, 10, 0.2, 'b8');       // sterno-mastoid ridge
+  stroke(svg, 'M366,322 C346,366 318,416 262,460', SHADOW, 10, 0.25, 'b14');
+  soft(svg, 396, 400, 14, 50, SHADOW, 0.25, 'b14');
+  el('path', { d: 'M120,512 C140,478 170,462 200,456 C240,448 290,446 340,436 C366,430 386,424 400,418 C428,428 456,456 484,512 Z', fill: 'url(#shirt)' });
+  stroke(svg, 'M204,458 C230,468 262,470 290,464', '#0c1016', 5, 0.6, 'b2');
+
+  // ---------- head in strict profile ----------
+  // Front edge: brow ridge (168,210) -> socket -> dorsum -> tip (146,312) -> columella -> lips -> sulcus -> chin (178,400) -> jaw angle (356,360).
+  const headPts = [[290, 58], [220, 74], [192, 108], [176, 152], [170, 190], [168, 210], [176, 232], [174, 256], [166, 276], [156, 298], [146, 312], [149, 322], [156, 334], [162, 340], [170, 348], [166, 356], [174, 362], [170, 372], [182, 386], [178, 400], [186, 416], [204, 424], [250, 416], [300, 400], [338, 382], [356, 360], [376, 330], [410, 300], [428, 250], [434, 200], [424, 150], [392, 100], [340, 66]];
+  const headD = smooth(headPts, true);
+  el('path', { d: headD, fill: 'url(#skin)' });
+  el('path', { d: headD, fill: 'url(#form)' });
+  el('path', { d: headD }, el('clipPath', { id: 'headClip' }, defs));
+
+  // ---------- form shading (clipped to the head) ----------
+  const sh = el('g', { 'clip-path': 'url(#headClip)' });
+  soft(sh, 270, 190, 30, 26, SHADOW, 0.18, 'b14');            // temple hollow
+  soft(sh, 200, 196, 16, 8, HI, 0.35, 'b8');                  // brow ridge
+  soft(sh, 190, 176, 14, 24, HI, 0.3, 'b14');                 // forehead
+  soft(sh, 238, 242, 22, 14, SHADOW, 0.25, 'b8');             // eye socket
+  soft(sh, 236, 264, 14, 4, '#f3d4c0', 0.3, 'b8');
+  stroke(sh, 'M240,268 C270,262 300,256 326,250', HI, 8, 0.25, 'b8');        // zygomatic arch
+  soft(sh, 272, 318, 26, 18, SHADOW, 0.15, 'b14');            // cheek hollow
+  soft(sh, 330, 330, 30, 30, SHADOW, 0.18, 'b14');            // masseter / jaw
+  soft(sh, 318, 262, 12, 50, SHADOW, 0.2, 'b14');             // in front of the ear
+  soft(sh, 178, 282, 10, 34, SHADOW, 0.25, 'b8');             // side plane of the nose
+  stroke(sh, 'M182,248 C176,264 166,288 154,304', HI, 4, 0.35, 'b2');       // dorsum
+  stroke(sh, 'M174,332 C174,340 172,344 172,348', SHADOW, 2, 0.2);           // philtrum
+  stroke(sh, 'M190,318 C200,336 204,352 200,366', SHADOW, 4, 0.15, 'b8');   // nasolabial
+  soft(sh, 187, 388, 6, 4, SHADOW, 0.3, 'b4');                // mentolabial sulcus
+  soft(sh, 182, 402, 8, 10, HI, 0.35, 'b8');                  // chin
+  stroke(sh, 'M210,420 C260,412 310,396 350,366', SHADOW, 10, 0.3, 'b14'); // under-jaw edge
+  soft(sh, 276, 300, 26, 16, '#d97b6c', 0.18, 'b14');         // blush
+
+  // ---------- ear: between brow line (204) and nose base (304), root at x~326 ----------
+  el('path', { d: 'M328,208 C332,194 348,190 360,198 C374,208 380,238 374,268 C370,290 362,306 350,308 C340,310 330,304 328,292 C326,278 324,264 324,250 C324,236 326,222 328,208 Z', fill: 'url(#skin)' });
+  soft(svg, 338, 252, 9, 18, SHADOW, 0.45, 'b4');
+  stroke(svg, 'M332,206 C338,196 350,194 360,200 C372,212 377,238 372,264', HI, 2, 0.4, 'b2');
+  stroke(svg, 'M334,212 C344,204 356,206 364,216 C372,230 374,252 370,272', '#8a4a2c', 3, 0.55, 'b2');
+  stroke(svg, 'M340,216 C346,222 350,230 350,240', '#8a4a2c', 2, 0.5, 'b2');
+  stroke(svg, 'M326,250 C330,244 334,250 332,262', '#8a4a2c', 3, 0.5, 'b2');
+  soft(svg, 346, 298, 7, 6, '#f6d8c4', 0.5, 'b4');
+
+  // ---------- eye (seen from the side) ----------
+  const lid = 'M218,249 C224,242 230,239 238,240 C246,241 250,244 252,247 C246,252 240,256 232,256 C226,256 222,253 218,249 Z';
+  el('path', { d: lid }, el('clipPath', { id: 'eyeClip' }, defs));
+  el('path', { d: 'M174,210 C186,200 202,194 222,194 C244,194 260,198 272,204 C262,208 246,209 228,208 C208,207 190,212 178,216 C174,216 172,213 174,210 Z', fill: '#3a2316' });
+  stroke(svg, 'M182,206 C198,198 222,196 246,199', '#6a4428', 1.2, 0.5);
+  stroke(svg, 'M220,236 C230,230 242,228 252,230 C256,232 258,234 259,237', '#7d4429', 2, 0.5, 'b2');
+  el('path', { d: lid, fill: 'url(#eyeWhite)' });
+  const ey = el('g', { 'clip-path': 'url(#eyeClip)' });
+  el('ellipse', { cx: 225, cy: 247, rx: 5, ry: 11, fill: 'url(#iris)' }, ey);
+  el('ellipse', { cx: 224, cy: 247, rx: 2.2, ry: 5, fill: '#0a0503' }, ey);
+  soft(ey, 232, 238, 20, 5, '#1a0d06', 0.4, 'b2');
+  el('circle', { cx: 227, cy: 243, r: 1.6, fill: '#fff', opacity: 0.8 }, ey);
+  stroke(svg, 'M218,249 C224,242 230,239 238,240 C246,241 250,244 252,247', '#2a1710', 2.4, 0.95);
+  stroke(svg, 'M220,246 L213,243', '#2a1710', 1.1, 0.7);
+  stroke(svg, 'M221,242 L215,238', '#2a1710', 1, 0.7);
+  stroke(svg, 'M222,251 C228,254 236,256 244,255 C248,254 250,251 252,248', '#ead4c8', 1.2, 0.6);
+  stroke(svg, 'M220,255 C228,259 238,261 248,259 C252,257 256,253 258,249', '#a26346', 1.5, 0.4, 'b2');
+
+  // ---------- nose base: ala, nostril, columella ----------
+  soft(svg, 160, 330, 9, 7, '#a85f3f', 0.3, 'b4');
+  soft(svg, 154, 322, 5, 4, '#f7d9c4', 0.5, 'b2');
+  el('ellipse', { cx: 165, cy: 333, rx: 6, ry: 3.4, fill: '#3a1a10', transform: 'rotate(-25 165 333)' });
+  stroke(svg, 'M149,322 C152,330 156,336 160,338', HI, 2, 0.4);
+  soft(svg, 152, 310, 7, 6, '#f8ddca', 0.6, 'b2');
+
+  // ---------- mouth (lips in profile) ----------
+  soft(svg, 182, 355, 8, 4, SHADOW, 0.25, 'b2');
+  el('path', { d: 'M172,346 C165,350 164,357 170,362 C176,364 186,364 194,362 L194,348 C186,344 178,344 172,346 Z', fill: 'url(#lipTop)' });
+  el('path', { d: 'M194,362 C186,363 178,363 170,362 C168,370 172,378 180,384 C186,386 192,382 194,376 Z', fill: 'url(#lipBot)' });
+  stroke(svg, 'M170,362 C178,363 186,363 194,362', '#4a1a16', 1.4, 0.6);
+  soft(svg, 178, 371, 6, 4, '#f0c3b9', 0.45, 'b2');
+  soft(svg, 188, 380, 8, 3, SHADOW, 0.3, 'b2');
+
+  // ---------- hair ----------
+  el('path', { d: 'M178,150 C172,128 178,104 192,84 C218,58 252,46 290,48 C352,52 408,92 434,150 C446,206 444,262 428,300 C420,318 410,330 398,336 L388,334 C392,322 394,310 390,296 L382,204 C376,196 364,194 350,194 L326,196 C318,186 308,174 296,166 C276,154 248,148 220,146 C204,145 190,146 178,150 Z', fill: 'url(#hair)' });
+  stroke(svg, 'M232,148 C226,124 232,96 248,64', '#150b07', 2.5, 0.55, 'b2');      // part
+  stroke(svg, 'M204,96 C250,68 330,62 392,96', '#a07048', 10, 0.22, 'b8');      // sheen
+  stroke(svg, 'M232,146 C250,120 290,104 340,108', '#8a5a3a', 4, 0.3, 'b4');
+  stroke(svg, 'M232,146 C256,124 300,110 360,116', '#7a4e32', 3, 0.28, 'b4');
+  stroke(svg, 'M232,146 C236,120 250,96 272,78', '#150b07', 2, 0.4, 'b2');
+  stroke(svg, 'M232,146 C216,130 200,120 184,116', '#7a4e32', 3, 0.28, 'b4');
+  stroke(svg, 'M300,150 C320,160 330,176 338,192', '#150b07', 2, 0.3, 'b2');
+  stroke(svg, 'M352,80 C396,100 424,134 436,176', '#9a6a46', 3, 0.25, 'b4');
+  stroke(svg, 'M340,64 C386,84 418,116 432,156', '#150b07', 2, 0.3, 'b2');
+  stroke(svg, 'M436,200 C436,240 428,276 416,304', '#150b07', 2, 0.3, 'b2');
+  stroke(svg, 'M322,196 C334,194 348,194 360,196', '#150b07', 2, 0.25, 'b2');
+
+  // ---------- signature ----------
+  const sig = el('text', { x: 504, y: 505, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#eeeeee', opacity: 0.9 });
+  sig.textContent = '2026-12-17 \u00b7 opencode-go/glm-5.4 \u00b7 max';
+})();
+</script>
+</body>
+</html>

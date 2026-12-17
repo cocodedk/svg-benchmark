@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Right hand - back (dorsal) view</title>
+<style>html,body{margin:0;background:#1b1b1f}svg{display:block}</style>
+</head>
+<body>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+  document.body.appendChild(svg);
+  const defs = document.createElementNS(NS, 'defs');
+  svg.appendChild(defs);
+
+  // ---------- helpers ----------
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (v === null || v === undefined) continue;
+      e.setAttribute(k, v);
+    }
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  const num = function (v) { return Math.round(v * 10) / 10; };
+  function addStops(g, list) {
+    list.forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] === undefined ? 1 : s[2] }, g); });
+  }
+  function linear(id, list, x1, y1, x2, y2, units) {
+    const g = el('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2, gradientUnits: units || 'objectBoundingBox' }, defs);
+    addStops(g, list);
+    return g;
+  }
+  function radial(id, list, cx, cy, r, units, fx, fy) {
+    const g = el('radialGradient', { id: id, cx: cx, cy: cy, r: r, fx: fx, fy: fy, gradientUnits: units || 'objectBoundingBox' }, defs);
+    addStops(g, list);
+    return g;
+  }
+  function blur(id, sd) {
+    const fl = el('filter', { id: id, x: '-60%', y: '-60%', width: '220%', height: '220%' }, defs);
+    el('feGaussianBlur', { stdDeviation: sd }, fl);
+  }
+  function smooth(pts, closed) {
+    const n = pts.length;
+    const g = function (i) { return pts[closed ? (i + n) % n : Math.max(0, Math.min(n - 1, i))]; };
+    let d = 'M' + pts[0][0] + ',' + pts[0][1];
+    const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      d += ' C' + num(p1[0] + (p2[0] - p0[0]) / 6) + ',' + num(p1[1] + (p2[1] - p0[1]) / 6) +
+           ' ' + num(p2[0] - (p3[0] - p1[0]) / 6) + ',' + num(p2[1] - (p3[1] - p1[1]) / 6) +
+           ' ' + p2[0] + ',' + p2[1];
+    }
+    return closed ? d + ' Z' : d;
+  }
+  function soft(parent, cx, cy, rx, ry, fill, op, flt, rot) {
+    const a = { cx: cx, cy: cy, rx: rx, ry: ry, fill: fill, opacity: op };
+    if (flt) a.filter = 'url(#' + flt + ')';
+    if (rot) a.transform = 'rotate(' + rot + ' ' + cx + ' ' + cy + ')';
+    return el('ellipse', a, parent);
+  }
+  function stroke(parent, d, color, w, op, flt) {
+    const a = { d: d, fill: 'none', stroke: color, 'stroke-width': w, opacity: op, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+    if (flt) a.filter = 'url(#' + flt + ')';
+    return el('path', a, parent);
+  }
+
+  // ---------- palette ----------
+  const SKIN_LIGHT = '#f1cdb4', SKIN = '#e6b79d', SKIN_DARK = '#d2a084';
+  const SHADOW = '#8a4f32', DEEP = '#5c2d17', HI = '#fbe8d8';
+  linear('bg', [[0, '#3b4049'], [1, '#141518']], 0, 0, 0, 1);
+  linear('finger', [[0, '#f4d4be'], [0.35, SKIN_LIGHT], [0.7, SKIN], [1, SKIN_DARK]], 0, 0, 1, 0);
+  radial('palm', [[0, SKIN_LIGHT], [0.55, SKIN], [1, SKIN_DARK]], 0.5, 0.45, 0.65);
+  linear('form', [[0, DEEP, 0.28], [0.18, DEEP, 0], [0.82, DEEP, 0], [1, DEEP, 0.28]], 0, 0, 1, 0);
+  linear('nail', [[0, '#f6e8e3'], [0.6, '#edd0c7'], [1, '#dfb4a8']], 0, 0, 0, 1);
+  linear('shirt', [[0, '#3d4c61'], [1, '#1b222c']], 0, 0, 0, 1);
+  blur('b2', 2); blur('b4', 4); blur('b8', 8); blur('b14', 14);
+
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' });
+
+  // ---------- digit builder (dorsal side: nails, joint shading) ----------
+  function digit(x, yBase, w, len, ang, segs) {
+    const g = el('g', { transform: 'rotate(' + ang + ' ' + x + ' ' + yBase + ')' });
+    const yTip = yBase - len;
+    const yPip = yBase - len * (segs === 2 ? 0.58 : 0.5);
+    const yDip = yBase - len * 0.8;
+    const wB = w, wP = w * 0.86, wD = w * (segs === 2 ? 0.84 : 0.74);
+    const left = [[x - wB / 2, yBase + 40], [x - wB / 2 + 1, yBase - 10]];
+    if (segs === 3) left.push([x - wP / 2 - 1, yPip + 14], [x - wP / 2 - 2.5, yPip], [x - wP / 2 + 1, yPip - 14]);
+    left.push([x - wD / 2 - 1, yDip + 10], [x - wD / 2 - 2, yDip], [x - wD / 2 + 1, yDip - 12],
+              [x - wD / 2 + 4, yTip + 16], [x - wD / 4 - 2, yTip + 3], [x, yTip]);
+    const right = left.map(function (p) { return [2 * x - p[0], p[1]]; }).reverse();
+    el('path', { d: smooth(left.concat(right), true), fill: 'url(#finger)' }, g);
+    // joints: slight reddening and creases on the extensor side
+    if (segs === 3) {
+      soft(g, x, yPip, wP / 2 - 2, 9, '#c98169', 0.22, 'b4');
+      stroke(g, 'M' + (x - wP / 2 + 8) + ',' + yPip + ' Q' + x + ',' + (yPip - 2) + ' ' + (x + wP / 2 - 8) + ',' + yPip, SHADOW, 1, 0.3);
+      soft(g, x, yDip, wD / 2 - 2, 6, '#c98169', 0.18, 'b4');
+      stroke(g, 'M' + (x - wD / 2 + 7) + ',' + yDip + ' Q' + x + ',' + (yDip - 1) + ' ' + (x + wD / 2 - 7) + ',' + yDip, SHADOW, 0.9, 0.25);
+    } else {
+      soft(g, x, yPip, wP / 2 - 2, 9, '#c98169', 0.2, 'b4');
+    }
+    // nail on the distal phalanx
+    const nl = (yDip - yTip) * 0.62, nw = wD - 9;
+    const ny = yTip + 7;
+    el('path', { d: 'M' + (x - nw / 2) + ',' + (ny + nl) + ' C' + (x - nw / 2 - 1) + ',' + (ny + 6) + ' ' + (x - nw / 3) + ',' + (ny - 1) + ' ' + x + ',' + (ny - 1) +
+                  ' C' + (x + nw / 3) + ',' + (ny - 1) + ' ' + (x + nw / 2 + 1) + ',' + (ny + 6) + ' ' + (x + nw / 2) + ',' + (ny + nl) + ' Z',
+                  fill: 'url(#nail)', stroke: '#c99a8c', 'stroke-width': 0.8, 'stroke-opacity': 0.6 }, g);
+    soft(g, x - 3, ny + 8, 3, 8, '#ffffff', 0.35, 'b2');
+    soft(g, x, ny + nl - 3, nw / 4, 3, '#f7f2f0', 0.6, 'b2');          // lunula
+    soft(g, x, ny + nl + 3, nw / 2, 3, SHADOW, 0.18, 'b2');            // nail fold shadow
+    return g;
+  }
+
+  // ---------- fingers (thumb on the viewer's right for the back of a right hand) ----------
+  digit(326, 262, 39, 136, 7, 3);     // index
+  digit(274, 252, 41, 168, 1, 3);     // middle
+  digit(222, 258, 39, 154, -4, 3);    // ring
+  digit(174, 276, 34, 112, -10, 3);   // little
+  digit(352, 348, 56, 142, 46, 2);    // thumb
+
+  // ---------- back of the hand ----------
+  const palmPts = [[344, 286], [336, 306], [344, 330], [352, 350], [356, 386], [354, 418], [340, 448], [316, 466], [280, 474], [232, 474], [198, 464], [180, 440], [168, 408], [160, 372], [156, 334], [156, 300], [158, 280], [174, 272], [222, 254], [274, 248], [326, 258], [344, 270]];
+  const palmD = smooth(palmPts, true);
+  el('path', { d: palmD, fill: 'url(#palm)' });
+  el('path', { d: palmD, fill: 'url(#form)' });
+  const pc = el('clipPath', { id: 'handClip' }, defs);
+  el('path', { d: palmD }, pc);
+  const sh = el('g', { 'clip-path': 'url(#handClip)' });
+  soft(sh, 256, 300, 100, 24, '#d98a74', 0.14, 'b14');                   // redder over the knuckles
+  soft(sh, 256, 380, 70, 70, HI, 0.22, 'b14');                           // dorsal convexity
+  soft(sh, 170, 380, 12, 60, SHADOW, 0.25, 'b14');                       // ulnar edge
+  soft(sh, 356, 300, 10, 30, SHADOW, 0.2, 'b8');                         // radial edge below the thumb
+  soft(sh, 352, 396, 10, 16, SHADOW, 0.22, 'b8');                        // anatomical snuffbox
+  // extensor tendons fanning from the wrist to the knuckles
+  stroke(sh, 'M264,446 C292,400 314,330 326,274', HI, 3, 0.2, 'b4');
+  stroke(sh, 'M258,446 C264,400 272,330 274,262', HI, 3, 0.2, 'b4');
+  stroke(sh, 'M250,446 C240,400 228,330 222,268', HI, 3, 0.2, 'b4');
+  stroke(sh, 'M242,446 C220,400 198,330 178,286', HI, 3, 0.18, 'b4');
+  stroke(sh, 'M268,446 C296,400 318,330 330,276', SHADOW, 2, 0.12, 'b4');
+  stroke(sh, 'M262,446 C268,400 276,330 278,264', SHADOW, 2, 0.12, 'b4');
+  stroke(sh, 'M254,446 C244,400 232,330 226,270', SHADOW, 2, 0.12, 'b4');
+  stroke(sh, 'M342,440 C354,420 366,392 378,364', HI, 4, 0.2, 'b4');     // thumb extensors
+  // dorsal venous network
+  stroke(sh, 'M300,440 C290,400 280,370 262,350 C250,336 240,320 236,300', '#8fa39a', 2.2, 0.3, 'b2');
+  stroke(sh, 'M330,430 C318,400 300,380 290,356 C282,340 276,330 272,318', '#8fa39a', 2, 0.28, 'b2');
+  stroke(sh, 'M226,446 C230,410 238,380 252,356', '#8fa39a', 2, 0.28, 'b2');
+  stroke(sh, 'M236,300 C250,296 262,304 272,318', '#8fa39a', 1.6, 0.25, 'b2');
+  // knuckles (MCP joints) and their creases
+  const knuckles = [[326, 258], [274, 250], [222, 256], [174, 272]];
+  knuckles.forEach(function (k) {
+    soft(sh, k[0], k[1] + 2, 15, 10, '#c98169', 0.3, 'b4');
+    soft(sh, k[0] - 4, k[1] - 2, 6, 4, HI, 0.25, 'b2');
+    stroke(sh, 'M' + (k[0] - 9) + ',' + (k[1] + 4) + ' Q' + k[0] + ',' + (k[1] + 8) + ' ' + (k[0] + 9) + ',' + (k[1] + 4), SHADOW, 1, 0.3);
+    stroke(sh, 'M' + (k[0] - 7) + ',' + (k[1] + 9) + ' Q' + k[0] + ',' + (k[1] + 12) + ' ' + (k[0] + 7) + ',' + (k[1] + 9), SHADOW, 0.9, 0.22);
+  });
+  soft(sh, 214, 448, 10, 7, HI, 0.3, 'b4');                             // ulnar head at the wrist
+
+  // ---------- sleeve ----------
+  el('path', { d: 'M140,512 L144,492 C186,478 326,478 368,492 L372,512 Z', fill: 'url(#shirt)' });
+  stroke(svg, 'M146,494 C190,482 322,482 366,494', '#0c1016', 3, 0.5);
+
+  // ---------- signature ----------
+  const sig = el('text', { x: 504, y: 505, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#eeeeee', opacity: 0.9 });
+  sig.textContent = '2026-12-17 \u00b7 opencode-go/glm-5.4 \u00b7 max';
+})();
+</script>
+</body>
+</html>

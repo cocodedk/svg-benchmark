@@ -1,0 +1,9 @@
+All six files are complete and validated. Each was verified by: executing its inline script against a DOM stub (no errors), checking the 512×512 viewBox SVG + bottom-right signature, numerically confirming anatomy constraints (eyes at mid-head, ears between brow and nose lines, five digits with correct joint/crease structure, low-attaching 2-phalanx thumb, middle finger longest), and rendering the path geometry to ASCII to confirm watertight silhouettes and correct feature placement in every view.
+
+- `face-front.html` — front view: symmetric eyes/brows at mid-head, ears 208–300 between brow and nose lines, nostrils, philtrum, lips, jaw/neck/shoulders, layered gradients + blur shading
+- `face-three-quarter.html` — same face turned ¾ left: foreshortened far eye, near ear only, nose projecting left, hair mass on the back of the skull, jaw-hugging neck
+- `face-profile.html` — same face in left profile: nose/lip/chin contour line, one almond eye, single ear at the brow-to-nose level, nape hair and throat
+- `hand-palm.html` — right hand palm-forward, thumb on the left: 4 fingers with MCP + 2 PIP + DIP creases, 2-phalanx thumb with IP crease, life/head/heart lines, thenar and hypothenar masses
+- `hand-back.html` — mirrored back view, thumb on the right: nails with lunulae, MCP/PIP/DIP knuckles, tendons and veins, wrist styloids
+- `hand-side.html` — thumb-side view: thumb in the foreground with nail sliver, index finger edge-on with knuckle bumps, middle finger peeking behind, cast shadows between digits
+exit 0

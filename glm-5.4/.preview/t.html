@@ -1,0 +1,9 @@
+<html><body><script>
+const NS='http://www.w3.org/2000/svg';
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 512 512');document.body.appendChild(svg);
+const d=document.createElementNS(NS,'defs');svg.appendChild(d);
+const f=document.createElementNS(NS,'filter');f.setAttribute('id','b');d.appendChild(f);
+const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','8');f.appendChild(g);
+const r=document.createElementNS(NS,'rect');r.setAttribute('width','512');r.setAttribute('height','512');r.setAttribute('fill','#eee');svg.appendChild(r);
+const c=document.createElementNS(NS,'circle');c.setAttribute('cx','256');c.setAttribute('cy','256');c.setAttribute('r','80');c.setAttribute('fill','#c33');c.setAttribute('filter','url(#b)');svg.appendChild(c);
+</script></body></html>

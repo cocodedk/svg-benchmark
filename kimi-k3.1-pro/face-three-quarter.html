@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Adult face — three-quarter view</title>
+</head>
+<body>
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-labelledby', 'title desc');
+  document.body.style.cssText = 'margin:0;min-height:100vh;display:grid;place-items:center;background:#c9bbb2;';
+  svg.style.cssText = 'display:block;max-width:100%;height:auto;box-shadow:0 18px 60px #493b3530;';
+  function el(tag, attrs = {}, parent = svg) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k,v] of Object.entries(attrs)) k === 'text' ? n.textContent = v : n.setAttribute(k,v);
+    parent.appendChild(n);
+    return n;
+  }
+  const P = (d, fill, a = {}, p = svg) => el('path', {d, fill, ...a}, p);
+  const C = (cx, cy, r, fill, a = {}, p = svg) => el('circle', {cx, cy, r, fill, ...a}, p);
+  const E = (cx, cy, rx, ry, fill, a = {}, p = svg) => el('ellipse', {cx, cy, rx, ry, fill, ...a}, p);
+  const defs = el('defs');
+  function gradient(id, type, attrs, stops) {
+    const g = el(type, {id, ...attrs}, defs);
+    stops.forEach(([offset,color,opacity=1]) => el('stop', {offset,'stop-color':color,'stop-opacity':opacity}, g));
+  }
+  function blur(id, d) {
+    const f = el('filter', {id,x:'-40%',y:'-40%',width:'180%',height:'180%'}, defs);
+    el('feGaussianBlur', {stdDeviation:d}, f);
+  }
+  el('title', {id:'title',text:'The same adult face turned three-quarters'});
+  el('desc', {id:'desc',text:'An anatomical three-quarter portrait with a narrow far eye, broad near cheek, visible rear ear, and a projecting nasal bridge.'});
+
+  gradient('bg','radialGradient',{cx:'46%',cy:'35%',r:'76%'},[['0%','#f5eee7'],['52%','#ded1c8'],['100%','#ad9990']]);
+  gradient('skin','linearGradient',{x1:'137',y1:'170',x2:'378',y2:'300',gradientUnits:'userSpaceOnUse'},[
+    ['0%','#a96756'],['24%','#d39478'],['51%','#e3a88b'],['77%','#c78369'],['100%','#8c5145']
+  ]);
+  gradient('neck','linearGradient',{x1:'202',y1:'390',x2:'326',y2:'435',gradientUnits:'userSpaceOnUse'},[
+    ['0%','#8c5246'],['42%','#ca876d'],['70%','#b6755e'],['100%','#704139']
+  ]);
+  gradient('ear','linearGradient',{x1:'126',y1:'238',x2:'169',y2:'270',gradientUnits:'userSpaceOnUse'},[
+    ['0%','#a86453'],['55%','#d69376'],['100%','#895044']
+  ]);
+  gradient('hair','linearGradient',{x1:'150',y1:'65',x2:'364',y2:'185',gradientUnits:'userSpaceOnUse'},[
+    ['0%','#211d20'],['34%','#4b3730'],['57%','#302629'],['100%','#17191d']
+  ]);
+  gradient('eyeWhite','linearGradient',{x1:'0',y1:'0',x2:'0',y2:'1'},[['0%','#c9bbae'],['42%','#f3ede5'],['100%','#d7c5b8']]);
+  gradient('iris','radialGradient',{cx:'38%',cy:'35%',r:'65%'},[['0%','#a7a77d'],['38%','#74877a'],['72%','#405e55'],['100%','#233d38']]);
+  gradient('lip','linearGradient',{x1:'0',y1:'0',x2:'0',y2:'1'},[['0%','#8d4d49'],['52%','#b96e65'],['100%','#d18b7b']]);
+  gradient('shirt','linearGradient',{x1:'120',y1:'465',x2:'390',y2:'510',gradientUnits:'userSpaceOnUse'},[['0%','#243b3d'],['48%','#47605b'],['100%','#203437']]);
+  gradient('light','radialGradient',{cx:'42%',cy:'38%',r:'62%'},[['0%','#ffd2b2',.58],['65%','#efb093',.16],['100%','#efb093',0]]);
+  blur('soft',5); blur('soft2',2);
+
+  P('M0 0H512V512H0Z','url(#bg)');
+  E(256,493,191,18,'#4e3b36',{opacity:.17,filter:'url(#soft)'});
+  P('M103 512C110 481 141 460 190 448C209 472 234 486 266 486C296 484 318 471 334 447C377 460 402 482 409 512Z','url(#shirt)');
+  P('M205 359C214 400 210 429 190 448C205 472 232 488 265 488C296 486 320 470 334 447C311 429 307 400 312 354Z','url(#neck)');
+  P('M209 377C237 412 286 413 310 373C305 403 309 425 318 438C286 454 237 452 204 432C211 413 212 394 209 377Z','#704039',{opacity:.28,filter:'url(#soft)'});
+  P('M190 448Q219 480 266 486Q309 478 334 447L323 479L298 512H230L202 480Z','#203537',{opacity:.55});
+  P('M190 448Q219 480 266 486Q309 478 334 447','none',{stroke:'#799087','stroke-width':2,opacity:.55});
+  P('M177 469Q151 484 145 512M347 468Q369 483 377 512','none',{stroke:'#729087','stroke-width':1.2,opacity:.35});
+
+  // Only the rear ear remains visible after the yaw of the head.
+  P('M149 215C132 207 122 223 125 250C128 282 139 311 153 318C164 324 171 307 164 288L158 235Z','url(#ear)',{stroke:'#824b40','stroke-width':.8});
+  P('M145 230C134 226 132 241 136 261C140 283 146 299 153 302C160 305 159 292 154 284C148 273 149 260 153 251C158 242 153 232 145 230Z','#854b42',{opacity:.66});
+  P('M145 235C136 237 140 256 145 266C151 276 154 286 151 295','none',{stroke:'#e0a086','stroke-width':2.2,opacity:.64});
+  P('M137 277Q145 269 154 279','none',{stroke:'#6e3d37','stroke-width':2,opacity:.6});
+  E(153,307,5,7,'#dfa083',{opacity:.4});
+
+  P('M247 58C190 60 151 91 140 145C132 184 139 222 140 259C141 318 162 367 204 401C229 421 259 431 282 422C324 405 350 364 361 319C370 282 373 247 374 203C376 146 353 95 312 72C292 61 269 56 247 58Z','url(#skin)',{stroke:'#825044','stroke-width':.65,'stroke-opacity':.4});
+  P('M143 150C134 208 139 275 153 318C166 360 196 395 243 419C209 411 174 383 156 347C136 306 130 242 138 192Z','#693c37',{opacity:.27,filter:'url(#soft)'});
+  P('M354 126C373 174 376 234 363 291C353 341 328 385 286 416C323 397 349 360 361 319C374 274 379 208 366 161Z','#6e3f38',{opacity:.19,filter:'url(#soft)'});
+  E(318,289,51,65,'url(#light)',{transform:'rotate(16 318 289)'});
+  E(204,289,34,52,'url(#light)',{opacity:.25,transform:'rotate(-17 204 289)'});
+  E(266,151,76,65,'url(#light)',{opacity:.36});
+  P('M180 335C200 373 235 402 276 407C309 393 334 365 347 334C336 379 312 408 282 423C243 432 198 389 180 335Z','#7b463e',{opacity:.13,filter:'url(#soft)'});
+  E(278,397,37,18,'url(#light)',{opacity:.3});
+
+  // Perspective compresses the far orbit while the near eye keeps its full width.
+  P('M159 241C173 222 202 222 224 240C204 229 180 229 166 247Z','#70433b',{opacity:.3,filter:'url(#soft2)'});
+  P('M269 238C291 218 329 219 349 241L342 247C325 228 294 227 269 238Z','#73443b',{opacity:.25,filter:'url(#soft2)'});
+  P('M166 235C180 224 205 225 219 239M274 237C292 222 324 222 341 235','none',{stroke:'#895448','stroke-width':1.25,opacity:.62});
+  const farEye = 'M167 247C178 236 191 234 206 238C213 240 218 244 220 249C204 256 182 257 167 247Z';
+  const nearEye = 'M273 248C284 236 301 232 318 235C330 237 338 242 343 248C328 259 299 261 273 248Z';
+  const clipFar = el('clipPath',{id:'farEye'},defs); P(farEye,'#fff',{},clipFar);
+  const clipNear = el('clipPath',{id:'nearEye'},defs); P(nearEye,'#fff',{},clipNear);
+  function eye(id, shape, cx, radius) {
+    const g = el('g',{'clip-path':`url(#${id})`});
+    P(shape,'url(#eyeWhite)',{},g);
+    C(cx,246,radius+1.2,'#2b4039',{opacity:.28},g);
+    C(cx,246,radius,'url(#iris)',{stroke:'#30483f','stroke-width':1},g);
+    C(cx,246,radius*.7,'none',{stroke:'#b0ae79','stroke-width':.65,opacity:.65},g);
+    for(let i=0;i<16;i++) {
+      const a=i*Math.PI/8;
+      P(`M${cx+Math.cos(a)*radius*.5} ${246+Math.sin(a)*radius*.5}L${cx+Math.cos(a)*radius*.91} ${246+Math.sin(a)*radius*.91}`,'none',{stroke:i%2?'#c0ba83':'#233f38','stroke-width':.6,opacity:.65},g);
+    }
+    C(cx,246,radius*.42,'#172422',{},g);
+    C(cx-3.4,241.8,2.8,'#fffaf0',{opacity:.9},g);
+    C(cx+3.8,251,1.1,'#d9ede2',{opacity:.6},g);
+    P('M160 232H349V242C305 233 203 234 160 243Z','#6e443d',{opacity:.14},g);
+  }
+  eye('farEye',farEye,194,10.6);
+  eye('nearEye',nearEye,308,12.2);
+  P('M167 247C178 236 191 234 206 238C213 240 218 244 220 249','none',{stroke:'#553b36','stroke-width':2,'stroke-linecap':'round'});
+  P('M273 248C284 236 301 232 318 235C330 237 338 242 343 248','none',{stroke:'#503631','stroke-width':2.2,'stroke-linecap':'round'});
+  P('M169 250C184 258 204 256 218 250M276 251C297 260 325 259 340 250','none',{stroke:'#996051','stroke-width':1.05,opacity:.85});
+  P('M174 255C187 263 205 261 215 255M281 256C298 265 323 264 336 255','none',{stroke:'#efb297','stroke-width':1.15,opacity:.5});
+  P('M167 247L162 246M343 248L348 246','none',{stroke:'#573b36','stroke-width':1.3,'stroke-linecap':'round'});
+  P('M163 220C177 209 202 208 224 221C204 215 183 216 167 226Z','#49352f');
+  P('M272 219C295 205 326 207 345 220L340 227C321 214 295 213 272 219Z','#41302c');
+  ['M169 220l6 -6','M178 216l6 -5','M188 214l5 -4','M198 214l4 -4','M209 216l3 -4','M280 216l-3 -4','M291 213l-4 -4','M303 211l-5 -4','M315 212l-6 -4','M327 215l-6 -5','M338 219l-7 -5'].forEach(d=>P(d,'none',{stroke:'#79604b','stroke-width':.75,opacity:.6}));
+
+  // The bridge moves toward the near side; the far ala is partly occluded.
+  P('M251 224C249 249 245 276 245 293C238 302 241 315 254 320C248 311 253 304 256 296C259 272 260 247 260 225Z','#7c473e',{opacity:.31,filter:'url(#soft2)'});
+  P('M268 225C273 252 276 275 282 290C294 296 300 306 292 315C289 306 280 305 275 297C268 275 264 247 268 225Z','#844b40',{opacity:.22,filter:'url(#soft2)'});
+  P('M258 226C258 250 255 276 257 292C258 302 266 308 275 307C283 306 286 300 281 292C275 274 271 249 269 226Z','url(#light)',{opacity:.62});
+  E(276,298,23,20,'url(#light)',{opacity:.63});
+  P('M251 296C243 301 242 311 248 317C254 322 262 319 266 315M282 292C292 294 299 305 294 313C290 320 281 321 274 315','none',{stroke:'#a26150','stroke-width':1.35,opacity:.65});
+  P('M246 313C250 308 258 308 263 313C257 312 253 315 250 318Z','#57342f',{opacity:.85});
+  P('M294 311C289 306 280 307 275 313C282 311 287 314 290 317Z','#4c302c',{opacity:.94});
+  P('M263 318Q270 322 276 317','none',{stroke:'#995b4c','stroke-width':1.05});
+  P('M262 326Q259 337 264 343M275 327Q279 336 276 342','none',{stroke:'#915348','stroke-width':.85,opacity:.36});
+  P('M245 324C235 336 230 346 226 352M286 322C296 332 301 344 305 350','none',{stroke:'#935649','stroke-width':1.05,opacity:.36});
+
+  P('M219 360C232 354 242 345 253 348C260 350 264 353 268 353C273 351 277 347 283 347C295 347 304 355 315 358C297 364 283 366 268 366C249 366 234 364 219 360Z','#95504c');
+  P('M219 360C235 364 250 366 268 366C285 366 300 363 315 358C304 376 288 385 270 386C250 386 233 377 219 360Z','url(#lip)');
+  P('M222 360C239 358 253 361 268 360C284 360 297 357 312 358C297 366 284 370 269 370C251 370 237 366 222 360Z','#633a36');
+  P('M235 373C252 380 282 379 301 369C288 383 254 387 235 373Z','#efaa94',{opacity:.36,filter:'url(#soft2)'});
+  P('M219 360Q224 358 230 360M306 358Q311 356 315 358','none',{stroke:'#673e38','stroke-width':1.1,'stroke-linecap':'round'});
+  P('M252 393Q272 399 291 391','none',{stroke:'#8e5649','stroke-width':1,opacity:.32});
+
+  [[177,280,.7],[185,277,.6],[195,282,.65],[205,278,.5],[215,284,.6],[229,282,.5],[242,286,.5],[252,282,.45],[264,286,.5],[282,282,.55],[296,279,.65],[308,282,.55],[321,277,.7],[332,282,.6],[340,286,.5],[187,292,.45],[207,293,.45],[315,293,.45],[335,292,.45]].forEach(([x,y,r])=>C(x,y,r,'#865444',{opacity:.29}));
+
+  P('M141 205C132 157 137 111 161 82C185 55 216 44 253 44C303 42 342 61 361 94C377 121 378 162 368 204L360 174C355 146 343 128 323 118C296 105 270 109 246 92C235 84 227 75 223 65C207 90 188 106 165 117C150 138 150 166 151 191Z','url(#hair)',{stroke:'#211d20','stroke-width':1});
+  ['M223 64C202 71 178 91 163 117','M229 59C205 53 174 76 153 110','M239 55C213 43 176 63 149 98','M249 55C283 48 327 67 349 99','M243 63C279 62 320 80 343 113','M241 72C270 91 305 91 330 119','M215 73C196 92 176 104 160 130','M204 85C184 105 165 116 156 146','M349 104C364 130 367 157 361 183','M154 119C143 145 144 173 150 196','M269 59C304 61 333 80 352 111'].forEach((d,i)=>P(d,'none',{stroke:i%3===0?'#80604a':'#5d4438','stroke-width':i%3===0?1.4:1,opacity:i%3===0?.45:.55,'stroke-linecap':'round'}));
+  P('M223 65Q231 54 242 51','none',{stroke:'#b18a68','stroke-width':1.2,opacity:.45});
+  P('M150 178C145 198 147 217 151 230L158 216L157 178Z','#2b2324');
+  P('M360 174Q370 196 364 219L357 204Z','#211e21');
+
+  el('text',{x:498,y:499,'text-anchor':'end',fill:'#f5e9df',opacity:.82,'font-family':'Arial, Helvetica, sans-serif','font-size':9,'letter-spacing':.25,text:'2026-12-17 · opencode-go/kimi-k3.1-pro · max'});
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>

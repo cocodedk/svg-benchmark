@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Adult face — front view</title>
+</head>
+<body>
+<script>
+(() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-labelledby', 'title desc');
+  document.body.style.cssText = 'margin:0;min-height:100vh;display:grid;place-items:center;background:#c9bbb2;';
+  svg.style.cssText = 'display:block;max-width:100%;height:auto;box-shadow:0 18px 60px #493b3530;';
+
+  function el(tag, attrs = {}, parent = svg) {
+    const node = document.createElementNS(NS, tag);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (key === 'text') node.textContent = value;
+      else node.setAttribute(key, value);
+    }
+    parent.appendChild(node);
+    return node;
+  }
+  const P = (d, fill, a = {}, p = svg) => el('path', {d, fill, ...a}, p);
+  const C = (cx, cy, r, fill, a = {}, p = svg) => el('circle', {cx, cy, r, fill, ...a}, p);
+  const E = (cx, cy, rx, ry, fill, a = {}, p = svg) => el('ellipse', {cx, cy, rx, ry, fill, ...a}, p);
+  const defs = el('defs');
+  function gradient(id, type, attrs, stops) {
+    const g = el(type, {id, ...attrs}, defs);
+    stops.forEach(([offset, color, opacity = 1]) => el('stop', {offset, 'stop-color': color, 'stop-opacity': opacity}, g));
+  }
+  function blur(id, deviation) {
+    const f = el('filter', {id, x: '-40%', y: '-40%', width: '180%', height: '180%'}, defs);
+    el('feGaussianBlur', {stdDeviation: deviation}, f);
+  }
+  el('title', {id: 'title', text: 'Realistic adult face, front view'});
+  el('desc', {id: 'desc', text: 'A warm-lit anatomical portrait with eyes at mid-head, ears aligned from brow to nose base, and graduated skin shading.'});
+
+  gradient('bg', 'radialGradient', {cx: '46%', cy: '35%', r: '76%'}, [
+    ['0%', '#f5eee7'], ['52%', '#ded1c8'], ['100%', '#ad9990']
+  ]);
+  gradient('skin', 'linearGradient', {x1: '145', y1: '160', x2: '375', y2: '320', gradientUnits: 'userSpaceOnUse'}, [
+    ['0%', '#bd7b62'], ['24%', '#e4aa8d'], ['49%', '#dda084'], ['76%', '#c48269'], ['100%', '#8c5145']
+  ]);
+  gradient('ear', 'linearGradient', {x1: '125', y1: '235', x2: '385', y2: '280', gradientUnits: 'userSpaceOnUse'}, [
+    ['0%', '#b8735e'], ['45%', '#d9977b'], ['100%', '#9a594b']
+  ]);
+  gradient('neck', 'linearGradient', {x1: '205', y1: '390', x2: '310', y2: '445', gradientUnits: 'userSpaceOnUse'}, [
+    ['0%', '#9e5f4f'], ['42%', '#cd8a70'], ['70%', '#b6755e'], ['100%', '#75453d']
+  ]);
+  gradient('hair', 'linearGradient', {x1: '160', y1: '65', x2: '355', y2: '195', gradientUnits: 'userSpaceOnUse'}, [
+    ['0%', '#211d20'], ['34%', '#4b3730'], ['57%', '#302629'], ['100%', '#17191d']
+  ]);
+  gradient('eyeWhite', 'linearGradient', {x1: '0', y1: '0', x2: '0', y2: '1'}, [
+    ['0%', '#cbbfb4'], ['42%', '#f3ede5'], ['100%', '#d9c9bc']
+  ]);
+  gradient('iris', 'radialGradient', {cx: '38%', cy: '35%', r: '65%'}, [
+    ['0%', '#a7a77d'], ['38%', '#74877a'], ['72%', '#405e55'], ['100%', '#233d38']
+  ]);
+  gradient('lip', 'linearGradient', {x1: '0', y1: '0', x2: '0', y2: '1'}, [
+    ['0%', '#8d4d49'], ['52%', '#b96e65'], ['100%', '#d18b7b']
+  ]);
+  gradient('shirt', 'linearGradient', {x1: '120', y1: '465', x2: '390', y2: '510', gradientUnits: 'userSpaceOnUse'}, [
+    ['0%', '#243b3d'], ['48%', '#47605b'], ['100%', '#203437']
+  ]);
+  gradient('cheekLight', 'radialGradient', {cx: '45%', cy: '42%', r: '58%'}, [
+    ['0%', '#ffd2b2', .55], ['65%', '#eeb093', .17], ['100%', '#eeb093', 0]
+  ]);
+  gradient('noseLight', 'radialGradient', {cx: '40%', cy: '35%', r: '65%'}, [
+    ['0%', '#ffd5b5', .65], ['60%', '#efb394', .2], ['100%', '#efb394', 0]
+  ]);
+  blur('soft', 5);
+  blur('soft2', 2);
+
+  P('M0 0H512V512H0Z', 'url(#bg)');
+  E(256, 493, 191, 18, '#4e3b36', {opacity: .17, filter: 'url(#soft)'});
+  P('M104 512C110 482 139 460 187 448C205 473 226 485 256 486C286 485 307 473 325 448C373 460 402 482 408 512Z', 'url(#shirt)');
+  P('M205 360C211 402 207 430 187 448C199 472 224 487 256 488C288 487 313 472 325 448C305 430 301 402 307 360Z', 'url(#neck)');
+  P('M207 381C228 408 281 414 305 380C301 404 302 421 308 437C282 453 230 451 204 435C210 416 210 399 207 381Z', '#75453e', {opacity: .27, filter: 'url(#soft)'});
+  P('M187 448C205 470 227 482 256 483C285 482 307 470 325 448L314 480L288 512H224L198 480Z', '#1e3133', {opacity: .5});
+  P('M187 448Q211 479 256 486Q301 479 325 448', 'none', {stroke: '#799087', 'stroke-width': 2, opacity: .55});
+  P('M177 469Q153 482 145 512M335 469Q359 482 367 512', 'none', {stroke: '#729087', 'stroke-width': 1.2, opacity: .35});
+
+  // Ear crowns align with the brow; their lobes end at the nasal base.
+  P('M149 218C132 211 123 224 125 249C127 279 137 309 151 318C162 325 169 309 163 291L158 237Z', 'url(#ear)', {stroke: '#875044', 'stroke-width': .8});
+  P('M363 218C380 211 389 224 387 249C385 279 375 309 361 318C350 325 343 309 349 291L354 237Z', 'url(#ear)', {stroke: '#75453e', 'stroke-width': .8});
+  P('M145 232C134 226 132 240 135 258C138 279 144 298 152 302C158 305 159 294 154 285C148 274 148 260 153 252C158 244 153 234 145 232Z', '#8c5048', {opacity: .6});
+  P('M367 232C378 226 380 240 377 258C374 279 368 298 360 302C354 305 353 294 358 285C364 274 364 260 359 252C354 244 359 234 367 232Z', '#824940', {opacity: .65});
+  P('M145 237C136 237 139 258 145 266C151 274 153 286 151 294M367 237C376 237 373 258 367 266C361 274 359 286 361 294', 'none', {stroke: '#e1a084', 'stroke-width': 2.2, opacity: .65});
+  P('M137 276Q145 269 153 278M375 276Q367 269 359 278', 'none', {stroke: '#713f3a', 'stroke-width': 2, opacity: .55});
+  E(151, 307, 5, 7, '#e6a184', {opacity: .42});
+  E(361, 307, 5, 7, '#d99578', {opacity: .35});
+
+  P('M256 61C197 60 157 91 145 144C137 181 141 222 144 263C148 316 165 362 202 397C221 414 240 426 256 428C272 426 291 414 310 397C347 362 364 316 368 263C371 222 375 181 367 144C355 91 315 60 256 61Z', 'url(#skin)', {stroke: '#855044', 'stroke-width': .65, 'stroke-opacity': .4});
+
+  // Large planes: temple shade, zygomatic light, jaw bounce, and chin.
+  P('M148 157C145 221 142 278 159 325C174 367 207 402 244 420C211 412 178 384 160 348C140 308 134 250 141 202Z', '#713e39', {opacity: .22, filter: 'url(#soft)'});
+  P('M356 148C370 201 369 262 353 315C341 356 316 392 278 417C310 403 338 374 354 338C374 292 379 219 367 169Z', '#673b37', {opacity: .2, filter: 'url(#soft)'});
+  E(201, 293, 53, 62, 'url(#cheekLight)', {transform: 'rotate(-18 201 293)'});
+  E(316, 292, 46, 59, 'url(#cheekLight)', {opacity: .48, transform: 'rotate(17 316 292)'});
+  E(247, 158, 78, 67, 'url(#cheekLight)', {opacity: .38});
+  P('M176 327C191 361 219 390 254 402C285 393 316 366 333 334C322 377 293 413 256 426C219 413 188 376 176 327Z', '#7c463e', {opacity: .12, filter: 'url(#soft)'});
+  E(258, 396, 40, 19, 'url(#cheekLight)', {opacity: .3});
+  P('M168 278C177 272 187 270 195 272M317 272C325 270 335 272 344 278', 'none', {stroke: '#f2b296', 'stroke-width': 1.3, opacity: .34});
+
+  // Orbital hollows and the upper-lid folds sit above the eye fissures.
+  P('M164 242C176 222 211 219 234 238C215 227 185 228 171 247Z', '#79483f', {opacity: .25, filter: 'url(#soft2)'});
+  P('M278 238C301 219 336 222 348 242L341 247C327 228 297 227 278 238Z', '#704139', {opacity: .26, filter: 'url(#soft2)'});
+  P('M172 235C188 222 215 224 229 237M283 237C297 224 324 222 340 235', 'none', {stroke: '#895448', 'stroke-width': 1.3, opacity: .65});
+
+  const leftEye = 'M174 247C185 235 199 232 214 236C221 238 226 242 230 248C216 257 192 261 174 247Z';
+  const rightEye = 'M282 248C286 242 291 238 298 236C313 232 327 235 338 247C320 261 296 257 282 248Z';
+  const clipL = el('clipPath', {id: 'eyeL'}, defs); P(leftEye, '#fff', {}, clipL);
+  const clipR = el('clipPath', {id: 'eyeR'}, defs); P(rightEye, '#fff', {}, clipR);
+  function eye(which, shape, cx) {
+    const g = el('g', {'clip-path': `url(#${which})`});
+    P(shape, 'url(#eyeWhite)', {}, g);
+    E(cx, 247, 14, 14, '#263d37', {opacity: .3}, g);
+    C(cx, 246, 12.3, 'url(#iris)', {stroke: '#30483f', 'stroke-width': 1}, g);
+    C(cx, 246, 8.8, 'none', {stroke: '#b0ae79', 'stroke-width': .65, opacity: .65}, g);
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8;
+      const x1 = cx + Math.cos(a) * 6.2, y1 = 246 + Math.sin(a) * 6.2;
+      const x2 = cx + Math.cos(a) * 11.1, y2 = 246 + Math.sin(a) * 11.1;
+      P(`M${x1} ${y1}L${x2} ${y2}`, 'none', {stroke: i % 2 ? '#c0ba83' : '#233f38', 'stroke-width': .65, opacity: .65}, g);
+    }
+    C(cx, 246, 5.2, '#172422', {}, g);
+    C(cx - 3.8, 241.5, 3.1, '#fffaf0', {opacity: .9}, g);
+    C(cx + 4.2, 251.5, 1.25, '#d9ede2', {opacity: .65}, g);
+    P('M169 235H343V243C302 235 210 235 169 243Z', '#6e443d', {opacity: .15}, g);
+  }
+  eye('eyeL', leftEye, 203);
+  eye('eyeR', rightEye, 309);
+  P('M174 247C185 235 199 232 214 236C221 238 226 242 230 248', 'none', {stroke: '#553b36', 'stroke-width': 2.2, 'stroke-linecap': 'round'});
+  P('M282 248C286 242 291 238 298 236C313 232 327 235 338 247', 'none', {stroke: '#503631', 'stroke-width': 2.2, 'stroke-linecap': 'round'});
+  P('M176 249C192 260 214 257 228 249M284 250C298 257 320 260 336 249', 'none', {stroke: '#9b6152', 'stroke-width': 1.05, opacity: .85});
+  P('M180 254C193 265 215 263 225 255M287 255C297 263 319 265 332 254', 'none', {stroke: '#f0b398', 'stroke-width': 1.2, opacity: .55});
+  P('M174 247L169 245M338 247L343 245', 'none', {stroke: '#573b36', 'stroke-width': 1.4, 'stroke-linecap': 'round'});
+  for (const x of [181, 188, 196, 325, 332]) {
+    const dir = x < 256 ? -1 : 1;
+    P(`M${x} 238q${dir * 1.5} -4 ${dir * 3} -5`, 'none', {stroke: '#342b29', 'stroke-width': .65, opacity: .75});
+  }
+
+  P('M169 222C184 209 210 207 232 218C214 214 190 215 174 228Z', '#49352f');
+  P('M280 218C302 207 328 209 343 222L338 228C322 215 298 214 280 218Z', '#41302c');
+  const browHairs = [
+    'M176 221l7 -6','M185 217l7 -6','M195 215l6 -5','M205 214l5 -5','M215 215l4 -5','M225 217l3 -4',
+    'M287 217l-3 -4','M297 215l-4 -5','M307 214l-5 -5','M317 215l-6 -5','M327 217l-7 -6','M336 221l-7 -6'
+  ];
+  browHairs.forEach(d => P(d, 'none', {stroke: '#79604b', 'stroke-width': .75, opacity: .65}));
+
+  // Nasal bridge, tip, alar wings and nostrils are modeled as separate planes.
+  P('M246 224C241 253 236 279 231 296C225 305 227 316 240 320C235 313 240 305 244 298C248 276 251 249 253 225Z', '#824a40', {opacity: .3, filter: 'url(#soft2)'});
+  P('M263 227C267 253 270 277 276 293C284 300 287 309 280 317C278 308 270 306 267 298C262 278 259 251 263 227Z', '#8d5143', {opacity: .18, filter: 'url(#soft2)'});
+  P('M250 225C249 250 245 277 244 293C243 303 249 309 256 309C264 309 270 304 269 295C266 275 263 249 262 225Z', 'url(#noseLight)', {opacity: .75});
+  E(256, 298, 25, 22, 'url(#noseLight)', {opacity: .66});
+  P('M239 296C230 298 225 309 230 316C234 322 243 321 249 315M273 296C282 298 287 309 282 316C278 322 269 321 263 315', 'none', {stroke: '#a36250', 'stroke-width': 1.4, opacity: .65});
+  P('M230 313C234 307 243 307 248 313C241 312 237 315 234 318Z', '#57342f', {opacity: .9});
+  P('M282 313C278 307 269 307 264 313C271 312 275 315 278 318Z', '#4c302c', {opacity: .92});
+  P('M249 317Q256 322 263 317', 'none', {stroke: '#9c5c4e', 'stroke-width': 1.1});
+  P('M255 319C253 328 253 336 256 341C259 336 259 328 257 319', '#8a5046', {opacity: .17, filter: 'url(#soft2)'});
+  P('M247 329Q244 338 247 344M265 329Q268 338 265 344', 'none', {stroke: '#915348', 'stroke-width': .85, opacity: .4});
+  P('M232 321C223 333 220 345 216 352M280 321C289 333 292 345 296 352', 'none', {stroke: '#935649', 'stroke-width': 1.1, opacity: .38});
+
+  P('M211 361C225 355 236 344 246 348C251 350 254 353 256 353C259 353 262 349 267 347C279 344 289 356 302 360C282 363 271 366 256 366C240 366 226 364 211 361Z', '#95504c');
+  P('M211 361C228 365 239 366 256 366C273 366 285 364 302 360C289 379 273 386 256 386C238 386 223 378 211 361Z', 'url(#lip)');
+  P('M214 361C235 358 245 361 256 360C270 360 280 358 299 360C280 367 272 370 256 370C239 370 228 366 214 361Z', '#633a36');
+  P('M224 373C241 379 269 380 288 371C276 382 239 385 224 373Z', '#efaa94', {opacity: .38, filter: 'url(#soft2)'});
+  P('M211 361Q217 359 222 360M290 360Q296 359 302 360', 'none', {stroke: '#673e38', 'stroke-width': 1.2, 'stroke-linecap': 'round'});
+  P('M238 392Q256 398 274 392', 'none', {stroke: '#8e5649', 'stroke-width': 1, opacity: .35});
+
+  // Restrained adult skin detail, concentrated on the nose and malar region.
+  const freckles = [
+    [181,280,.8],[190,276,.65],[199,282,.7],[207,277,.55],[216,284,.75],[225,280,.6],
+    [236,286,.55],[244,283,.55],[253,287,.5],[263,283,.55],[274,286,.6],[286,279,.7],
+    [296,283,.55],[305,276,.65],[315,281,.8],[325,277,.6],[333,283,.65],
+    [185,291,.45],[204,294,.5],[220,291,.45],[291,292,.45],[311,291,.5],[329,291,.45]
+  ];
+  freckles.forEach(([x,y,r]) => C(x,y,r,'#865444',{opacity:.32}));
+
+  // Hair mass and individual directional locks, with a natural side part.
+  P('M143 204C135 156 137 112 162 82C187 54 220 44 258 45C306 44 343 63 362 95C377 122 376 163 367 205L359 172C356 146 346 128 326 117C300 104 273 109 251 92C241 85 234 77 230 67C215 91 193 107 169 116C153 135 151 164 151 190Z', 'url(#hair)', {stroke: '#211d20', 'stroke-width': 1});
+  const hairLocks = [
+    'M230 65C210 70 181 90 166 116','M235 61C215 54 179 76 157 110','M244 57C219 42 178 64 151 98',
+    'M254 56C286 50 327 68 348 99','M249 63C282 63 321 80 342 112','M247 71C276 91 311 89 334 119',
+    'M222 72C203 91 179 101 164 126','M210 83C190 103 169 112 158 143','M348 105C362 128 365 156 361 181',
+    'M155 119C145 144 145 171 149 194','M270 60C303 62 332 79 351 110','M196 67C173 80 155 100 146 128'
+  ];
+  hairLocks.forEach((d,i) => P(d,'none',{stroke:i%3===0?'#80604a':'#5d4438','stroke-width':i%3===0?1.4:1,opacity:i%3===0?.45:.55,'stroke-linecap':'round'}));
+  P('M230 66C235 58 240 54 248 52', 'none', {stroke:'#b18a68','stroke-width':1.2,opacity:.45});
+  P('M150 178C146 197 147 215 151 229L158 217L157 178Z', '#2b2324');
+  P('M362 178C366 197 365 215 361 229L354 217L355 178Z', '#211e21');
+
+  el('text', {
+    x: 498, y: 499, 'text-anchor': 'end', fill: '#f5e9df', opacity: .82,
+    'font-family': 'Arial, Helvetica, sans-serif', 'font-size': 9, 'letter-spacing': .25,
+    text: '2026-12-17 · opencode-go/kimi-k3.1-pro · max'
+  });
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>
