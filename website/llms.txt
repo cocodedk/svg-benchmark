@@ -1,0 +1,25 @@
+# SVG Drawing Benchmark
+
+> A test bench at https://svg.cocode.dk where five open-weight AI models (deepseek-v4-pro, deepseek-v4.1-flash, glm-5.4, kimi-k3.1-pro, minimax-m4) draw six views of a human face and hand (face-front, face-three-quarter, face-profile, hand-palm, hand-back, hand-side), once as hand-written SVG and once as SVG built by plain JavaScript, with each model's working time and token use.
+
+## Pages
+
+- [English](https://svg.cocode.dk/): the bench, one band per model.
+- [Persian (فارسی)](https://svg.cocode.dk/fa/): the same bench in Persian, right to left.
+
+## WebMCP tools
+
+Both pages declare WebMCP tools (`document.modelContext.registerTool`); use them instead of reading the grid.
+
+- `describe`: says what the bench shows: the models, the views, which drawings exist and each model's time and token use. No input. Returns JSON `{language, models, views, kinds, drawings, stats}`.
+- `show_model`: scrolls the page to one model's drawings. Input `{model}`, one of the five model names. Returns JSON `{shown}`.
+
+## Files
+
+- `/<model>/svg/<view>.svg`: a hand-written SVG drawing.
+- `/<model>/js/<view>.html`: a page whose plain JavaScript builds the SVG.
+- `/<model>/stats.json`: input, output, cacheRead, cacheWrite, totalTokens, cost, seconds, runs.
+
+## Source
+
+- [Prompt, runner and drawings](https://github.com/cocodedk/svg-benchmark)

@@ -2,3 +2,7 @@
 !*/.gitkeep
 */png/
 bench.png
+*/run-*.jsonl
+*/run-*.time
+__pycache__/
+*/_*/

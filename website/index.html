@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<!-- SEO keywords:
+     primary:   SVG drawing benchmark
+     secondary: AI models draw hands, open-weight model comparison, LLM SVG generation
+     intent:    informational
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVG Drawing Benchmark: Open Models Draw Hands and Faces</title>
+<meta name="description" content="An SVG drawing benchmark: five open-weight AI models draw the same face and hand views, in hand-written SVG and in JavaScript. Compare every drawing here.">
+<meta name="claude:search" content="A test bench comparing how five open-weight AI models draw human faces and hands. Each model drew six views, three of a face and three of a hand, once as hand-written SVG and once as SVG built by JavaScript. The page shows every drawing in a grid, one band per model.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://svg.cocode.dk/">
+<link rel="alternate" hreflang="en" href="https://svg.cocode.dk/">
+<link rel="alternate" hreflang="fa" href="https://svg.cocode.dk/fa/">
+<link rel="alternate" hreflang="x-default" href="https://svg.cocode.dk/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SVG Drawing Benchmark">
+<meta property="og:title" content="Five open AI models drew hands and faces in SVG. See them all.">
+<meta property="og:description" content="Same prompt, maximum thinking, six views each: faces and hands drawn as SVG by DeepSeek, GLM, Kimi and MiniMax models, with the time and tokens each one took.">
+<meta property="og:url" content="https://svg.cocode.dk/">
+<meta property="og:image" content="https://svg.cocode.dk/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A grid of face and hand tiles on a mint field under the title SVG Drawing Benchmark.">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Five open AI models drew hands and faces in SVG. See them all.">
+<meta name="twitter:description" content="Same prompt, maximum thinking, six views each: faces and hands drawn as SVG by DeepSeek, GLM, Kimi and MiniMax models, with the time and tokens each one took.">
+<meta name="twitter:image" content="https://svg.cocode.dk/og.png">
+<meta name="twitter:image:alt" content="A grid of face and hand tiles on a mint field under the title SVG Drawing Benchmark.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "SVG Drawing Benchmark",
+  "description": "A test bench where five open-weight AI models draw three views of a human face and three of a hand, once as hand-written SVG and once as SVG built by plain JavaScript, with each model's time and token use.",
+  "url": "https://svg.cocode.dk/",
+  "inLanguage": "en",
+  "codeRepository": "https://github.com/cocodedk/svg-benchmark",
+  "programmingLanguage": ["SVG", "JavaScript"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Person",
+    "name": "Babak Bandpey",
+    "url": "https://cocode.dk",
+    "sameAs": ["https://linkedin.com/in/babakbandpey", "https://github.com/cocodedk"]
+  }
+}
+</script>
+</head>
+<body>
+<header><div>
+<nav aria-label="Language"><a href="fa/" class="lang-switch" hreflang="fa" lang="fa">فارسی</a></nav>
+<h1>SVG drawing benchmark: which open model draws hands and faces best?</h1>
+<p>This SVG drawing benchmark gives five open-weight models the same prompt at maximum thinking effort: three views of a face and three of a hand, each drawn once as hand-written SVG and once as SVG built by plain JavaScript. Under each model you see how long it worked and how many tokens it used. Click a drawing to open it alone, or read the <a href="https://github.com/cocodedk/svg-benchmark" target="_blank" rel="noreferrer">prompt and runner on GitHub</a>.</p>
+</div></header>
+<main id="bench"></main>
+<footer>
+  <p>© 2026 <a href="https://cocode.dk" target="_blank" rel="noreferrer">Cocode</a> &nbsp;|&nbsp; Created by <a href="https://linkedin.com/in/babakbandpey" target="_blank" rel="noreferrer">Babak Bandpey</a></p>
+</footer>
+<script>
+window.BENCH_PAGE = {
+  base: '',
+  locale: 'en',
+  t: {
+    noStats: 'no measurement yet',
+    missing: 'not drawn',
+    kinds: { svg: 'Hand-written SVG', js: 'SVG built by JavaScript' },
+    views: { 'face-front': 'face, front', 'face-three-quarter': 'face, three-quarter', 'face-profile': 'face, profile', 'hand-palm': 'hand, palm', 'hand-back': 'hand, back', 'hand-side': 'hand, side' },
+    stats: (min, total, input, output, runs, n) => `${min} min working · ${total} tokens (${input} in, ${output} out) · ${runs} run${n > 1 ? 's' : ''}`
+  }
+};
+</script>
+<script src="bench.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>SVG Drawing Benchmark: social card source</title>
+<!-- Source of og.png (1200x630). Render: chromium --headless --window-size=1200,630 --screenshot=og.png og.html -->
+<style>
+*{box-sizing:border-box}
+:root{--mint:#b8f5d0;--black:#111}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--mint);color:var(--black);font-family:system-ui,"Segoe UI",Roboto,sans-serif;display:grid;grid-template-columns:560px 1fr;gap:40px;padding:64px 64px 0}
+.badge{display:inline-block;border:2px solid var(--black);border-radius:999px;padding:6px 16px;font-size:20px;font-weight:600}
+h1{font-size:76px;line-height:1;margin:28px 0 20px;letter-spacing:-1px}
+p{font-size:27px;line-height:1.35;margin:0 0 28px}
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+li{background:var(--black);color:var(--mint);border-radius:6px;padding:6px 12px;font:600 18px ui-monospace,Menlo,monospace}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-content:start;margin-top:8px}
+.grid svg{background:#fff;border-radius:10px;width:100%;aspect-ratio:1;display:block}
+.grid g{fill:none;stroke:var(--black);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cap{font-size:17px;margin-top:6px;font-weight:600}
+footer{position:absolute;left:0;right:0;bottom:0;height:56px;background:var(--black);color:#fff;display:flex;align-items:center;padding:0 64px;font-size:20px;letter-spacing:.3px}
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">5 open-weight models · 6 views · 60 drawings</span>
+  <h1>SVG Drawing Benchmark</h1>
+  <p>Which open model draws hands and faces best? Hand-written SVG against SVG built by JavaScript, same prompt, maximum thinking.</p>
+  <ul><li>deepseek-v4-pro</li><li>deepseek-v4.1-flash</li><li>glm-5.4</li><li>kimi-k3.1-pro</li><li>minimax-m4</li></ul>
+</main>
+<section class="grid" aria-label="The six views">
+  <div><svg viewBox="0 0 100 100"><g><ellipse cx="50" cy="50" rx="26" ry="33"/><path d="M40 44v3M60 44v3M50 50v10h-4M41 68q9 6 18 0"/></g></svg><div class="cap">face, front</div></div>
+  <div><svg viewBox="0 0 100 100"><g><path d="M38 20q34-8 38 28q2 30-24 36q-22 2-28-26q-4-26 14-38z"/><path d="M50 44v3M66 44v3M62 50l4 10h-5M52 68q8 5 14 0"/></g></svg><div class="cap">face, ¾ view</div></div>
+  <div><svg viewBox="0 0 100 100"><g><path d="M60 18q-30-2-32 30q0 30 24 36l10-4v-8l4-2-2-4 3-3-2-4 8-4-8-14q0-20-5-23z"/><path d="M62 44h3"/></g></svg><div class="cap">face, profile</div></div>
+  <div><svg viewBox="0 0 100 100"><g><path d="M34 88V56l-10-14q-2-6 4-6l10 12V18q0-5 5-5t5 5v26V12q0-5 5-5t5 5v32V16q0-5 5-5t5 5v30V26q0-5 5-5t5 5v36q0 18-14 26z"/><path d="M44 66q8 4 18-4"/></g></svg><div class="cap">hand, palm</div></div>
+  <div><svg viewBox="0 0 100 100"><g><path d="M34 88V56l-10-14q-2-6 4-6l10 12V18q0-5 5-5t5 5v26V12q0-5 5-5t5 5v32V16q0-5 5-5t5 5v30V26q0-5 5-5t5 5v36q0 18-14 26z"/><path d="M40 20h6M50 14h6M60 18h6M70 28h6"/></g></svg><div class="cap">hand, back</div></div>
+  <div><svg viewBox="0 0 100 100"><g><path d="M42 90V58l-4-18-2-24q0-6 6-6t6 6l4 26 6-6q4-4 9-2l6 3q3 3-1 6l-12 8-4 10v14q0 12-6 20"/><path d="M48 44v10"/></g></svg><div class="cap">hand, side</div></div>
+</section>
+<footer>Built by Babak Bandpey · cocode.dk · linkedin.com/in/babakbandpey</footer>
+</body>
+</html>

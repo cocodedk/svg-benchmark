@@ -1,0 +1,23 @@
+# SVG Drawing Benchmark
+
+> A test bench that compares how open-weight AI models (deepseek-v4-pro, deepseek-v4.1-flash, glm-5.4, kimi-k3.1-pro, minimax-m4) draw human faces and hands as hand-written SVG and as SVG built by plain JavaScript, with each model's working time and token use.
+
+This repository holds the shared prompt, the runner, each model's drawings and statistics, and the site. The live site serves its own `/llms.txt` with the site's WebMCP tools.
+
+## Site
+
+- [English](https://svg.cocode.dk/): the bench, one band per model.
+- [Persian (فارسی)](https://svg.cocode.dk/fa/): the same bench in Persian.
+- [Site llms.txt](https://svg.cocode.dk/llms.txt): the pages, their WebMCP tools and the drawing files.
+
+## Repository
+
+- [README](https://github.com/cocodedk/svg-benchmark/blob/main/README.md): what the bench is, how to run a model, what `stats.json` holds.
+- [PROMPT.md](https://github.com/cocodedk/svg-benchmark/blob/main/PROMPT.md): the prompt every model gets.
+- [scripts/run-model.sh](https://github.com/cocodedk/svg-benchmark/blob/main/scripts/run-model.sh): runs one model on the prompt.
+- [scripts/stats.py](https://github.com/cocodedk/svg-benchmark/blob/main/scripts/stats.py): sums a model's tokens and time into `stats.json`.
+
+## Optional
+
+- [CONTRIBUTING](https://github.com/cocodedk/svg-benchmark/blob/main/CONTRIBUTING.md): hooks, checks and branch naming.
+- [LICENSE](https://github.com/cocodedk/svg-benchmark/blob/main/LICENSE): Apache-2.0.

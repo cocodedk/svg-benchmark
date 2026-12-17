@@ -1,0 +1,10 @@
+{
+ "input": 88704,
+ "output": 49885,
+ "cacheRead": 1505280,
+ "cacheWrite": 0,
+ "totalTokens": 1643869,
+ "cost": 0.9773139999999999,
+ "seconds": 834,
+ "runs": 1
+}

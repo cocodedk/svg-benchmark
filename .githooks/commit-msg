@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+TYPES='feat|fix|chore|docs|style|refactor|test|ci|build|perf|revert'
+SUBJECT=$(head -n 1 "$1")
+if ! echo "$SUBJECT" | grep -qE "^($TYPES)(\(.+\))?: .+"; then
+  echo "ERROR: Commit message must follow Conventional Commits."
+  echo "  Example: feat: add user login"
+  echo "  Types: $TYPES"
+  exit 1
+fi

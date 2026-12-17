@@ -1,0 +1,18 @@
+# Normalize all text files to LF on commit
+* text=auto eol=lf
+
+# The drawings are the product: SVG and the JavaScript pages are text and should diff
+*.svg   text eol=lf
+*.html  text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.json  text eol=lf
+*.yml   text eol=lf
+*.md    text eol=lf
+*.css   text eol=lf
+
+# Binary files: never diff or convert
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.woff2 binary
