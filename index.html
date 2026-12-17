@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hands and faces test bench</title>
-<meta name="claude:search" content="A test bench comparing how four open-weight AI models draw human faces and hands. Each model drew six views, three of a face and three of a hand, once as hand-written SVG and once as SVG built by JavaScript. The page shows every drawing in a grid, one band per model.">
+<meta name="claude:search" content="A test bench comparing how five open-weight AI models draw human faces and hands. Each model drew six views, three of a face and three of a hand, once as hand-written SVG and once as SVG built by JavaScript. The page shows every drawing in a grid, one band per model.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mint:#b8f5d0;--line:light-dark(#ddd,#2a2a2a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -31,12 +31,12 @@ a{color:inherit}
 <body>
 <header><div>
 <h1>Which open model draws hands and faces best?</h1>
-<p>Four open-weight models on the same prompt, at maximum thinking effort: three views of a face and three of a hand, each drawn once as hand-written SVG and once as SVG built by plain JavaScript. Click a drawing to open it alone.</p>
+<p>Five open-weight models on the same prompt, at maximum thinking effort: three views of a face and three of a hand, each drawn once as hand-written SVG and once as SVG built by plain JavaScript. Click a drawing to open it alone.</p>
 </div></header>
 <main id="bench"></main>
 <script>
 {
-const MODELS=['deepseek-v4-pro','glm-5.4','kimi-k3.1-pro','minimax-m4'];
+const MODELS=['deepseek-v4-pro','deepseek-v4.1-flash','glm-5.4','kimi-k3.1-pro','minimax-m4'];
 const VIEWS=['face-front','face-three-quarter','face-profile','hand-palm','hand-back','hand-side'];
 const KINDS=[{k:'svg',label:'Hand-written SVG',ext:'svg'},{k:'js',label:'SVG built by JavaScript',ext:'html'}];
 const path=(m,k,v)=>`${m}/${k.k}/${v}.${k.ext}`;
