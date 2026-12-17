@@ -25,13 +25,14 @@ figure{margin:0}
 .box iframe{width:512px;height:512px;transform-origin:0 0}
 .miss{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;opacity:.6}
 figcaption{font-size:13px;margin-top:4px}
+.stats{margin:0;font-size:15px}
 a{color:inherit}
 </style>
 </head>
 <body>
 <header><div>
 <h1>Which open model draws hands and faces best?</h1>
-<p>Five open-weight models on the same prompt, at maximum thinking effort: three views of a face and three of a hand, each drawn once as hand-written SVG and once as SVG built by plain JavaScript. Click a drawing to open it alone.</p>
+<p>Five open-weight models on the same prompt, at maximum thinking effort: three views of a face and three of a hand, each drawn once as hand-written SVG and once as SVG built by plain JavaScript. Under each model: its working time and token use. Click a drawing to open it alone.</p>
 </div></header>
 <main id="bench"></main>
 <script>
@@ -41,9 +42,14 @@ const VIEWS=['face-front','face-three-quarter','face-profile','hand-palm','hand-
 const KINDS=[{k:'svg',label:'Hand-written SVG',ext:'svg'},{k:'js',label:'SVG built by JavaScript',ext:'html'}];
 const path=(m,k,v)=>`${m}/${k.k}/${v}.${k.ext}`;
 const tile=(m,k,v)=>`<figure><a class="box" href="${path(m,k,v)}" data-p="${path(m,k,v)}" data-k="${k.k}"></a><figcaption>${v.replace(/-/g,' ')}</figcaption></figure>`;
-document.getElementById('bench').innerHTML=MODELS.map(m=>`<section id="${m.replace(/\./g,'-')}"><h2>${m}</h2>`+
+document.getElementById('bench').innerHTML=MODELS.map(m=>`<section id="${m.replace(/\./g,'-')}"><h2>${m}</h2><p class="stats" data-m="${m}">no measurement yet</p>`+
   KINDS.map(k=>`<h3>${k.label}</h3><div class="row">${VIEWS.map(v=>tile(m,k,v)).join('')}</div>`).join('')+`</section>`).join('');
-const found={};
+const found={},stats={};
+const num=n=>n.toLocaleString('en');
+document.querySelectorAll('.stats').forEach(async e=>{
+  try{const r=await fetch(`${e.dataset.m}/stats.json`);if(!r.ok)return;const t=await r.json();stats[e.dataset.m]=t;
+    e.textContent=`${Math.round(t.seconds/60)} min working · ${num(t.totalTokens)} tokens (${num(t.input+t.cacheRead)} in, ${num(t.output)} out) · ${t.runs} run${t.runs>1?'s':''}`}catch(x){}
+});
 const fill=async a=>{
   const p=a.dataset.p;let ok=false;
   try{ok=(await fetch(p,{method:'HEAD'})).ok}catch(e){}
@@ -57,9 +63,9 @@ const all=[...document.querySelectorAll('.box')];
 const ready=Promise.all(all.map(fill));
 const mc=navigator.modelContext||document.modelContext;
 if(mc?.registerTool){
-  mc.registerTool({name:'describe',description:'Says what this test bench shows: the models, the views and which drawings exist.',
+  mc.registerTool({name:'describe',description:'Says what this test bench shows: the models, the views, which drawings exist and each model's time and token use.',
     inputSchema:{type:'object',properties:{}},
-    async execute(){await ready;return{content:[{type:'text',text:JSON.stringify({models:MODELS,views:VIEWS,kinds:KINDS.map(k=>k.k),drawings:found})}]}}});
+    async execute(){await ready;return{content:[{type:'text',text:JSON.stringify({models:MODELS,views:VIEWS,kinds:KINDS.map(k=>k.k),drawings:found,stats})}]}}});
   mc.registerTool({name:'show_model',description:'Scrolls the page to one model\'s drawings.',
     inputSchema:{type:'object',properties:{model:{type:'string',enum:MODELS}},required:['model']},
     async execute({model}){const s=document.getElementById(model.replace(/\./g,'-'));s?.scrollIntoView();return{content:[{type:'text',text:JSON.stringify({shown:!!s})}]}}});
