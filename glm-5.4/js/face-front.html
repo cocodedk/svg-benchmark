@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>face-front</title>
+<style>html,body{margin:0;background:#888}svg{display:block}</style>
+</head>
+<body>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+
+  // helper: create an element, set attributes, append
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function path(d, attrs, parent) { return el('path', Object.assign({ d: d }, attrs), parent); }
+  function f(n) { return Math.round(n * 10) / 10; }
+
+  // ---------- defs ----------
+  const defs = el('defs', {});
+  function lin(id, stops, x1, y1, x2, y2) {
+    const g = el('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2 }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1], 'stop-opacity': s[2] === undefined ? 1 : s[2] }, g));
+    return g;
+  }
+  function rad(id, stops, cx, cy, r) {
+    const g = el('radialGradient', { id: id, cx: cx, cy: cy, r: r }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1] }, g));
+    return g;
+  }
+  function blur(id, sd) {
+    const fl = el('filter', { id: id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+    el('feGaussianBlur', { stdDeviation: sd }, fl);
+  }
+  lin('bg', [[0, '#eeebe6'], [1, '#a39d95']], 0, 0, 0, 1);
+  rad('skin', [[0, '#f6d6bd'], [0.45, '#eab99b'], [1, '#c4876a']], 0.4, 0.34, 0.78);
+  lin('sideShade', [[0, '#7d4a33', 0], [0.55, '#7d4a33', 0], [1, '#7d4a33', 0.55]], 0, 0, 1, 0);
+  lin('neck', [[0, '#e4b092'], [0.4, '#d69e80'], [1, '#a86e53']], 0, 0, 1, 0);
+  rad('hairG', [[0, '#6a4629'], [0.55, '#3a2413'], [1, '#150c05']], 0.38, 0.1, 0.95);
+  lin('shirt', [[0, '#46617f'], [1, '#1a2634']], 0, 0, 0, 1);
+  lin('lipUp', [[0, '#b86a60'], [1, '#a05148']], 0, 0, 0, 1);
+  lin('lipLo', [[0, '#c4706a'], [0.55, '#d88e82'], [1, '#ad5c54']], 0, 0, 0, 1);
+  rad('iris', [[0, '#9c7a48'], [0.6, '#6a4d2a'], [1, '#22150a']], 0.5, 0.4, 0.55);
+  rad('earG', [[0, '#edbca0'], [1, '#bd7f63']], 0.35, 0.4, 0.75);
+  blur('soft', 5); blur('softer', 12); blur('blur2', 1.8);
+
+  // ---------- head geometry (symmetric about x=256) ----------
+  const HEAD = 'M256 42 C338 42 400 98 402 182 C406 222 402 258 396 286 C390 312 362 342 330 362 C302 382 290 420 278 434 C270 439 264 441 256 441 C248 441 242 439 234 434 C222 420 210 382 182 362 C150 342 122 312 116 286 C110 258 106 222 110 182 C112 98 174 42 256 42 Z';
+  const clip = el('clipPath', { id: 'headClip' }, defs);
+  path(HEAD, {}, clip);
+
+  // ---------- background, neck, shoulders ----------
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' });
+  path('M196 330 L176 440 C174 468 168 494 164 512 L348 512 C344 494 338 468 336 440 L316 330 Z', { fill: 'url(#neck)' });
+  path('M8 512 C30 462 110 440 170 432 L342 432 C402 440 482 462 504 512 Z', { fill: 'url(#shirt)' });
+  path('M168 432 C176 462 208 478 256 478 C304 478 336 462 344 432 L352 438 C342 474 304 490 256 490 C208 490 170 474 160 438 Z', { fill: '#0f1822' });
+  el('ellipse', { cx: 256, cy: 408, rx: 72, ry: 24, fill: '#5f3622', opacity: 0.6, filter: 'url(#softer)' });
+  path('M190 395 C192 440 196 470 200 512 L170 512 C166 480 176 440 180 395 Z', { fill: '#7a4a33', opacity: 0.3, filter: 'url(#soft)' });
+  path('M322 395 C320 440 316 470 312 512 L342 512 C346 480 336 440 332 395 Z', { fill: '#6e4029', opacity: 0.4, filter: 'url(#soft)' });
+  el('ellipse', { cx: 256, cy: 460, rx: 11, ry: 13, fill: '#f0c6a8', opacity: 0.35, filter: 'url(#soft)' });
+
+  // ---------- ears: draw one, mirror with a transform ----------
+  function ear(parent) {
+    const g = el('g', {}, parent);
+    path('M398 212 C404 198 422 198 428 214 C432 228 430 250 426 270 C422 290 416 306 408 314 C400 318 394 312 394 300 L396 260 Z', { fill: 'url(#earG)', stroke: '#9a6750', 'stroke-width': 1 }, g);
+    path('M402 214 C408 204 420 204 424 216 C428 230 426 250 422 268 C419 284 414 298 408 308', { fill: 'none', stroke: '#f3d0b6', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.85 }, g);
+    path('M406 236 C412 232 416 240 414 254 C412 268 408 280 404 290', { fill: 'none', stroke: '#a56c54', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }, g);
+    el('ellipse', { cx: 408, cy: 252, rx: 4.5, ry: 11, fill: '#6e3f2c', opacity: 0.7 }, g);
+    el('ellipse', { cx: 398, cy: 258, rx: 3, ry: 6, fill: '#f5d4bc', opacity: 0.9 }, g);
+    el('ellipse', { cx: 404, cy: 310, rx: 6, ry: 5, fill: '#f0c8ad', opacity: 0.6 }, g);
+  }
+  ear(svg);
+  ear(el('g', { transform: 'translate(512 0) scale(-1 1)' }));
+
+  // ---------- head base ----------
+  path(HEAD, { fill: 'url(#skin)' });
+
+  // ---------- face shading (clipped) ----------
+  const shade = el('g', { 'clip-path': 'url(#headClip)' });
+  el('rect', { x: 100, y: 30, width: 320, height: 420, fill: 'url(#sideShade)' }, shade);
+  const blobs = [
+    // [tag=='e'|'p', attrs..., blurfilter]
+    ['e', 392, 270, 38, 130, '#8a5338', 0.45, 'softer'],
+    ['e', 120, 270, 22, 120, '#8a5338', 0.18, 'softer'],
+    ['p', 'M170 350 C200 380 230 410 256 442 C282 410 312 380 342 350 L342 445 L170 445 Z', '#8a5338', 0.3, 'soft'],
+    ['e', 300, 230, 46, 10, '#8f583d', 0.4, 'soft'],
+    ['e', 212, 230, 46, 10, '#8f583d', 0.3, 'soft'],
+    ['e', 282, 238, 14, 12, '#9a6044', 0.4, 'soft'],
+    ['e', 230, 238, 14, 12, '#9a6044', 0.35, 'soft'],
+    ['e', 308, 256, 26, 7, '#a97560', 0.3, 'soft'],
+    ['e', 204, 256, 26, 7, '#a97560', 0.25, 'soft'],
+    ['e', 344, 318, 14, 26, '#9a6044', 0.2, 'soft'],
+    ['e', 168, 318, 12, 24, '#9a6044', 0.12, 'soft'],
+    ['p', 'M292 238 C284 256 274 274 270 290 C276 298 286 304 292 310 L280 314 C270 306 262 298 260 290 C262 272 272 252 280 238 Z', '#8f5238', 0.34, 'soft'],
+    ['p', 'M220 238 C228 256 238 274 242 290 C236 298 226 304 220 310 L232 314 C242 306 250 298 252 290 C250 272 240 252 232 238 Z', '#8f5238', 0.24, 'soft'],
+    ['e', 256, 318, 28, 6, '#8a4d33', 0.55, 'soft'],
+    ['e', 256, 336, 10, 16, '#c08a70', 0.3, 'soft'],
+    ['s', 'M224 302 C214 322 210 340 214 356', 6, '#9a5c42', 0.28, 'soft'],
+    ['s', 'M288 302 C298 322 302 340 298 356', 6, '#9a5c42', 0.36, 'soft'],
+    ['e', 256, 394, 30, 8, '#7e4529', 0.55, 'soft'],
+    ['e', 238, 158, 64, 36, '#fde6d2', 0.5, 'softer'],
+    ['e', 200, 278, 30, 16, '#fbe0cb', 0.5, 'softer'],
+    ['e', 312, 278, 24, 14, '#f8dcc6', 0.3, 'softer'],
+    ['e', 256, 412, 18, 9, '#f8dcc6', 0.45, 'soft'],
+    ['e', 200, 300, 28, 14, '#d9806e', 0.2, 'softer'],
+    ['e', 316, 300, 26, 13, '#d9806e', 0.18, 'softer'],
+    ['p', 'M250 214 C248 240 246 266 244 288 L260 288 C258 266 256 240 254 214 Z', '#fbe2cc', 0.55, 'soft']
+  ];
+  blobs.forEach(b => {
+    if (b[0] === 'e') el('ellipse', { cx: b[1], cy: b[2], rx: b[3], ry: b[4], fill: b[5], opacity: b[6], filter: 'url(#' + b[7] + ')' }, shade);
+    else if (b[0] === 'p') path(b[1], { fill: b[2], opacity: b[3], filter: 'url(#' + b[4] + ')' }, shade);
+    else path(b[1], { fill: 'none', stroke: b[3], 'stroke-width': b[2], opacity: b[4], filter: 'url(#' + b[5] + ')' }, shade);
+  });
+
+  // ---------- brows (drawn for the right side, mirrored for the left) ----------
+  function brow(parent) {
+    const g = el('g', {}, parent);
+    path('M282 217 C292 206 308 200 328 201 C344 202 358 206 368 212 C362 218 344 216 326 215 C308 214 294 219 282 217 Z', { fill: '#2a1a10', filter: 'url(#blur2)' }, g);
+    path('M278 214 C292 205 310 202 330 205', { fill: 'none', stroke: '#5c3b23', 'stroke-width': 1.5, opacity: 0.55 }, g);
+  }
+  brow(svg); brow(el('g', { transform: 'translate(512 0) scale(-1 1)' }));
+
+  // ---------- eyes (right eye drawn, left eye mirrored) ----------
+  const eyeClip = el('clipPath', { id: 'eyeClip' }, defs);
+  path('M286 244 C296 228 324 222 346 238 C328 252 300 254 286 244 Z', {}, eyeClip);
+  function eye(parent) {
+    const g = el('g', {}, parent);
+    const EYE = 'M286 244 C296 228 324 222 346 238 C328 252 300 254 286 244 Z';
+    path(EYE, { fill: '#f6f0ea' }, g);
+    const inner = el('g', { 'clip-path': 'url(#eyeClip)' }, g);
+    el('circle', { cx: 316, cy: 241, r: 13, fill: 'url(#iris)' }, inner);
+    el('circle', { cx: 316, cy: 241, r: 5.5, fill: '#0e0804' }, inner);
+    el('circle', { cx: 311, cy: 236, r: 2.6, fill: '#ffffff', opacity: 0.95 }, inner);
+    el('circle', { cx: 321, cy: 246, r: 1.4, fill: '#ffffff', opacity: 0.5 }, inner);
+    path('M286 244 C296 228 324 222 346 238 L346 222 L286 222 Z', { fill: '#a8826c', opacity: 0.45 }, inner);
+    path('M286 244 C300 254 328 252 346 238 L346 256 L286 256 Z', { fill: '#a9806a', opacity: 0.35 }, inner);
+    path('M286 244 C296 228 324 222 346 238 L346 236 C326 224 298 230 286 244 Z', { fill: '#3a2216', opacity: 0.9 }, inner);
+    path('M286 244 C296 228 324 222 346 238', { fill: 'none', stroke: '#2a1810', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
+    path('M286 244 C300 254 328 252 346 238', { fill: 'none', stroke: '#8e5e46', 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0.85 }, g);
+    path('M289 233 C300 222 326 216 350 230', { fill: 'none', stroke: '#a36a50', 'stroke-width': 1.8, opacity: 0.65, 'stroke-linecap': 'round' }, g);
+    path('M290 231 C302 220 326 214 352 228', { fill: 'none', stroke: '#f6dcc8', 'stroke-width': 1.5, opacity: 0.5, 'stroke-linecap': 'round' }, g);
+    el('ellipse', { cx: 287, cy: 244, rx: 2.6, ry: 2.2, fill: '#cf8880' }, g);
+    path('M346 238 L352 235', { stroke: '#2a1810', 'stroke-width': 2.2, 'stroke-linecap': 'round' }, g);
+  }
+  eye(svg); eye(el('g', { transform: 'translate(512 0) scale(-1 1)' }));
+
+  // ---------- nose ----------
+  path('M226 296 C226 306 238 314 256 314 C274 314 286 306 286 296 C278 290 266 287 256 287 C246 287 234 290 226 296 Z', { fill: 'url(#skin)' });
+  el('ellipse', { cx: 254, cy: 291, rx: 8, ry: 5, fill: '#fde4cf', opacity: 0.45, filter: 'url(#blur2)' });
+  el('ellipse', { cx: 236, cy: 300, rx: 7, ry: 5, fill: '#f5cfb6', opacity: 0.55, filter: 'url(#blur2)' });
+  el('ellipse', { cx: 276, cy: 300, rx: 7, ry: 5, fill: '#e9bca2', opacity: 0.4, filter: 'url(#blur2)' });
+  [-1, 1].forEach(s => {
+    el('ellipse', { cx: 256 + s * 13, cy: 306, rx: 4.5, ry: 2.4, transform: 'rotate(' + (s * 30) + ' ' + (256 + s * 13) + ' 306)', fill: '#3a2014' });
+  });
+  path('M247 311 C251 314 261 314 265 311', { fill: 'none', stroke: '#8c5a42', 'stroke-width': 1.3, opacity: 0.7 });
+  path('M228 304 C232 310 240 313 246 313', { fill: 'none', stroke: '#8a4f36', 'stroke-width': 1.2, opacity: 0.5 });
+  path('M284 304 C280 310 272 313 266 313', { fill: 'none', stroke: '#8a4f36', 'stroke-width': 1.2, opacity: 0.6 });
+
+  // ---------- philtrum and lips ----------
+  path('M247 316 C246 326 245 338 244 346', { fill: 'none', stroke: '#f9ddc7', 'stroke-width': 2, opacity: 0.4, filter: 'url(#blur2)' });
+  path('M265 316 C266 326 267 338 268 346', { fill: 'none', stroke: '#f9ddc7', 'stroke-width': 2, opacity: 0.3, filter: 'url(#blur2)' });
+  path('M201 359 C216 350 234 345 245 344 C250 343 253 349 256 349 C259 349 262 343 267 344 C278 345 296 350 311 359 C294 363 270 364 256 364 C242 364 218 363 201 359 Z', { fill: 'url(#lipUp)' });
+  path('M201 359 C218 363 242 364 256 364 C270 364 294 363 311 359 C306 374 286 386 256 386 C226 386 206 374 201 359 Z', { fill: 'url(#lipLo)' });
+  path('M202 359 C220 362 242 363 256 363 C270 363 292 362 310 359', { fill: 'none', stroke: '#4e241f', 'stroke-width': 1.5, 'stroke-linecap': 'round' });
+  el('ellipse', { cx: 256, cy: 371, rx: 16, ry: 5.5, fill: '#f4b5a8', opacity: 0.4, filter: 'url(#blur2)' });
+  path('M206 359 C214 357 226 356 236 357', { fill: 'none', stroke: '#8a4640', 'stroke-width': 1.2, opacity: 0.5 });
+  path('M306 359 C298 357 286 356 276 357', { fill: 'none', stroke: '#8a4640', 'stroke-width': 1.2, opacity: 0.5 });
+
+  // ---------- hair ----------
+  path('M116 202 C106 176 100 150 102 122 C104 96 112 76 134 58 C158 38 196 28 226 24 C240 22 250 24 262 23 C276 22 290 24 306 27 C336 32 368 46 388 70 C402 88 408 112 406 136 C404 160 398 182 396 202 C392 188 390 174 384 164 C376 150 362 140 350 136 C336 126 320 124 292 114 C280 110 272 108 264 110 C260 111 258 116 256 116 C254 116 252 111 248 110 C240 108 232 110 220 114 C196 120 176 128 162 136 C150 140 136 150 128 164 C122 174 120 188 116 202 Z', { fill: 'url(#hairG)' });
+  el('ellipse', { cx: 256, cy: 118, rx: 110, ry: 14, fill: '#5a3a22', opacity: 0.3, filter: 'url(#soft)' });
+  const strands = [
+    ['M128 150 C138 118 168 92 206 80', '#8a6240', 3, 0.45, 'blur2'],
+    ['M166 64 C206 46 262 42 312 54', '#7c5638', 3.5, 0.4, 'blur2'],
+    ['M336 74 C366 96 388 126 396 166', '#6c482c', 3, 0.4, 'blur2'],
+    ['M236 58 C254 50 276 48 298 52', '#9c724a', 2, 0.5, 'blur2'],
+    ['M196 96 C226 84 262 80 300 86', '#5a3a22', 2, 0.6, 'blur2'],
+    ['M150 110 C160 96 176 84 196 76', '#4a2e18', 2, 0.5, 'blur2'],
+    ['M340 110 C330 96 316 84 296 76', '#4a2e18', 2, 0.5, 'blur2']
+  ];
+  strands.forEach(s => path(s[0], { fill: 'none', stroke: s[1], 'stroke-width': s[2], opacity: s[3], 'stroke-linecap': 'round', filter: 'url(#' + s[4] + ')' }));
+  [-1, 1].forEach(s => {
+    const m = s < 0 ? 'translate(512 0) scale(-1 1)' : '';
+    const g = el('g', m ? { transform: m } : {});
+    path('M392 186 C396 200 398 218 396 238 L390 238 C389 220 389 202 388 190 Z', { fill: '#2a1a10', opacity: 0.7, filter: 'url(#blur2)' }, g);
+  });
+
+  // ---------- signature ----------
+  el('rect', { x: 338, y: 488, width: 170, height: 20, rx: 4, fill: '#ffffff', opacity: 0.7 });
+  const sig = el('text', { x: 504, y: 502, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#222' });
+  sig.textContent = '2026-12-17 · opencode-go/glm-5.4 · max';
+
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>

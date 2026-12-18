@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Adult face, side profile">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#f8f3ea"/>
+      <stop offset="62%" stop-color="#ece2d2"/>
+      <stop offset="100%" stop-color="#d8cab5"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="55%" stop-color="#3a2c1e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3a2c1e" stop-opacity="0.13"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="36%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#f7ddbf"/>
+      <stop offset="42%" stop-color="#ecc9a1"/>
+      <stop offset="74%" stop-color="#d9ac80"/>
+      <stop offset="100%" stop-color="#c5976c"/>
+    </radialGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="62%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a5236" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="neckShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a5236" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c4438"/>
+      <stop offset="45%" stop-color="#463226"/>
+      <stop offset="100%" stop-color="#2e1f16"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c67a64"/>
+      <stop offset="100%" stop-color="#a35a47"/>
+    </linearGradient>
+    <linearGradient id="lipLo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b96a55"/>
+      <stop offset="100%" stop-color="#94493a"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="42%" cy="36%" r="65%">
+      <stop offset="0%" stop-color="#8a6a45"/>
+      <stop offset="48%" stop-color="#5e4127"/>
+      <stop offset="80%" stop-color="#3b2a1a"/>
+      <stop offset="100%" stop-color="#241812"/>
+    </radialGradient>
+    <radialGradient id="sclera" cx="45%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f3ede2"/>
+      <stop offset="100%" stop-color="#dccfc0"/>
+    </radialGradient>
+    <clipPath id="eyeClipP">
+      <path d="M 248 268 C 254 262 262 262 268 266 C 264 270 256 272 250 271 Z"/>
+    </clipPath>
+    <path id="headPath" d="M 292 82 C 346 68 394 102 402 162 C 408 220 406 278 392 322 C 384 348 374 368 360 384 C 344 400 314 408 288 412 C 264 417 246 426 238 436 C 226 446 214 452 206 452 C 202 446 197 436 197 426 C 192 420 186 414 181 408 C 185 404 190 401 194 398 C 188 394 182 392 178 390 C 187 383 195 377 203 371 C 190 365 164 359 142 353 C 140 351 138 350 136 348 C 152 341 169 330 188 318 C 206 306 221 290 231 269 C 238 254 242 240 245 225 C 248 200 255 176 264 150 C 272 124 282 98 292 82 Z"/>
+    <g id="ear">
+      <path d="M 6 -64 C -10 -58 -16 -40 -14 -18 C -12 4 -10 26 -4 44 C 0 56 6 62 14 62 C 6 62 2 58 0 50 C -5 34 -8 12 -9 -8 C -10 -26 -8 -40 -2 -54 C 2 -62 4 -64 6 -64 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.4" stroke-linejoin="round" opacity="0.92"/>
+      <path d="M 2 -44 C -4 -38 -6 -26 -5 -14 C -4 0 -2 12 2 22 C 4 28 8 30 10 26 C 8 18 4 6 2 -8 C 0 -22 0 -34 4 -42 Z" fill="#a87c58" opacity="0.45"/>
+      <path d="M 4 -10 C 8 -6 9 2 7 8 C 6 10 4 8 4 4 C 4 -2 4 -6 4 -10 Z" fill="#d3a67e"/>
+      <path d="M 2 -60 C -12 -52 -17 -38 -15 -18" stroke="#d8b28a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <path d="M 0 -46 C -6 -30 -7 -12 -5 6" stroke="#b98d63" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.45"/>
+    </g>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="262" cy="300" rx="235" ry="230" fill="url(#halo)"/>
+
+  <!-- shoulders -->
+  <path d="M 34 512 C 64 492 122 478 186 468 C 218 462 244 458 258 460 L 258 512 Z" fill="#dcb188"/>
+  <path d="M 478 512 C 448 494 408 480 372 470 C 352 465 340 460 334 456 L 334 512 Z" fill="#dcb188"/>
+  <path d="M 334 456 C 320 470 312 490 308 512 L 334 512 Z" fill="#c2956a" opacity="0.3"/>
+  <path d="M 258 460 C 268 470 274 490 276 512 L 258 512 Z" fill="#c2956a" opacity="0.3"/>
+  <path d="M 30 512 C 60 492 124 478 190 468 C 224 461 254 458 274 458 C 296 458 326 462 362 468 C 414 478 462 494 484 512 Z" fill="url(#neckShade)" opacity="0.8"/>
+
+  <!-- neck -->
+  <path d="M 240 452 C 243 470 247 490 252 505 L 360 505 C 361 470 361 452 360 440 C 359 430 358 420 357 412 C 340 420 300 428 268 430 C 254 432 244 440 240 452 Z" fill="url(#skin)"/>
+  <path d="M 240 452 C 243 470 247 490 252 505 L 360 505 C 361 470 361 452 360 440 C 359 430 358 420 357 412 C 340 420 300 428 268 430 C 254 432 244 440 240 452 Z" fill="url(#neckShade)"/>
+  <path d="M 318 396 C 300 420 280 448 264 478 C 258 490 255 500 254 505 L 274 505 C 282 480 298 452 318 424 Z" fill="#8a5f3d" opacity="0.18"/>
+  <ellipse cx="252" cy="462" rx="22" ry="10" fill="#8a5f3d" opacity="0.3"/>
+
+  <!-- head -->
+  <use href="#headPath" fill="url(#skin)" stroke="#b98d63" stroke-width="1.2" opacity="0.96"/>
+  <use href="#headPath" fill="url(#skinShadow)"/>
+
+  <!-- jaw / cheek shading -->
+  <path d="M 244 420 C 262 428 286 430 306 424" stroke="#8a5f3d" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.22"/>
+  <ellipse cx="240" cy="320" rx="18" ry="30" fill="#f6ddc0" opacity="0.3"/>
+  <path d="M 232 344 C 240 352 250 356 258 354" stroke="#8a5f3d" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.2"/>
+  <ellipse cx="330" cy="218" rx="26" ry="34" fill="#8a5f3d" opacity="0.2"/>
+  <ellipse cx="252" cy="150" rx="24" ry="16" fill="#f6ddc0" opacity="0.35"/>
+  <ellipse cx="262" cy="246" rx="24" ry="8" fill="#8a5f3d" opacity="0.15"/>
+  <ellipse cx="203" cy="444" rx="8" ry="5" fill="#f0cfa8" opacity="0.3"/>
+
+  <!-- hair -->
+  <path d="M 268 148 C 268 124 278 104 296 94 C 330 72 376 76 404 102 C 424 124 428 164 420 204 C 414 242 402 278 388 308 C 380 330 372 348 366 360 C 360 346 356 326 358 304 C 362 276 368 248 372 222 C 376 198 376 178 370 160 C 364 142 352 130 336 126 C 318 122 300 126 288 136 C 280 142 274 146 268 148 Z" fill="url(#hair)"/>
+  <path d="M 306 102 C 330 90 360 88 384 96" stroke="#6e5342" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 320 92 C 344 82 372 82 392 92" stroke="#6e5342" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 360 330 C 366 344 370 354 372 360" stroke="#2e2018" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.25"/>
+  <path d="M 262 146 C 264 128 274 110 292 100" stroke="#2e2018" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.2"/>
+
+  <!-- ear -->
+  <g transform="translate(322 300) scale(-0.85 0.85)"><use href="#ear"/></g>
+
+  <!-- eye -->
+  <path d="M 248 268 C 254 262 262 262 268 266 C 264 270 256 272 250 271 Z" fill="url(#sclera)"/>
+  <g clip-path="url(#eyeClipP)">
+    <circle cx="258" cy="268" r="9" fill="url(#iris)"/>
+    <circle cx="258" cy="268" r="9" fill="none" stroke="#1e1510" stroke-width="1.1" opacity="0.7"/>
+    <circle cx="258.5" cy="268.5" r="4" fill="#241812"/>
+  </g>
+  <circle cx="255" cy="266" r="2" fill="#ffffff" opacity="0.9"/>
+  <path d="M 247 268 C 253 262 261 262 267 266" stroke="#3b2b1f" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <path d="M 249 271 C 255 272 263 272 267 268" stroke="#8a5f3d" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 252 274 C 256 276 262 276 266 274" stroke="#c2956a" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 236 242 C 246 232 260 228 274 228 C 282 228 290 232 294 237 C 286 233 276 230 266 230 C 252 230 242 236 237 243 C 235 245 235 244 236 242 Z" fill="#3f2e22"/>
+  <path d="M 242 238 L 248 234 M 254 232 L 260 229 M 268 230 L 274 228 M 282 230 L 288 229" stroke="#241812" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- nose -->
+  <path d="M 226 274 C 210 296 192 316 176 330" stroke="#f6ddc0" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 196 366 C 180 362 160 358 142 352" stroke="#8a5f3d" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 192 366 Q 197 369 202 366 Q 197 362 192 366 Z" fill="#5f3a26"/>
+  <path d="M 203 368 C 199 376 194 382 189 386" stroke="#a87c58" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <ellipse cx="152" cy="344" rx="5" ry="3" fill="#f6ddc0" opacity="0.6"/>
+  <path d="M 168 358 C 184 364 196 368 204 369" stroke="#7a5236" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 215 296 C 200 314 184 328 168 337" stroke="#a87c58" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- mouth -->
+  <path d="M 178 390 C 187 384 195 377 203 371 C 198 377 193 384 190 392 C 188 396 186 398 185 401 C 184 398 181 394 178 390 Z" fill="url(#lip)"/>
+  <path d="M 181 408 C 184 404 188 401 194 398 C 190 404 187 409 185 413 C 183 416 180 418 178 417 C 176 416 175 413 176 411 C 177 410 179 409 181 408 Z" fill="url(#lipLo)"/>
+  <path d="M 181 408 C 185 404 190 401 194 398" stroke="#8f4a3c" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <path d="M 181 403 C 183 400 185 397 187 395" stroke="#d99a85" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <ellipse cx="194" cy="398" rx="3" ry="2.5" fill="#7a4532" opacity="0.4"/>
+  <ellipse cx="190" cy="420" rx="8" ry="5" fill="#8a5f3d" opacity="0.3"/>
+  <path d="M 199 432 Q 203 435 208 436" stroke="#a87c58" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 203 372 C 195 386 189 400 187 412" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- signature -->
+  <text x="8" y="22" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a7a68" opacity="0.6">face · profile</text>
+  <text x="504" y="503" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a7a68">2026-12-17 · opencode-go/deepseek-v4-pro · max</text>
+</svg>

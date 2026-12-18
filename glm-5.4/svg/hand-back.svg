@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ece9e4"/>
+      <stop offset="1" stop-color="#a9a39b"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0" stop-color="#f4d2b8"/>
+      <stop offset="0.45" stop-color="#e6b897"/>
+      <stop offset="1" stop-color="#c68a6b"/>
+    </linearGradient>
+    <linearGradient id="forearm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e9bb9c"/>
+      <stop offset="0.5" stop-color="#d9a385"/>
+      <stop offset="1" stop-color="#b87c60"/>
+    </linearGradient>
+    <radialGradient id="nail" cx="0.5" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#f2d9d2"/>
+      <stop offset="0.6" stop-color="#e9c6bd"/>
+      <stop offset="1" stop-color="#d4a69b"/>
+    </radialGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="softer" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="blur2" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <filter id="blur1" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="0.7"/>
+    </filter>
+    <clipPath id="hand">
+      <path d="M346 512 L340 458 C362 446 384 428 396 404 C404 388 408 372 406 361 Q424 336 431 311 Q442 291 448 271 Q456 255 460 239 A14.5 14.5 0 0 0 436 225 Q426 237 416 253 Q404 269 393 289 C380 302 366 312 354 318 C346 306 342 296 341 285 Q344 249 352 214 Q352 191 356 168 Q355 150 358 134 A12 12 0 0 0 335 130 Q333 147 327 163 Q324 186 317 208 Q312 244 303 279 C302 290 300 298 298 302 C296 298 293 282 290 272 Q288 232 290 192 Q286 166 287 140 Q283 121 284 102 A13 13 0 0 0 258 102 Q259 121 256 140 Q256 166 252 192 Q253 232 250 272 C249 282 247 292 244 298 C242 292 239 284 236 276 Q230 239 228 200 Q221 176 217 151 Q211 134 209 115 A12 12 0 0 0 186 119 Q189 137 189 155 Q193 179 192 205 Q198 242 200 280 C198 290 196 306 192 316 C189 306 187 300 185 294 Q175 267 170 238 Q161 221 156 202 Q149 189 146 176 A10 10 0 0 0 127 182 Q132 195 133 209 Q140 227 141 246 Q151 273 155 302 C154 312 154 328 154 348 C154 380 160 408 172 430 C178 440 182 450 184 458 L346 458 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- forearm and hand -->
+  <path d="M346 512 L340 458 L184 458 L172 512 Z" fill="url(#forearm)"/>
+  <path d="M346 512 L340 458 C362 446 384 428 396 404 C404 388 408 372 406 361 Q424 336 431 311 Q442 291 448 271 Q456 255 460 239 A14.5 14.5 0 0 0 436 225 Q426 237 416 253 Q404 269 393 289 C380 302 366 312 354 318 C346 306 342 296 341 285 Q344 249 352 214 Q352 191 356 168 Q355 150 358 134 A12 12 0 0 0 335 130 Q333 147 327 163 Q324 186 317 208 Q312 244 303 279 C302 290 300 298 298 302 C296 298 293 282 290 272 Q288 232 290 192 Q286 166 287 140 Q283 121 284 102 A13 13 0 0 0 258 102 Q259 121 256 140 Q256 166 252 192 Q253 232 250 272 C249 282 247 292 244 298 C242 292 239 284 236 276 Q230 239 228 200 Q221 176 217 151 Q211 134 209 115 A12 12 0 0 0 186 119 Q189 137 189 155 Q193 179 192 205 Q198 242 200 280 C198 290 196 306 192 316 C189 306 187 300 185 294 Q175 267 170 238 Q161 221 156 202 Q149 189 146 176 A10 10 0 0 0 127 182 Q132 195 133 209 Q140 227 141 246 Q151 273 155 302 C154 312 154 328 154 348 C154 380 160 408 172 430 C178 440 182 450 184 458 L346 458 Z" fill="url(#skin)"/>
+
+  <g clip-path="url(#hand)">
+    <!-- finger cylinders (index at right, little at left) -->
+    <path d="M345 282 L336 212 L331 168 L328 136 L338 134 L342 168 L347 212 L358 280 Z" fill="#8a5238" opacity="0.4" filter="url(#soft)"/>
+    <path d="M318 280 L326 210 L334 166 L338 132 L330 130 L325 164 L315 208 L300 278 Z" fill="#fbe4d0" opacity="0.45" filter="url(#soft)"/>
+    <path d="M284 270 L283 192 L280 140 L278 104 L288 104 L289 140 L291 192 L290 270 Z" fill="#fbe4d0" opacity="0.45" filter="url(#soft)"/>
+    <path d="M264 270 L263 192 L264 140 L264 104 L256 104 L255 140 L253 192 L250 270 Z" fill="#8a5238" opacity="0.38" filter="url(#soft)"/>
+    <path d="M230 276 L220 202 L210 152 L204 118 L194 120 L199 154 L209 204 L219 278 Z" fill="#fbe4d0" opacity="0.4" filter="url(#soft)"/>
+    <path d="M208 278 L202 204 L196 156 L192 122 L184 124 L187 158 L193 206 L199 280 Z" fill="#8a5238" opacity="0.38" filter="url(#soft)"/>
+    <path d="M178 296 L162 240 L150 204 L142 178 L132 182 L139 210 L151 246 L164 300 Z" fill="#fbe4d0" opacity="0.38" filter="url(#soft)"/>
+    <path d="M160 300 L148 246 L138 210 L132 184 L126 186 L131 212 L142 248 L154 302 Z" fill="#8a5238" opacity="0.42" filter="url(#soft)"/>
+    <!-- thumb -->
+    <path d="M400 356 L420 312 L438 274 L452 242 L444 232 L430 266 L412 306 L390 350 Z" fill="#8a5238" opacity="0.38" filter="url(#soft)"/>
+    <path d="M414 362 L432 316 L448 276 L460 244 L456 236 L444 270 L424 310 L402 358 Z" fill="#fbe4d0" opacity="0.4" filter="url(#soft)"/>
+    <!-- knuckle row: highlights on the MCP bumps, shadows in the valleys -->
+    <g fill="#fde8d5" opacity="0.4" filter="url(#soft)">
+      <ellipse cx="322" cy="282" rx="16" ry="11"/><ellipse cx="270" cy="272" rx="17" ry="11"/>
+      <ellipse cx="218" cy="278" rx="15" ry="11"/><ellipse cx="170" cy="298" rx="12" ry="10"/>
+      <ellipse cx="336" cy="212" rx="13" ry="8"/><ellipse cx="272" cy="192" rx="14" ry="8"/>
+      <ellipse cx="209" cy="202" rx="13" ry="8"/><ellipse cx="156" cy="240" rx="10" ry="7"/>
+    </g>
+    <g fill="#7e4529" opacity="0.4" filter="url(#soft)">
+      <ellipse cx="298" cy="304" rx="11" ry="9"/><ellipse cx="244" cy="300" rx="11" ry="9"/><ellipse cx="192" cy="318" rx="10" ry="9"/>
+      <ellipse cx="354" cy="320" rx="12" ry="10"/>
+    </g>
+    <!-- joint crease shadows (PIP/DIP) -->
+    <g fill="#7e4529" opacity="0.28" filter="url(#blur2)">
+      <ellipse cx="333" cy="218" rx="12" ry="3"/><ellipse cx="340" cy="171" rx="10" ry="2.5"/>
+      <ellipse cx="272" cy="199" rx="13" ry="3"/><ellipse cx="271" cy="147" rx="11" ry="2.5"/>
+      <ellipse cx="211" cy="209" rx="12" ry="3"/><ellipse cx="204" cy="159" rx="10" ry="2.5"/>
+      <ellipse cx="157" cy="247" rx="10" ry="2.5"/><ellipse cx="146" cy="211" rx="8" ry="2"/>
+    </g>
+    <!-- dome of the hand and edges -->
+    <ellipse cx="240" cy="335" rx="75" ry="42" fill="#fde8d5" opacity="0.35" filter="url(#softer)"/>
+    <path d="M158 320 C154 360 154 400 166 436" fill="none" stroke="#7e4529" stroke-width="12" opacity="0.4" filter="url(#soft)"/>
+    <path d="M396 330 C404 360 404 392 394 420" fill="none" stroke="#7e4529" stroke-width="12" opacity="0.35" filter="url(#soft)"/>
+    <ellipse cx="366" cy="372" rx="16" ry="20" fill="#8a5238" opacity="0.22" filter="url(#soft)"/>
+    <rect x="170" y="458" width="180" height="56" fill="#7e4529" opacity="0.25" filter="url(#soft)"/>
+    <!-- extensor tendons -->
+    <g fill="none" stroke="#fde8d5" stroke-width="4" opacity="0.35" filter="url(#soft)">
+      <path d="M304 446 C312 400 318 350 322 300"/>
+      <path d="M278 446 C276 400 272 340 270 290"/>
+      <path d="M250 446 C242 400 230 340 220 295"/>
+      <path d="M228 446 C214 410 190 350 176 310"/>
+    </g>
+    <g fill="none" stroke="#8a5238" stroke-width="3" opacity="0.15" filter="url(#soft)">
+      <path d="M310 446 C318 400 324 350 326 300"/>
+      <path d="M284 446 C282 400 278 340 276 290"/>
+      <path d="M256 446 C248 400 236 340 226 295"/>
+      <path d="M234 446 C220 410 196 350 182 310"/>
+    </g>
+    <!-- veins -->
+    <g fill="none" stroke="#7d8ea8" stroke-linecap="round" opacity="0.3" filter="url(#soft)">
+      <path d="M318 312 C310 340 296 356 286 376 C276 396 272 420 272 452" stroke-width="3"/>
+      <path d="M222 302 C230 330 246 352 262 376 C268 386 270 396 272 410" stroke-width="2.6"/>
+      <path d="M286 376 C296 384 306 396 312 410" stroke-width="2"/>
+      <path d="M262 376 C254 388 250 402 250 420" stroke-width="1.8"/>
+      <path d="M176 322 C190 346 214 362 236 372" stroke-width="2"/>
+      <path d="M352 322 C346 344 332 358 318 370" stroke-width="2.2"/>
+      <path d="M318 312 C326 336 332 352 340 366" stroke-width="1.6"/>
+    </g>
+    <!-- fine hair -->
+    <g fill="none" stroke="#5a3a26" stroke-width="0.8" stroke-linecap="round" opacity="0.22" filter="url(#blur1)">
+      <path d="M210 350 q6 -8 4 -14"/><path d="M224 364 q7 -6 6 -13"/><path d="M236 380 q8 -5 9 -12"/>
+      <path d="M256 340 q5 -9 3 -15"/><path d="M270 356 q7 -7 7 -14"/><path d="M292 342 q4 -9 2 -15"/>
+      <path d="M306 326 q6 -8 5 -14"/><path d="M200 392 q6 -8 4 -15"/><path d="M216 406 q7 -6 7 -13"/>
+      <path d="M244 410 q6 -8 5 -14"/><path d="M262 424 q7 -6 8 -13"/><path d="M286 410 q5 -9 4 -15"/>
+      <path d="M298 386 q7 -6 8 -13"/><path d="M232 336 q5 -8 4 -14"/><path d="M318 352 q7 -7 8 -14"/>
+      <path d="M326 300 q5 -7 5 -12"/><path d="M280 300 q4 -7 3 -12"/><path d="M226 306 q5 -7 5 -12"/>
+    </g>
+  </g>
+
+  <!-- knuckle wrinkles (dorsal PIP/DIP) -->
+  <g fill="none" stroke="#9a5e44" stroke-linecap="round" filter="url(#blur1)">
+    <path d="M326 208 C332 211 342 211 347 207" stroke-width="1.4" opacity="0.6"/>
+    <path d="M334 165 C339 167 346 167 350 164" stroke-width="1.2" opacity="0.55"/>
+    <path d="M263 190 C270 193 280 193 286 189" stroke-width="1.4" opacity="0.6"/>
+    <path d="M264 139 C270 141 279 141 284 138" stroke-width="1.2" opacity="0.55"/>
+    <path d="M216 200 C222 203 232 203 237 199" stroke-width="1.4" opacity="0.6"/>
+    <path d="M207 152 C213 154 220 154 224 151" stroke-width="1.2" opacity="0.55"/>
+    <path d="M160 238 C165 241 173 241 177 237" stroke-width="1.3" opacity="0.6"/>
+    <path d="M148 203 C153 205 159 205 163 202" stroke-width="1.1" opacity="0.55"/>
+    <path d="M416 262 C422 266 430 266 436 262" stroke-width="1.4" opacity="0.6"/>
+    <path d="M392 300 C400 304 412 302 420 296" stroke-width="1.4" opacity="0.6"/>
+  </g>
+  <!-- small wrinkles on the MCP knuckles -->
+  <g fill="none" stroke="#a06a50" stroke-width="1" stroke-linecap="round" opacity="0.5" filter="url(#blur1)">
+    <path d="M314 272 q8 -4 16 0"/><path d="M318 280 q6 -3 12 0"/>
+    <path d="M262 262 q8 -4 16 0"/><path d="M266 270 q6 -3 12 0"/>
+    <path d="M210 268 q8 -4 16 0"/><path d="M214 276 q6 -3 12 0"/>
+    <path d="M163 288 q7 -4 14 0"/>
+  </g>
+
+  <!-- nails -->
+  <g stroke="#b8897c" stroke-width="0.8">
+    <ellipse cx="345" cy="148" rx="6.5" ry="10.5" transform="rotate(8 345 148)" fill="url(#nail)"/>
+    <ellipse cx="271" cy="122" rx="7" ry="11.5" fill="url(#nail)"/>
+    <ellipse cx="200" cy="137" rx="6.5" ry="10.5" transform="rotate(-9 200 137)" fill="url(#nail)"/>
+    <ellipse cx="140" cy="193" rx="5.2" ry="8.5" transform="rotate(-18 140 193)" fill="url(#nail)"/>
+    <ellipse cx="442" cy="248" rx="7.5" ry="10" transform="rotate(-28 442 248)" fill="url(#nail)"/>
+  </g>
+  <!-- lunulae and nail highlights -->
+  <g fill="#fbf3ef" opacity="0.45">
+    <ellipse cx="344" cy="157" rx="4.5" ry="3" transform="rotate(8 344 157)"/>
+    <ellipse cx="271" cy="132" rx="5" ry="3.2"/>
+    <ellipse cx="201" cy="146" rx="4.5" ry="3" transform="rotate(-9 201 146)"/>
+    <ellipse cx="142" cy="200" rx="3.5" ry="2.5" transform="rotate(-18 142 200)"/>
+    <ellipse cx="438" cy="255" rx="5" ry="3" transform="rotate(-28 438 255)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.35">
+    <ellipse cx="343" cy="143" rx="2" ry="4" transform="rotate(8 343 143)"/>
+    <ellipse cx="269" cy="116" rx="2.2" ry="4.5"/>
+    <ellipse cx="197" cy="132" rx="2" ry="4" transform="rotate(-9 197 132)"/>
+    <ellipse cx="440" cy="244" rx="2.2" ry="4" transform="rotate(-28 440 244)"/>
+  </g>
+  <!-- free edges -->
+  <g fill="none" stroke="#f7ece8" stroke-width="1.2" opacity="0.7">
+    <path d="M341 135 C344 133 348 134 350 136"/>
+    <path d="M264 108 C268 106 276 106 279 108"/>
+    <path d="M194 125 C197 123 201 124 203 126"/>
+    <path d="M134 183 C137 181 141 182 143 184"/>
+    <path d="M452 238 C455 241 455 246 452 249"/>
+  </g>
+  <!-- wrist bones -->
+  <ellipse cx="182" cy="446" rx="10" ry="8" fill="#fde8d5" opacity="0.3" filter="url(#soft)"/>
+  <ellipse cx="330" cy="444" rx="8" ry="7" fill="#fde8d5" opacity="0.3" filter="url(#soft)"/>
+
+  <!-- signature -->
+  <rect x="338" y="488" width="170" height="20" rx="4" fill="#ffffff" opacity="0.7"/>
+  <text x="504" y="502" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#222">2026-12-17 · opencode-go/glm-5.4 · max</text>
+</svg>

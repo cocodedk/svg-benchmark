@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>face-profile</title>
+<style>html,body{margin:0;background:#888}svg{display:block}</style>
+</head>
+<body>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function path(d, attrs, parent) { return el('path', Object.assign({ d: d }, attrs), parent); }
+
+  // ---------- defs ----------
+  const defs = el('defs', {});
+  function lin(id, stops, x1, y1, x2, y2) {
+    const g = el('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2 }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1] }, g));
+  }
+  function rad(id, stops, cx, cy, r) {
+    const g = el('radialGradient', { id: id, cx: cx, cy: cy, r: r }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1] }, g));
+  }
+  function blur(id, sd) {
+    const fl = el('filter', { id: id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+    el('feGaussianBlur', { stdDeviation: sd }, fl);
+  }
+  lin('bg', [[0, '#eeebe6'], [1, '#a39d95']], 0, 0, 0, 1);
+  lin('skinP', [[0, '#f2ccb0'], [0.35, '#e9b99b'], [0.8, '#cf9476'], [1, '#b57a5e']], 0, 0, 1, 0);
+  lin('neckP', [[0, '#e2ad8f'], [0.4, '#d09a7c'], [1, '#a86c52']], 0, 0, 1, 0);
+  rad('hairP', [[0, '#6e4a2c'], [0.5, '#3c2513'], [1, '#140b05']], 0.35, 0.1, 0.95);
+  lin('shirt', [[0, '#46617f'], [1, '#1a2634']], 0, 0, 0, 1);
+  lin('lipUp', [[0, '#b86a60'], [1, '#a05148']], 0, 0, 0, 1);
+  lin('lipLo', [[0, '#c4706a'], [0.5, '#d88e82'], [1, '#ad5c54']], 0, 0, 0, 1);
+  rad('earG', [[0, '#eebda1'], [1, '#b97a5e']], 0.3, 0.4, 0.8);
+  blur('soft', 5); blur('softer', 12); blur('blur2', 1.8);
+
+  // ---------- head outline (profile, facing left) ----------
+  const HEAD = 'M280 42 C345 40 400 72 416 128 C428 170 424 220 410 262 C402 290 392 310 380 326 C372 336 360 342 350 344 L342 384 C330 398 300 414 262 430 C240 438 222 443 210 442 C196 440 180 432 178 420 C176 412 176 402 178 396 C179 390 174 386 174 382 C174 376 166 374 164 366 C164 360 168 357 172 356 C166 352 164 346 166 340 C168 336 174 332 174 328 C174 324 174 319 172 316 C162 312 152 306 148 300 C146 292 150 286 156 280 C166 264 178 250 186 236 C190 230 192 226 190 222 C186 216 184 212 184 206 C184 190 190 160 200 132 C210 100 236 60 280 42 Z';
+  const clip = el('clipPath', { id: 'headClip' }, defs);
+  path(HEAD, {}, clip);
+
+  // ---------- background, neck, shoulders ----------
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' });
+  path('M212 438 C226 446 236 452 238 460 C232 478 226 496 224 512 L392 512 C392 470 386 420 376 370 L372 326 L330 330 L300 400 Z', { fill: 'url(#neckP)' });
+  path('M36 512 C56 492 100 480 150 482 C190 484 212 494 224 504 L392 504 L392 440 C420 446 460 454 512 466 L512 512 Z', { fill: 'url(#shirt)' });
+  path('M222 494 C270 488 330 462 384 434 L392 446 C340 474 280 500 226 506 Z', { fill: '#0f1822' });
+  el('ellipse', { cx: 290, cy: 472, rx: 84, ry: 28, fill: '#5a3220', opacity: 0.6, filter: 'url(#softer)' });
+  path('M362 326 L392 512 L392 512 C392 470 386 420 376 370 L372 326 Z', { fill: '#6e3f2a', opacity: 0.5, filter: 'url(#soft)' });
+  el('ellipse', { cx: 250, cy: 486, rx: 14, ry: 16, fill: '#f0c6a8', opacity: 0.3, filter: 'url(#soft)' });
+
+  // ---------- head ----------
+  path(HEAD, { fill: 'url(#skinP)' });
+
+  const shade = el('g', { 'clip-path': 'url(#headClip)' });
+  [
+    [400, 220, 60, 170, '#7a452e', 0.45, 'softer'],
+    [300, 330, 70, 60, '#8a5238', 0.3, 'softer'],
+    [220, 300, 40, 70, '#fde4d0', 0.35, 'softer'],
+    [232, 240, 34, 16, '#94603f', 0.4, 'soft'],
+    [238, 258, 22, 7, '#a97560', 0.3, 'soft'],
+    [182, 322, 14, 6, '#8a4d33', 0.5, 'soft'],
+    [186, 380, 12, 6, '#7e4529', 0.55, 'soft'],
+    [192, 408, 8, 12, '#f8dcc6', 0.3, 'soft'],
+    [290, 170, 50, 40, '#b07a5e', 0.2, 'softer'],
+    [206, 170, 22, 44, '#fde6d2', 0.5, 'soft'],
+    [246, 278, 18, 12, '#fbe0cb', 0.4, 'soft']
+  ].forEach(b => el('ellipse', { cx: b[0], cy: b[1], rx: b[2], ry: b[3], fill: b[4], opacity: b[5], filter: 'url(#' + b[6] + ')' }, shade));
+  path('M186 304 C196 322 198 342 192 358', { fill: 'none', stroke: '#9a5c42', 'stroke-width': 6, opacity: 0.35, filter: 'url(#soft)' }, shade);
+  path('M215 440 C260 430 310 410 345 384 L350 445 L215 445 Z', { fill: '#7a452e', opacity: 0.4, filter: 'url(#soft)' }, shade);
+
+  // ---------- ear (between brow line y~206 and nose base y~316) ----------
+  const ear = el('g', {});
+  path('M322 206 C338 192 356 200 360 222 C364 244 362 268 354 288 C348 304 338 316 326 318 C316 318 312 308 314 296 C316 286 316 276 314 266 L314 230 Z', { fill: 'url(#earG)', stroke: '#9a6750', 'stroke-width': 1 }, ear);
+  path('M320 214 C330 202 346 202 352 216 C358 232 356 254 350 276 C346 292 338 304 328 310', { fill: 'none', stroke: '#f5d2b8', 'stroke-width': 3.5, 'stroke-linecap': 'round', opacity: 0.85 }, ear);
+  path('M328 238 C336 232 344 236 346 246 C348 258 344 274 338 286', { fill: 'none', stroke: '#a56c54', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: 0.8 }, ear);
+  path('M328 258 C332 250 340 250 342 258 C344 268 340 278 334 284', { fill: '#6e3f2c', opacity: 0.55 }, ear);
+  el('ellipse', { cx: 318, cy: 262, rx: 5, ry: 9, fill: '#f3d1b8', opacity: 0.9 }, ear);
+  el('ellipse', { cx: 326, cy: 312, rx: 8, ry: 6, fill: '#f0c8ad', opacity: 0.6 }, ear);
+  path('M322 206 C336 196 352 200 358 218', { fill: 'none', stroke: '#7a4a33', 'stroke-width': 2, opacity: 0.3 }, ear);
+
+  // ---------- brow and eye (near eye seen from the side) ----------
+  path('M192 212 C202 205 218 201 236 199 C252 197 266 197 274 201 C270 207 258 211 242 212 C224 213 206 216 192 212 Z', { fill: '#2a1a10', filter: 'url(#blur2)' });
+  path('M198 208 C212 203 230 201 252 201', { fill: 'none', stroke: '#5c3b23', 'stroke-width': 1.5, opacity: 0.5 });
+  const EYE = 'M212 242 C220 230 240 226 262 240 C248 250 226 252 212 242 Z';
+  path(EYE, { fill: '#ece4dd' });
+  path('M212 242 C216 235 221 232 226 231 L226 251 C219 250 215 247 212 242 Z', { fill: '#4a3a2a', opacity: 0.9 });
+  path('M213 241 C217 237 220 235 223 235 L223 247 C218 246 215 244 213 241 Z', { fill: '#1a110a' });
+  path('M212 242 C220 230 240 226 262 240', { fill: 'none', stroke: '#2a1810', 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+  path('M212 242 C226 252 248 250 262 240', { fill: 'none', stroke: '#8e5e46', 'stroke-width': 1.4, 'stroke-linecap': 'round', opacity: 0.85 });
+  path('M214 236 C222 224 242 220 266 232', { fill: 'none', stroke: '#a36a50', 'stroke-width': 1.8, opacity: 0.6, 'stroke-linecap': 'round' });
+  path('M210 240 C206 236 204 232 202 228', { fill: 'none', stroke: '#2a1810', 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+  path('M210 240 C206 238 203 236 200 234', { fill: 'none', stroke: '#2a1810', 'stroke-width': 1.4, 'stroke-linecap': 'round' });
+  el('ellipse', { cx: 212, cy: 242, rx: 2.2, ry: 2, fill: '#cf8880' });
+
+  // ---------- nose ----------
+  path('M160 282 C170 266 180 252 188 238', { fill: 'none', stroke: '#f9dcc6', 'stroke-width': 5, opacity: 0.55, filter: 'url(#soft)' });
+  path('M170 240 C178 256 170 270 162 282', { fill: 'none', stroke: '#9a6044', 'stroke-width': 6, opacity: 0.35, filter: 'url(#soft)' });
+  path('M156 302 C160 294 170 292 178 298 C184 302 186 308 182 314 C176 318 166 316 160 312 Z', { fill: 'url(#skinP)' });
+  path('M160 309 C164 305 170 304 176 307 C178 310 176 313 172 314 C168 314 162 313 160 309 Z', { fill: '#3a2014' });
+  path('M162 298 C166 295 172 295 176 298', { fill: 'none', stroke: '#f7d6bf', 'stroke-width': 2, opacity: 0.5, filter: 'url(#blur2)' });
+  el('ellipse', { cx: 152, cy: 298, rx: 6, ry: 5, fill: '#fde4cf', opacity: 0.5, filter: 'url(#blur2)' });
+
+  // ---------- lips ----------
+  path('M174 326 C177 331 170 336 165 343 C162 349 165 355 172 357 C179 358 187 358 194 357 C192 346 187 334 180 328 Z', { fill: 'url(#lipUp)' });
+  path('M165 343 C160 350 164 357 172 357 C179 358 187 358 194 357 C194 368 187 379 178 383 C168 383 160 374 162 364 C162 356 164 348 165 343 Z', { fill: 'url(#lipLo)' });
+  path('M165 343 C168 352 178 357 192 357', { fill: 'none', stroke: '#4e241f', 'stroke-width': 1.5, 'stroke-linecap': 'round' });
+  path('M167 368 C171 375 178 379 185 380', { fill: 'none', stroke: '#f4b5a8', 'stroke-width': 3, opacity: 0.5, filter: 'url(#blur2)' });
+  path('M166 348 C170 352 178 355 188 356', { fill: 'none', stroke: '#d98c82', 'stroke-width': 1.2, opacity: 0.5 });
+  el('ellipse', { cx: 180, cy: 389, rx: 11, ry: 4, fill: '#7e4529', opacity: 0.45, filter: 'url(#soft)' });
+
+  // ---------- hair ----------
+  path('M198 130 C232 116 272 116 300 148 C310 160 314 178 312 198 L316 236 L324 234 C326 214 332 204 346 200 C356 216 360 240 362 262 C366 290 372 312 384 336 C398 332 410 316 420 292 C434 250 442 190 436 140 C430 96 400 58 350 36 C310 18 260 20 230 48 C214 64 202 96 198 130 Z', { fill: 'url(#hairP)' });
+  path('M198 130 C232 116 272 116 300 148 C280 134 250 130 220 138 Z', { fill: '#4a2a18', opacity: 0.35, filter: 'url(#soft)' });
+  [
+    ['M214 80 C240 50 290 36 340 40', '#8a6240', 4, 0.45, 'soft'],
+    ['M360 50 C400 70 424 110 432 160', '#6c482c', 4, 0.5, 'soft'],
+    ['M434 180 C438 220 424 270 404 304', '#4a2e18', 3, 0.5, 'soft'],
+    ['M250 44 C280 36 316 34 350 40', '#a07a50', 2.5, 0.5, 'blur2'],
+    ['M300 60 C330 52 366 54 396 70', '#3a2414', 2.5, 0.6, 'blur2'],
+    ['M380 100 C404 120 420 150 426 186', '#b08a5c', 1.5, 0.4, 'blur2'],
+    ['M226 118 C250 110 276 110 298 124', '#3a2414', 2, 0.5, 'blur2']
+  ].forEach(s => path(s[0], { fill: 'none', stroke: s[1], 'stroke-width': s[2], opacity: s[3], 'stroke-linecap': 'round', filter: 'url(#' + s[4] + ')' }));
+
+  // ---------- signature ----------
+  el('rect', { x: 338, y: 488, width: 170, height: 20, rx: 4, fill: '#ffffff', opacity: 0.7 });
+  const sig = el('text', { x: 504, y: 502, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#222' });
+  sig.textContent = '2026-12-17 · opencode-go/glm-5.4 · max';
+
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- hand-back : the same right hand seen from the back (thumb on the left). Hand-written SVG. -->
+  <defs>
+    <filter id="b2" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="b4" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="b8" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="b14" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="14"/></filter>
+
+    <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="256" cy="240" r="350">
+      <stop offset="0" stop-color="#f6f2ec"/><stop offset="1" stop-color="#c2cad3"/>
+    </radialGradient>
+    <radialGradient id="dors" gradientUnits="userSpaceOnUse" cx="262" cy="330" r="190">
+      <stop offset="0" stop-color="#f0c6a3"/><stop offset=".6" stop-color="#dfa986"/><stop offset="1" stop-color="#bc8160"/>
+    </radialGradient>
+    <radialGradient id="kn" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffe6cf" stop-opacity=".7"/><stop offset="1" stop-color="#ffe6cf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gI" gradientUnits="userSpaceOnUse" x1="228.5" y1="225.4" x2="187.7" y2="229">
+      <stop offset="0" stop-color="#d29a76"/><stop offset=".28" stop-color="#f0c8a5"/><stop offset=".62" stop-color="#e4b08b"/><stop offset="1" stop-color="#b97e5d"/>
+    </linearGradient>
+    <linearGradient id="gM" gradientUnits="userSpaceOnUse" x1="283.5" y1="214" x2="240.5" y2="214">
+      <stop offset="0" stop-color="#d29a76"/><stop offset=".28" stop-color="#f0c8a5"/><stop offset=".62" stop-color="#e4b08b"/><stop offset="1" stop-color="#b97e5d"/>
+    </linearGradient>
+    <linearGradient id="gR" gradientUnits="userSpaceOnUse" x1="333.9" y1="223.4" x2="294.2" y2="219.9">
+      <stop offset="0" stop-color="#d29a76"/><stop offset=".28" stop-color="#f0c8a5"/><stop offset=".62" stop-color="#e4b08b"/><stop offset="1" stop-color="#b97e5d"/>
+    </linearGradient>
+    <linearGradient id="gP" gradientUnits="userSpaceOnUse" x1="377.7" y1="251.9" x2="343.9" y2="244.1">
+      <stop offset="0" stop-color="#d29a76"/><stop offset=".28" stop-color="#f0c8a5"/><stop offset=".62" stop-color="#e4b08b"/><stop offset="1" stop-color="#b97e5d"/>
+    </linearGradient>
+    <linearGradient id="gT" gradientUnits="userSpaceOnUse" x1="164" y1="317.4" x2="124.1" y2="338.6">
+      <stop offset="0" stop-color="#d29a76"/><stop offset=".28" stop-color="#f0c8a5"/><stop offset=".62" stop-color="#e4b08b"/><stop offset="1" stop-color="#b97e5d"/>
+    </linearGradient>
+
+    <clipPath id="cp"><path d="M342 458 C350 436 362 400 368 360 C372 330 375 294 376 258 C368 255 354 252 344 250 C341 249 339 248 337 247 C334 243 332 241 329 240 C318 238 304 237 294 236.6 C291 237 289 238 287 238.5 C284 237 282 234 280 232.5 C266 231 254 231 240 232 C237 233 235 238 233 239 C230 239 228 240 225 240.5 C212 241 200 242 190 245 C188 260 186 276 184 292 C184 308 181 320 173 323 C167 325 162 322 160.5 315 L140 370 C150 394 174 420 196 440 C206 449 211 454 212 460 L206 512 L352 512 Z"/></clipPath>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+
+  <!-- fingers (three phalanges each) and thumb (two phalanges) -->
+  <g stroke="#8a5238" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M359.1 328.7 C361.9 315.8 371.5 270.6 375.9 251.5 C380.2 232.4 382.7 224.1 385.1 213.9 C387.4 203.6 388 198 389.9 190.1 C391.8 182.2 395 173.5 396.7 166.7 C398.4 159.8 399.4 154.4 400.2 149.1 C401 143.8 402.6 139 401.4 134.9 C400.3 130.7 396.7 125.2 393.3 124.2 C389.8 123.2 383.8 126 380.7 128.9 C377.5 131.8 376.4 136.7 374.2 141.6 C372.1 146.6 369.8 151.8 367.8 158.7 C365.7 165.5 364.2 174.7 361.9 182.6 C359.6 190.5 356.7 195.8 354 206.1 C351.3 216.5 350.2 225.3 345.7 244.5 C341.2 263.7 330 308.5 326.9 321.3 Z" fill="url(#gP)"/>
+    <path d="M325.4 309.5 C326.6 295.1 330.3 245.3 332.2 223.3 C334.1 201.2 336 189.7 337 177.2 C338 164.7 337.5 157.9 338.2 148.3 C339 138.7 340.7 127.9 341.6 119.7 C342.4 111.4 343.1 105 343.1 98.7 C343.2 92.4 344.1 86.6 341.9 82 C339.6 77.3 334.3 71.6 329.9 71 C325.5 70.5 318.9 74.8 315.6 78.7 C312.4 82.7 311.8 88.5 310.4 94.7 C308.9 100.8 307.8 107.3 306.8 115.7 C305.7 124 305.3 135.1 304 144.7 C302.8 154.4 300.5 161 299.2 173.5 C297.8 186.1 297.9 198 295.9 220.1 C294 242.2 289 291.8 287.6 306.2 Z" fill="url(#gR)"/>
+    <path d="M282.5 302 C282.4 287.3 281.8 236.7 281.8 214 C281.8 191.3 282.7 178.9 282.5 165.8 C282.3 152.8 280.9 145.7 280.5 135.7 C280.1 125.6 280.5 114.5 280.1 105.5 C279.8 96.6 279.2 88.9 278.1 82 C277.1 75.1 277.1 68.6 273.9 63.9 C270.7 59.3 263.9 53.9 259.1 54 C254.3 54.2 247.9 60.1 245.1 64.9 C242.3 69.8 242.7 76.3 242.1 83.3 C241.6 90.2 241.7 97.7 241.8 106.5 C241.8 115.4 242.5 126.4 242.5 136.3 C242.4 146.3 241.5 153.2 241.5 166.2 C241.5 179.1 242.2 191.4 242.2 214 C242.2 236.6 241.6 287.3 241.5 302 Z" fill="url(#gM)"/>
+    <path d="M234.9 310.1 C233.6 296 228.7 247.1 226.8 225.5 C224.9 203.9 224.8 192.5 223.6 180.5 C222.3 168.4 220.3 162.3 219.2 153.1 C218.1 144 217.8 133.6 216.8 125.5 C215.8 117.5 214.7 111 213.3 105 C211.8 98.9 211.2 93.2 207.8 89.4 C204.4 85.6 197.4 81.4 192.8 82 C188.2 82.6 182.4 88.3 180 92.8 C177.6 97.4 178.5 103.1 178.5 109.2 C178.5 115.4 179.2 121.8 180 129.7 C180.8 137.7 182.6 147.8 183.4 156.9 C184.2 166 183.8 172.2 184.7 184.2 C185.7 196.2 187.5 207.3 189.3 228.8 C191.2 250.4 194.9 299.4 196.1 313.5 Z" fill="url(#gI)"/>
+    <path d="M193.1 374.4 C187.9 365.1 169.8 332.5 162.1 318.4 C154.5 304.2 151.4 297.8 147.3 289.4 C143.1 281 140.7 274.2 137.3 267.8 C133.9 261.3 131.8 254.4 127 250.7 C122.3 246.9 113.7 243.6 108.9 245.3 C104.2 247.1 99.7 255.2 98.5 261.1 C97.3 267 99.9 273.2 101.6 280.8 C103.3 288.4 104.8 297 108.9 306.5 C112.9 316 118.2 322.9 125.9 337.6 C133.6 352.3 150.2 385.1 155.1 394.6 Z" fill="url(#gT)"/>
+  </g>
+
+  <!-- blend the bases of the fingers and of the thumb into the colour of the back of the hand -->
+  <path d="M368 256 C362 254 352 252 344 250.5 C341 249.5 339 248.5 337 247.5 C334 243.5 332 241.5 329 240.5 C318 238.5 304 237.5 294 237.1 C291 237.5 289 238.5 287 239 C284 237.5 282 234.5 280 233 C266 231.5 254 231.5 240 232.5 C237 233.5 235 238.5 233 239.5 C230 239.5 228 240.5 225 241 C214 241.5 204 242.5 195 243.2" stroke="#e2ad89" stroke-width="8" fill="none" opacity=".9" filter="url(#b2)"/>
+  <path d="M157 324 L143.5 362" stroke="#dfa986" stroke-width="10" fill="none" opacity=".9" filter="url(#b2)"/>
+
+  <!-- back of the hand and forearm -->
+  <path d="M342 458 C350 436 362 400 368 360 C372 330 375 294 376 258 C368 255 354 252 344 250 C341 249 339 248 337 247 C334 243 332 241 329 240 C318 238 304 237 294 236.6 C291 237 289 238 287 238.5 C284 237 282 234 280 232.5 C266 231 254 231 240 232 C237 233 235 238 233 239 C230 239 228 240 225 240.5 C212 241 200 242 190 245 C188 260 186 276 184 292 C184 308 181 320 173 323 C167 325 162 322 160.5 315 L140 370 C150 394 174 420 196 440 C206 449 211 454 212 460 L206 512 L352 512 Z" fill="url(#dors)"/>
+  <g clip-path="url(#cp)">
+    <!-- edges turning away -->
+    <path d="M340 458 C348 436 360 400 366 360 C370 330 373 294 374 258" stroke="#9a5c40" stroke-width="9" fill="none" opacity=".3" filter="url(#b4)"/>
+    <path d="M190 245 C188 260 186 276 184 292 C184 308 181 320 173 323 C167 325 162 322 160.5 315" stroke="#9a5c40" stroke-width="9" fill="none" opacity=".3" filter="url(#b4)"/>
+    <path d="M160.5 315 L140 370" stroke="#9a5c40" stroke-width="8" fill="none" opacity=".22" filter="url(#b4)"/>
+    <!-- valleys between the knuckles -->
+    <ellipse cx="237" cy="256" rx="7" ry="15" fill="#8f5238" opacity=".4" filter="url(#b4)"/>
+    <ellipse cx="287" cy="252" rx="7" ry="15" fill="#8f5238" opacity=".4" filter="url(#b4)"/>
+    <ellipse cx="332" cy="266" rx="7" ry="15" fill="#8f5238" opacity=".4" filter="url(#b4)"/>
+    <!-- extensor tendons -->
+    <g fill="none" filter="url(#b2)">
+      <path d="M214 296 C222 340 236 390 250 440 M262 288 C262 340 264 390 264 440 M308 294 C300 340 286 390 276 440 M348 310 C336 350 310 400 288 444" stroke="#a0603f" stroke-width="5" opacity=".18"/>
+      <path d="M211 296 C219 340 233 390 247 440 M259 288 C259 340 261 390 261 440 M305 294 C297 340 283 390 273 440 M345 310 C333 350 307 400 285 444" stroke="#ffe0c6" stroke-width="5" opacity=".3"/>
+    </g>
+    <!-- veins -->
+    <g fill="none" stroke="#7f9bb0" stroke-width="2.6" opacity=".28" filter="url(#b2)">
+      <path d="M240 300 C248 340 244 380 254 430"/>
+      <path d="M292 300 C288 340 298 380 292 440"/>
+      <path d="M262 330 C268 360 266 400 268 450"/>
+    </g>
+    <!-- first dorsal interosseous muscle between thumb and index -->
+    <ellipse cx="198" cy="322" rx="13" ry="26" transform="rotate(18 198 322)" fill="#ffe9d2" opacity=".38" filter="url(#b8)"/>
+    <ellipse cx="162" cy="348" rx="16" ry="24" transform="rotate(30 162 348)" fill="#ecc09c" opacity=".7" filter="url(#b8)"/>
+    <!-- wrist: ulnar styloid and creases -->
+    <ellipse cx="336" cy="458" rx="8" ry="12" fill="#ffe9d2" opacity=".42" filter="url(#b4)"/>
+    <ellipse cx="276" cy="470" rx="64" ry="10" fill="#9a5c40" opacity=".2" filter="url(#b8)"/>
+    <path d="M342 458 L352 512" stroke="#9a5c40" stroke-width="10" fill="none" opacity=".28" filter="url(#b4)"/>
+  </g>
+
+  <!-- knuckles (metacarpal heads) -->
+  <ellipse cx="212" cy="268" rx="23" ry="24" fill="url(#kn)"/>
+  <ellipse cx="262" cy="258" rx="24" ry="24" fill="url(#kn)"/>
+  <ellipse cx="310" cy="264" rx="22" ry="24" fill="url(#kn)"/>
+  <ellipse cx="352" cy="282" rx="19" ry="23" fill="url(#kn)"/>
+  <ellipse cx="158" cy="356" rx="20" ry="20" fill="url(#kn)" opacity=".7"/>
+  <g stroke="#8a5238" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".42">
+    <path d="M200 262 Q212 256 224 262 M199 269 Q212 263 225 269"/>
+    <path d="M250 252 Q262 246 274 252 M249 259 Q262 253 275 259"/>
+    <path d="M298 258 Q310 252 322 258 M297 265 Q310 259 323 265"/>
+    <path d="M341 276 Q352 270 363 276 M340 283 Q352 277 364 283"/>
+  </g>
+  <!-- finger joints: knuckle highlights and wrinkles -->
+  <g fill="#ffe6cf" filter="url(#b4)">
+    <ellipse cx="204.2" cy="182.3" rx="12" ry="11" opacity=".42"/>
+    <ellipse cx="262" cy="166" rx="13" ry="11" opacity=".42"/>
+    <ellipse cx="318.1" cy="175.4" rx="12" ry="11" opacity=".42"/>
+    <ellipse cx="369.5" cy="210" rx="10" ry="10" opacity=".42"/>
+    <ellipse cx="198.4" cy="127.6" rx="9" ry="6" opacity=".3"/>
+    <ellipse cx="261" cy="106" rx="9" ry="6" opacity=".3"/>
+    <ellipse cx="324.2" cy="117.7" rx="9" ry="6" opacity=".3"/>
+    <ellipse cx="382.2" cy="162.7" rx="8" ry="6" opacity=".3"/>
+  </g>
+  <g stroke="#8a5238" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".5">
+    <path d="M214.5 185.9 Q204.3 184.3 194.7 187.8 M216.2 181.2 Q203.9 179.9 192.1 183.5 M213.6 176.9 Q203.5 175.4 193.9 178.8"/>
+    <path d="M272.5 170.4 Q262 168 251.6 170.6 M274.7 165.9 Q262 163.5 249.3 166.1 M272.4 161.4 Q261.9 159 251.5 161.6"/>
+    <path d="M327.3 180.8 Q317.9 177.3 308.1 178.9 M329.8 176.5 Q318.3 172.9 306.4 174.2 M328.2 171.8 Q318.8 168.4 308.9 169.9"/>
+    <path d="M376.4 216.3 Q369.1 211.9 360.6 212.4 M379.2 212.4 Q370.2 207.6 359.9 207.6 M378.5 207.6 Q371.2 203.2 362.7 203.7"/>
+    <path d="M209 128.4 Q198.4 127.1 188.3 130.8 M208.6 124.5 Q197.9 123.2 187.8 126.8"/>
+    <path d="M271.8 107.7 Q260.9 105.5 250.2 108.3 M271.7 103.7 Q260.8 101.5 250.1 104.3"/>
+    <path d="M333.8 120.8 Q324.2 117.2 314.1 118.5 M334.2 116.8 Q324.7 113.2 314.6 114.6"/>
+    <path d="M389.8 166.9 Q382.4 162.2 373.5 162.3 M390.9 163 Q383.4 158.3 374.6 158.5"/>
+    <path d="M139.7 297.7 Q128.9 299.8 120.2 306.4 M140 292.7 Q127.1 295.7 116.2 303.3 M136 289.5 Q125.2 291.6 116.5 298.2"/>
+  </g>
+
+  <!-- nails: plate, free edge, lunula, highlight -->
+  <g fill="#f0cdc2" stroke="#b07a68" stroke-width="1" stroke-linejoin="round">
+    <path d="M209.8 111 C202.8 114.1 190.9 115.6 183.4 114.2 L180.7 92.7 C180.2 88.2 185.2 85.7 193.1 84.7 C201.1 83.8 206.6 84.9 207.1 89.5 Z"/>
+    <path d="M274 88.4 C266.6 91.2 254.3 91.7 246.7 89.3 L245.8 64.9 C245.6 59.7 251 57.4 259.2 57.2 C267.4 56.9 273 58.8 273.2 64 Z"/>
+    <path d="M338.5 103.8 C331.4 105.3 320.2 103.9 313.6 100.7 L316.3 78.8 C316.9 74.2 322.1 72.9 329.6 73.8 C337 74.7 341.8 77.2 341.2 81.9 Z"/>
+    <path d="M395.7 152.8 C389.8 153.2 380.9 150.6 376 147.2 L381.2 129.1 C382.3 125.2 386.7 124.8 392.6 126.5 C398.5 128.2 402 130.9 400.9 134.7 Z"/>
+    <path d="M102.5 286 C98.5 277 97.2 266 101 256 C102.5 265 104 276 105 285 Z"/>
+  </g>
+  <g fill="#f8ebe5" opacity=".7">
+    <path d="M206.8 87.2 C206.6 84.9 201.1 83.8 193.1 84.7 C185.2 85.7 180.2 88.2 180.4 90.5 Q193.4 87 206.8 87.2 Z"/>
+    <path d="M273.1 61.4 C273 58.8 267.4 56.9 259.2 57.2 C251 57.4 245.6 59.7 245.7 62.3 Q259.3 59.8 273.1 61.4 Z"/>
+    <path d="M341.5 79.5 C341.8 77.2 337 74.7 329.6 73.8 C322.1 72.9 316.9 74.2 316.6 76.5 Q329.3 76.2 341.5 79.5 Z"/>
+    <path d="M401.5 132.8 C402 130.9 398.5 128.2 392.6 126.5 C386.7 124.8 382.3 125.2 381.7 127.2 Q392 128.4 401.5 132.8 Z"/>
+  </g>
+  <g fill="#fff" opacity=".4">
+    <path d="M204.9 112.5 Q196.1 108.5 188.5 114.5 Q196.8 114.4 204.9 112.5 Z"/>
+    <path d="M268.9 89.6 Q260.2 84.2 251.9 90.2 Q260.4 90.9 268.9 89.6 Z"/>
+    <path d="M333.7 104.2 Q326.6 98.1 318.2 102.3 Q325.8 104.1 333.7 104.2 Z"/>
+    <path d="M391.8 152.5 Q386.9 146.5 379.5 149 Q385.4 151.5 391.8 152.5 Z"/>
+  </g>
+  <g fill="#fff" opacity=".6">
+    <ellipse cx="199.6" cy="98.8" rx="1.6" ry="6" transform="rotate(-7 199.6 98.8)"/>
+    <ellipse cx="264.6" cy="73.6" rx="1.6" ry="7" transform="rotate(-2 264.6 73.6)"/>
+    <ellipse cx="332.1" cy="89.3" rx="1.6" ry="6" transform="rotate(7 332.1 89.3)"/>
+    <ellipse cx="392.5" cy="139.8" rx="1.4" ry="5" transform="rotate(16 392.5 139.8)"/>
+  </g>
+
+  <!-- outline -->
+  <g stroke="#8a5238" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".65">
+    <path d="M376 258 C375 294 372 330 368 360 C362 400 350 436 342 458 L352 512"/>
+    <path d="M190 245 C188 260 186 276 184 292 C184 308 181 320 173 323 C167 325 162 322 160.5 315"/>
+    <path d="M140 370 C150 394 174 420 196 440 C206 449 211 454 212 460 L206 512"/>
+    <path d="M214 462 C250 467 300 467 340 462" opacity=".5"/>
+    <path d="M216 473 C252 478 300 478 340 473" opacity=".4"/>
+  </g>
+
+  <!-- signature -->
+  <rect x="292" y="491" width="212" height="16" rx="8" fill="#fff" opacity=".6"/>
+  <text x="504" y="503" text-anchor="end" font-family="sans-serif" font-size="10" fill="#3a424c">2026-12-17 · opencode-go/minimax-m4 · max</text>
+</svg>
