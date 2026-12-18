@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Adult right hand, thumb side view">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#f8f3ea"/>
+      <stop offset="62%" stop-color="#ece2d2"/>
+      <stop offset="100%" stop-color="#d8cab5"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="50%" stop-color="#3a2c1e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3a2c1e" stop-opacity="0.13"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="40%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#f7ddbf"/>
+      <stop offset="42%" stop-color="#ecc9a1"/>
+      <stop offset="74%" stop-color="#d9ac80"/>
+      <stop offset="100%" stop-color="#c5976c"/>
+    </radialGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a5236" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="wristShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a5236" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="nail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eed9c6"/>
+      <stop offset="100%" stop-color="#d8bca2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="236" cy="330" rx="200" ry="215" fill="url(#halo)"/>
+
+  <!-- hand body, thumb (radial) side -->
+  <path d="M 238 302 C 248 300 256 296 264 292 C 272 292 279 291 285 288 C 296 310 302 342 298 372 C 294 400 289 430 285 462 C 284 480 283 495 282 512 L 208 512 C 207 484 208 458 213 434 C 218 410 224 392 230 376 C 234 362 236 348 236 332 C 236 318 237 308 238 302 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.2"/>
+  <path d="M 238 302 C 248 300 256 296 264 292 C 272 292 279 291 285 288 C 296 310 302 342 298 372 C 294 400 289 430 285 462 C 284 480 283 495 282 512 L 208 512 C 207 484 208 458 213 434 C 218 410 224 392 230 376 C 234 362 236 348 236 332 C 236 318 237 308 238 302 Z" fill="url(#skinShadow)"/>
+  <path d="M 238 302 C 248 300 256 296 264 292 C 272 292 279 291 285 288" stroke="#a87c58" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- body shading: volar side lit, dorsum in shadow -->
+  <path d="M 214 438 C 210 412 212 390 218 370 C 222 352 226 334 228 318" stroke="#f6ddc0" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 296 372 C 292 402 287 432 283 460" stroke="#8a5f3d" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 236 332 C 244 350 252 362 262 372" stroke="#8a5f3d" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.25"/>
+  <path d="M 212 428 C 216 412 220 396 226 380" stroke="#9a6b45" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 240 428 C 246 450 250 474 252 500" stroke="#9a6b45" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <ellipse cx="284" cy="450" rx="5" ry="8" fill="#c2956a" opacity="0.5"/>
+
+  <!-- wrist creases -->
+  <path d="M 210 448 Q 246 456 282 448" stroke="#9a6b45" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 210 460 Q 246 468 282 460" stroke="#9a6b45" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+
+  <!-- middle finger (behind) -->
+  <g>
+    <path d="M 256 120 C 252 176 254 240 262 292 C 266 297 272 297 275 293 C 277 240 279 176 274 124 C 271 114 260 114 256 120 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1"/>
+    <path d="M 274 130 C 275 150 276 170 275 190" stroke="#a87c58" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 255 180 Q 264 178 272 180" stroke="#a87c58" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 253 232 Q 263 230 273 232" stroke="#a87c58" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 272 130 C 274 142 275 154 274 166" stroke="#c9a98c" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <ellipse cx="264" cy="290" rx="9" ry="6" fill="#f6ddc0" opacity="0.35"/>
+  </g>
+
+  <!-- ring finger sliver -->
+  <path d="M 280 156 C 279 200 281 250 285 288 C 287 292 290 292 291 289 C 292 240 291 196 288 158 C 286 148 282 146 280 156 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="0.9"/>
+  <path d="M 289 166 C 290 196 291 230 290 258" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- index finger (nearest) -->
+  <g>
+    <path d="M 226 148 C 222 200 226 250 238 296 C 240 302 244 304 248 302 C 252 250 254 200 246 150 C 240 140 232 140 226 148 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <path d="M 224 160 C 222 190 224 226 228 258" stroke="#f6ddc0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 250 160 C 251 190 252 226 250 258" stroke="#a87c58" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M 231 240 Q 242 238 252 240" stroke="#a87c58" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 229 194 Q 240 192 250 194" stroke="#a87c58" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 244 152 C 245 164 246 176 245 188" stroke="#c9a98c" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <ellipse cx="241" cy="292" rx="9" ry="7" fill="#f6ddc0" opacity="0.5"/>
+    <path d="M 234 300 Q 244 306 254 300" stroke="#8a5f3d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+    <path d="M 232 290 Q 244 286 256 290" stroke="#a87c58" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- thumb -->
+  <g transform="translate(224 372) rotate(-70)">
+    <rect x="-26" y="-100" width="52" height="100" rx="26" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <rect x="-24" y="-160" width="48" height="64" rx="24" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <rect x="-22" y="-222" width="44" height="66" rx="22" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <ellipse cx="-2" cy="-103" rx="16" ry="9" fill="#f6ddc0" opacity="0.4"/>
+    <path d="M -24 -100 Q 0 -96 24 -100" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M -22 -156 Q 0 -152 22 -156" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 24 -60 L 24 -106" stroke="#f6ddc0" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 22 -108 L 22 -158" stroke="#f6ddc0" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 20 -162 L 20 -218" stroke="#f6ddc0" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+    <path d="M -24 -60 L -24 -100" stroke="#a87c58" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M -22 -104 L -22 -154" stroke="#a87c58" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M -20 -158 L -20 -214" stroke="#a87c58" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+    <rect x="14" y="-214" width="8" height="50" rx="4" fill="url(#nail)"/>
+    <path d="M 17 -208 L 17 -170" stroke="#f6ddc0" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 22 -210 L 22 -172" stroke="#b98d63" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- signature -->
+  <text x="8" y="22" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a7a68" opacity="0.6">hand · side</text>
+  <text x="504" y="503" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a7a68">2026-12-17 · opencode-go/deepseek-v4-pro · max</text>
+</svg>

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Adult right hand, palm view">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="80%">
+      <stop offset="0%" stop-color="#f8f3ea"/>
+      <stop offset="62%" stop-color="#ece2d2"/>
+      <stop offset="100%" stop-color="#d8cab5"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="50%" stop-color="#3a2c1e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3a2c1e" stop-opacity="0.13"/>
+    </radialGradient>
+    <radialGradient id="skin" cx="40%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#f7ddbf"/>
+      <stop offset="42%" stop-color="#ecc9a1"/>
+      <stop offset="74%" stop-color="#d9ac80"/>
+      <stop offset="100%" stop-color="#c5976c"/>
+    </radialGradient>
+    <linearGradient id="skinShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a5236" stop-opacity="0.26"/>
+    </linearGradient>
+    <linearGradient id="wristShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7a5236" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#7a5236" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="nail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eed9c6"/>
+      <stop offset="100%" stop-color="#d8bca2"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <ellipse cx="256" cy="330" rx="200" ry="210" fill="url(#halo)"/>
+
+  <!-- forearm / wrist -->
+  <path d="M 208 470 L 304 470 L 316 512 L 196 512 Z" fill="url(#skin)"/>
+  <path d="M 208 470 L 304 470 L 316 512 L 196 512 Z" fill="url(#wristShade)"/>
+
+  <!-- palm -->
+  <path d="M 208 470 C 202 448 196 428 188 410 C 178 386 170 362 168 338 C 167 320 168 306 176 292 C 198 288 222 281 244 278 C 264 281 282 283 300 284 C 318 288 334 292 350 296 C 366 322 374 358 368 392 C 362 420 348 446 326 462 C 318 468 312 470 304 470 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.2"/>
+  <path d="M 208 470 C 202 448 196 428 188 410 C 178 386 170 362 168 338 C 167 320 168 306 176 292 C 198 288 222 281 244 278 C 264 281 282 283 300 284 C 318 288 334 292 350 296 C 366 322 374 358 368 392 C 362 420 348 446 326 462 C 318 468 312 470 304 470 Z" fill="url(#skinShadow)"/>
+
+  <!-- palm masses + shading -->
+  <ellipse cx="252" cy="360" rx="44" ry="40" fill="#f6ddc0" opacity="0.22"/>
+  <ellipse cx="262" cy="372" rx="40" ry="34" fill="#8a5f3d" opacity="0.16"/>
+  <path d="M 200 400 C 190 380 186 358 190 338 C 196 322 204 314 212 312 C 202 330 196 352 196 372 C 196 386 198 396 202 404 Z" fill="#c2956a" opacity="0.5"/>
+  <ellipse cx="188" cy="366" rx="20" ry="26" fill="#f6ddc0" opacity="0.25"/>
+  <path d="M 356 320 C 372 336 380 360 378 388 C 376 408 368 424 358 436 C 366 420 372 400 372 378 C 372 356 366 336 356 320 Z" fill="#c2956a" opacity="0.45"/>
+
+  <!-- palm creases -->
+  <path d="M 202 330 C 192 350 188 372 194 394 C 200 414 212 428 224 434" stroke="#9a6b45" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 210 338 C 240 346 270 360 298 380" stroke="#9a6b45" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 326 352 C 308 370 282 388 256 400 C 242 408 228 414 218 420" stroke="#9a6b45" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 186 322 C 180 340 180 358 186 374" stroke="#9a6b45" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.35"/>
+  <path d="M 170 306 C 200 300 232 294 262 290 C 290 296 318 302 346 310" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3"/>
+  <path d="M 194 288 Q 220 282 232 280" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 264 279 Q 282 282 288 284" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 326 286 Q 336 290 340 294" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <path d="M 210 452 Q 256 462 302 452" stroke="#9a6b45" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+  <path d="M 208 464 Q 256 474 304 464" stroke="#9a6b45" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+  <ellipse cx="190" cy="456" rx="6" ry="9" fill="#c2956a" opacity="0.5"/>
+  <ellipse cx="322" cy="452" rx="7" ry="10" fill="#c2956a" opacity="0.55"/>
+
+  <!-- index finger -->
+  <g>
+    <path d="M 149 158 C 145 192 150 226 157 254 C 161 274 165 284 171 289 C 178 295 188 295 194 288 C 199 272 201 258 200 240 C 199 210 195 180 190 160 C 184 148 155 148 149 158 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <path d="M 194 288 C 199 272 201 258 200 240 C 199 210 195 180 190 160" stroke="#a87c58" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 152 246 C 156 268 162 278 170 286" stroke="#f6ddc0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="176" cy="160" rx="10" ry="8" fill="#f6ddc0" opacity="0.5"/>
+    <path d="M 156 284 Q 176 290 196 284" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 152 238 Q 176 244 200 238" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 154 194 Q 176 200 198 194" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- middle finger -->
+  <g>
+    <path d="M 239 124 C 234 150 234 182 238 212 C 241 236 244 256 248 270 C 253 281 259 283 264 277 C 268 262 270 244 269 222 C 268 190 265 152 263 128 C 258 116 244 116 239 124 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <path d="M 264 277 C 268 262 270 244 269 222 C 268 190 265 152 263 128" stroke="#a87c58" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 242 218 C 244 240 247 256 251 266" stroke="#f6ddc0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="252" cy="132" rx="11" ry="9" fill="#f6ddc0" opacity="0.5"/>
+    <path d="M 226 278 Q 252 284 274 276" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 230 216 Q 252 222 274 216" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 234 164 Q 252 170 270 164" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- ring finger -->
+  <g>
+    <path d="M 301 148 C 297 176 297 208 300 238 C 302 260 305 276 309 284 C 314 291 321 291 326 284 C 330 270 332 252 331 230 C 330 198 327 170 324 150 C 319 139 306 139 301 148 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <path d="M 326 284 C 330 270 332 252 331 230 C 330 198 327 170 324 150" stroke="#a87c58" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 304 244 C 305 262 308 276 312 282" stroke="#f6ddc0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="314" cy="156" rx="10" ry="8" fill="#f6ddc0" opacity="0.5"/>
+    <path d="M 283 284 Q 309 290 331 282" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 287 225 Q 309 231 331 225" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 291 181 Q 309 187 327 181" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- little finger -->
+  <g>
+    <path d="M 356 198 C 353 222 353 248 356 270 C 358 286 361 294 365 297 C 370 300 376 297 379 291 C 382 278 383 260 382 240 C 381 220 378 206 376 198 C 372 190 360 190 356 198 Z" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <path d="M 379 291 C 382 278 383 260 382 240 C 381 220 378 206 376 198" stroke="#a87c58" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 358 250 C 359 266 362 280 366 288" stroke="#f6ddc0" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="366" cy="202" rx="8" ry="7" fill="#f6ddc0" opacity="0.5"/>
+    <path d="M 337 296 Q 360 301 379 294" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 341 252 Q 360 257 379 252" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 346 222 Q 360 226 374 222" stroke="#a87c58" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- thumb -->
+  <g transform="translate(190 430) rotate(-45)">
+    <rect x="-26" y="-95" width="52" height="95" rx="26" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <rect x="-24" y="-155" width="48" height="64" rx="24" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <rect x="-22" y="-220" width="44" height="69" rx="22" fill="url(#skin)" stroke="#b98d63" stroke-width="1.1"/>
+    <path d="M -24 -95 Q 0 -91 24 -95" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M -22 -151 Q 0 -147 22 -151" stroke="#b9885d" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 24 -60 L 24 -100" stroke="#a87c58" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 22 -104 L 22 -152" stroke="#a87c58" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M 20 -158 L 20 -214" stroke="#a87c58" stroke-width="3" stroke-linecap="round" opacity="0.3"/>
+    <path d="M -24 -60 L -24 -94" stroke="#f6ddc0" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+    <path d="M -22 -106 L -22 -150" stroke="#f6ddc0" stroke-width="2.5" stroke-linecap="round" opacity="0.45"/>
+    <path d="M -22 -214 L -22 -172 Q -22 -164 -14 -162 Q -9 -164 -9 -170 L -9 -212 Q -9 -216 -14 -217 Z" fill="url(#nail)"/>
+    <path d="M -20 -208 Q -14 -212 -8 -208" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.7"/>
+  </g>
+
+  <!-- signature -->
+  <text x="8" y="22" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a7a68" opacity="0.6">hand · palm</text>
+  <text x="504" y="503" text-anchor="end" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#8a7a68">2026-12-17 · opencode-go/deepseek-v4-pro · max</text>
+</svg>

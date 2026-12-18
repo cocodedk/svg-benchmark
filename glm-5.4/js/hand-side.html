@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hand-side</title>
+<style>html,body{margin:0;background:#888}svg{display:block}</style>
+</head>
+<body>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+
+  let root = svg;
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || root).appendChild(e);
+    return e;
+  }
+  function path(d, attrs, parent) { return el('path', Object.assign({ d: d }, attrs), parent); }
+
+  // ---------- defs ----------
+  const defs = el('defs', {});
+  function lin(id, stops, x1, y1, x2, y2) {
+    const g = el('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2 }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1] }, g));
+  }
+  function rad(id, stops, cx, cy, r) {
+    const g = el('radialGradient', { id: id, cx: cx, cy: cy, r: r }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1] }, g));
+  }
+  function blur(id, sd) {
+    const fl = el('filter', { id: id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+    el('feGaussianBlur', { stdDeviation: sd }, fl);
+  }
+  lin('bg', [[0, '#ece9e4'], [1, '#a9a39b']], 0, 0, 0, 1);
+  lin('skin', [[0, '#f6d6bd'], [0.4, '#e8b99b'], [0.8, '#cf9476'], [1, '#b57a5e']], 0, 0, 1, 0);
+  rad('nail', [[0, '#f2d9d2'], [0.6, '#e9c6bd'], [1, '#d4a69b']], 0.5, 0.3, 0.75);
+  blur('soft', 5); blur('softer', 12); blur('blur2', 1.6); blur('blur1', 0.7);
+
+  // ---------- geometry: lateral (radial-side) view, palm facing left ----------
+  // thumb (nearest the viewer): base, MCP, IP, tip as [x, y]; half-widths at those points
+  const TH = { pts: [[238, 330], [228, 284], [220, 250], [214, 212]], hw: [24, 22, 20, 18] };
+  // index finger seen edge-on behind the thumb; middle fingertip peeks above it
+  const IX = { left: 226, right: 264, tip: 130, mcpY: 282, pipY: 212, dipY: 166 };
+  const MID_TIP = 104;
+
+  const thL = TH.pts.map((p, i) => [p[0] - TH.hw[i], p[1]]);
+  const thR = TH.pts.map((p, i) => [p[0] + TH.hw[i], p[1]]);
+  // the thumb tip arc meets the index's left edge where the arc crosses x = IX.left
+  const cx = TH.pts[3][0], cy = TH.pts[3][1], r = TH.hw[3];
+  const meetY = cy - Math.sqrt(r * r - (IX.left - cx) * (IX.left - cx));
+
+  // silhouette
+  const HAND =
+    'M196 512 L208 446 C198 420 190 392 190 366 C190 350 194 340 202 334 C208 330 212 326 214 322 ' +
+    'L' + thL[1][0] + ' ' + thL[1][1] + ' L' + thL[2][0] + ' ' + thL[2][1] + ' L' + thL[3][0] + ' ' + thL[3][1] +
+    ' A' + r + ' ' + r + ' 0 0 1 ' + IX.left + ' ' + Math.round(meetY) +
+    ' L' + IX.left + ' ' + MID_TIP + ' A19 19 0 0 1 ' + IX.right + ' ' + MID_TIP +
+    ' L' + (IX.right + 2) + ' 282 C276 278 280 290 278 298 L284 330 C288 366 292 404 294 440 L304 512 Z';
+  const clip = el('clipPath', { id: 'hand' }, defs);
+  path(HAND, {}, clip);
+
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' });
+  // enlarge the figure about the bottom-centre so the lateral hand fills the frame
+  root = el('g', { transform: 'translate(-37.5 -76.8) scale(1.15)' });
+  path(HAND, { fill: 'url(#skin)' });
+
+  // ---------- shading ----------
+  const sh = el('g', { 'clip-path': 'url(#hand)' });
+  el('rect', { x: 180, y: 440, width: 130, height: 80, fill: '#b57a5e', opacity: 0.3 }, sh);
+  el('rect', { x: 220, y: 100, width: 50, height: 34, fill: '#9a6044', opacity: 0.2, filter: 'url(#soft)' }, sh);
+  // index finger cylinder
+  path('M228 186 L227 134 L236 132 L240 186 Z', { fill: '#fbe4d0', opacity: 0.45, filter: 'url(#soft)' }, sh);
+  path('M252 186 L256 134 L264 132 L264 186 Z', { fill: '#8a5238', opacity: 0.4, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 245, cy: IX.pipY, rx: 17, ry: 8, fill: '#fde8d5', opacity: 0.3, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 245, cy: IX.pipY + 7, rx: 15, ry: 3, fill: '#7e4529', opacity: 0.3, filter: 'url(#blur2)' }, sh);
+  el('ellipse', { cx: 245, cy: IX.dipY, rx: 14, ry: 6, fill: '#fde8d5', opacity: 0.25, filter: 'url(#soft)' }, sh);
+  // thumb cast shadow on the index
+  path('M236 214 C242 236 246 262 252 284 C256 300 260 312 264 322 L282 322 C276 300 270 268 262 236 L250 210 Z', { fill: '#7e4529', opacity: 0.5, filter: 'url(#soft)' }, sh);
+  // thumb cylinder (stripes derived from the thumb column)
+  function thumbStripe(a, b, attrs) {
+    const s = [0, 1, 2, 3].map(i => (i ? 'L' : 'M') + (TH.pts[i][0] - TH.hw[i] + 2 * TH.hw[i] * a) + ' ' + TH.pts[i][1]).join(' ') +
+      [3, 2, 1, 0].map(i => 'L' + (TH.pts[i][0] - TH.hw[i] + 2 * TH.hw[i] * b) + ' ' + TH.pts[i][1]).join(' ');
+    return path(s + ' Z', attrs, sh);
+  }
+  thumbStripe(0.0, 0.35, { fill: '#fbe4d0', opacity: 0.5, filter: 'url(#soft)' });
+  thumbStripe(0.35, 0.65, { fill: '#fde8d5', opacity: 0.25, filter: 'url(#soft)' });
+  thumbStripe(0.65, 1.0, { fill: '#8a5238', opacity: 0.35, filter: 'url(#soft)' });
+  // thumb joint shading
+  el('ellipse', { cx: TH.pts[1][0], cy: TH.pts[1][1], rx: 20, ry: 8, fill: '#fde8d5', opacity: 0.3, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: TH.pts[1][0], cy: TH.pts[1][1] + 7, rx: 18, ry: 3, fill: '#7e4529', opacity: 0.3, filter: 'url(#blur2)' }, sh);
+  el('ellipse', { cx: TH.pts[2][0], cy: TH.pts[2][1], rx: 17, ry: 6, fill: '#fde8d5', opacity: 0.25, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: TH.pts[2][0], cy: TH.pts[2][1] + 6, rx: 16, ry: 2.5, fill: '#7e4529', opacity: 0.28, filter: 'url(#blur2)' }, sh);
+  // thenar eminence, back of hand, knuckle, wrist
+  el('ellipse', { cx: 212, cy: 374, rx: 20, ry: 48, fill: '#fde8d5', opacity: 0.5, filter: 'url(#softer)' }, sh);
+  el('ellipse', { cx: 232, cy: 352, rx: 12, ry: 22, fill: '#8a5238', opacity: 0.18, filter: 'url(#soft)' }, sh);
+  path('M272 300 C280 330 286 380 288 440 L306 440 L306 300 Z', { fill: '#7e4529', opacity: 0.4, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 268, cy: 356, rx: 11, ry: 18, fill: '#8a5238', opacity: 0.3, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 270, cy: 284, rx: 9, ry: 10, fill: '#fde8d5', opacity: 0.4, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 214, cy: 428, rx: 8, ry: 11, fill: '#fde8d5', opacity: 0.4, filter: 'url(#soft)' }, sh);
+  el('rect', { x: 190, y: 440, width: 110, height: 14, fill: '#7e4529', opacity: 0.3, filter: 'url(#soft)' }, sh);
+
+  // ---------- interior contours and creases ----------
+  const ct = el('g', { fill: 'none', 'stroke-linecap': 'round' });
+  // thumb tip arc (remainder) and right edge against the index
+  path('M' + IX.left + ' ' + Math.round(meetY) + ' A' + r + ' ' + r + ' 0 0 1 ' + thR[3][0] + ' ' + thR[3][1] +
+    ' C' + (thR[3][0] + 4) + ' ' + (thR[3][1] + 14) + ' ' + thR[2][0] + ' ' + (thR[2][1] - 12) + ' ' + thR[2][0] + ' ' + thR[2][1] +
+    ' C' + (thR[2][0] + 4) + ' ' + (thR[2][1] + 12) + ' ' + (thR[1][0] - 8) + ' ' + (thR[1][1] - 12) + ' ' + thR[1][0] + ' ' + thR[1][1] +
+    ' C' + (thR[1][0] + 4) + ' ' + (thR[1][1] + 12) + ' ' + 258 + ' ' + 308 + ' 262 320 C263 326 264 330 266 334',
+    { stroke: '#8a5238', 'stroke-width': 1.6, opacity: 0.7, filter: 'url(#blur1)' }, ct);
+  // index tip against the middle finger behind it
+  path('M' + IX.left + ' ' + IX.tip + ' C' + (IX.left + 2) + ' ' + (IX.tip - 10) + ' 236 116 245 116 C254 116 ' + (IX.right - 2) + ' 120 ' + IX.right + ' ' + IX.tip, { stroke: '#7e4529', 'stroke-width': 1.6, opacity: 0.6, filter: 'url(#blur1)' }, ct);
+  // creases across the thumb and index
+  function crease(x1, x2, y, bulge, w, o) {
+    path('M' + x1 + ' ' + y + ' Q' + ((x1 + x2) / 2) + ' ' + (y + bulge) + ' ' + x2 + ' ' + (y - 1), { stroke: '#9a5e44', 'stroke-width': w, opacity: o, filter: 'url(#blur1)' }, ct);
+  }
+  crease(thL[2][0], thR[2][0] - 10, thL[2][1] + 2, 6, 1.6, 0.7);
+  crease(thL[1][0], thR[1][0] - 6, thL[1][1] + 2, 6, 1.6, 0.65);
+  crease(IX.left + 2, IX.right, IX.pipY, 4, 1.4, 0.6);
+  crease(IX.left + 2, IX.right, IX.dipY, 3, 1.2, 0.55);
+  path('M266 332 C262 340 258 348 256 358', { stroke: '#9a5e44', 'stroke-width': 1.6, opacity: 0.6, filter: 'url(#blur1)' }, ct);
+  path('M208 444 C232 452 266 450 294 440', { stroke: '#9a5e44', 'stroke-width': 1.6, opacity: 0.6, filter: 'url(#blur1)' }, ct);
+  path('M206 458 C232 466 270 464 296 454', { stroke: '#9a5e44', 'stroke-width': 1.3, opacity: 0.5, filter: 'url(#blur1)' }, ct);
+
+  // ---------- thumb nail sliver (dorsal side), tip highlights, hair ----------
+  const tip = TH.pts[3];
+  el('ellipse', { cx: tip[0] + 12, cy: tip[1] + 4, rx: 4.5, ry: 11, transform: 'rotate(-14 ' + (tip[0] + 12) + ' ' + (tip[1] + 4) + ')', fill: 'url(#nail)', stroke: '#b8897c', 'stroke-width': 0.6 });
+  el('ellipse', { cx: tip[0] + 11, cy: tip[1], rx: 1.3, ry: 4, transform: 'rotate(-14 ' + (tip[0] + 11) + ' ' + tip[1] + ')', fill: '#ffffff', opacity: 0.4 });
+  el('ellipse', { cx: tip[0] - 2, cy: tip[1] - 10, rx: 10, ry: 6, fill: '#fde8d5', opacity: 0.4, filter: 'url(#soft)' });
+  el('ellipse', { cx: 245, cy: IX.tip - 6, rx: 9, ry: 5, fill: '#fde8d5', opacity: 0.35, filter: 'url(#soft)' });
+  const hr = el('g', { fill: 'none', stroke: '#5a3a26', 'stroke-width': 0.8, 'stroke-linecap': 'round', opacity: 0.25, filter: 'url(#blur1)' });
+  [[278, 330], [282, 350], [285, 372], [288, 394], [272, 312], [290, 414]].forEach(h => path('M' + h[0] + ' ' + h[1] + ' q5 -8 4 -14', {}, hr));
+
+  // ---------- signature ----------
+  root = svg;
+  el('rect', { x: 338, y: 488, width: 170, height: 20, rx: 4, fill: '#ffffff', opacity: 0.7 });
+  const sig = el('text', { x: 504, y: 502, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#222' });
+  sig.textContent = '2026-12-17 · opencode-go/glm-5.4 · max';
+
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>

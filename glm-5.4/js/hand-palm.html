@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>hand-palm</title>
+<style>html,body{margin:0;background:#888}svg{display:block}</style>
+</head>
+<body>
+<script>
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 512 512');
+  svg.setAttribute('width', '512');
+  svg.setAttribute('height', '512');
+
+  function el(name, attrs, parent) {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  function path(d, attrs, parent) { return el('path', Object.assign({ d: d }, attrs), parent); }
+  const R = v => Math.round(v * 10) / 10;
+  const P = p => R(p[0]) + ' ' + R(p[1]);
+
+  // ---------- defs ----------
+  const defs = el('defs', {});
+  function lin(id, stops, x1, y1, x2, y2) {
+    const g = el('linearGradient', { id: id, x1: x1, y1: y1, x2: x2, y2: y2 }, defs);
+    stops.forEach(s => el('stop', { offset: s[0], 'stop-color': s[1] }, g));
+  }
+  function blur(id, sd) {
+    const fl = el('filter', { id: id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
+    el('feGaussianBlur', { stdDeviation: sd }, fl);
+  }
+  lin('bg', [[0, '#ece9e4'], [1, '#a9a39b']], 0, 0, 0, 1);
+  lin('skin', [[0, '#f4d2b8'], [0.45, '#e6b897'], [1, '#c68a6b']], 0, 0, 1, 0.15);
+  lin('forearm', [[0, '#e9bb9c'], [0.5, '#d9a385'], [1, '#b87c60']], 0, 0, 1, 0);
+  blur('soft', 5); blur('softer', 12); blur('blur2', 1.6); blur('blur1', 0.7);
+
+  // ---------- finger model: MCP position, spread angles (deg from vertical), phalanx lengths, half-widths ----------
+  // right hand, palm facing viewer: thumb on the viewer's left, little finger on the right
+  const FINGERS = [
+    { name: 'index',  mcp: [190, 282], ang: [-10, -9, -8], len: [72, 46, 34], hw: [19, 18, 14.5, 12] },
+    { name: 'middle', mcp: [242, 272], ang: [-1, 0, 1],    len: [80, 52, 38], hw: [20, 19, 15.5, 13] },
+    { name: 'ring',   mcp: [294, 278], ang: [6, 8, 9],     len: [76, 50, 36], hw: [18.5, 18, 14.5, 12] },
+    { name: 'little', mcp: [342, 298], ang: [14, 17, 18],  len: [58, 38, 28], hw: [15, 15, 12, 10] }
+  ];
+  // thumb: two phalanges, attached low on the palm through the thenar eminence
+  const THUMB = { mcp: [128, 348], ang: [-29, -28, -28], len: [55, 43, 34], hw: [26, 22, 18.5, 14.5] };
+
+  function chain(f) {
+    const pts = [f.mcp];
+    for (let i = 0; i < 3; i++) {
+      const th = f.ang[i] * Math.PI / 180, p = pts[i];
+      pts.push([p[0] + f.len[i] * Math.sin(th), p[1] - f.len[i] * Math.cos(th)]);
+    }
+    return pts;
+  }
+  function normals(pts) {
+    const ns = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
+      ns.push([dy / L, -dx / L]); // points to the -x side (viewer's left) for an upward finger
+    }
+    return ns;
+  }
+  // build edge data for a digit: on-curve joint points on both sides + narrower mid-shaft control points
+  function edges(f) {
+    const pts = chain(f), ns = normals(pts), hw = f.hw;
+    const L = [], Rt = [], Lc = [], Rc = [];
+    for (let i = 0; i < 4; i++) {
+      L.push([pts[i][0] + hw[i] * ns[i][0], pts[i][1] + hw[i] * ns[i][1]]);
+      Rt.push([pts[i][0] - hw[i] * ns[i][0], pts[i][1] - hw[i] * ns[i][1]]);
+    }
+    for (let i = 0; i < 3; i++) {
+      const m = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2], hm = (hw[i] + hw[i + 1]) / 2 - 2.2;
+      Lc.push([m[0] + hm * ns[i][0], m[1] + hm * ns[i][1]]);
+      Rc.push([m[0] - hm * ns[i][0], m[1] - hm * ns[i][1]]);
+    }
+    return { pts: pts, ns: ns, L: L, R: Rt, Lc: Lc, Rc: Rc, hw: hw };
+  }
+  // path fragment along the left edge from MCP to tip (upward)
+  function upLeft(e) {
+    return 'L' + P(e.L[0]) + ' Q' + P(e.Lc[0]) + ' ' + P(e.L[1]) + ' Q' + P(e.Lc[1]) + ' ' + P(e.L[2]) + ' Q' + P(e.Lc[2]) + ' ' + P(e.L[3]);
+  }
+  // path fragment along the right edge from tip to MCP (downward)
+  function downRight(e) {
+    return 'A' + R(e.hw[3]) + ' ' + R(e.hw[3]) + ' 0 0 1 ' + P(e.R[3]) +
+      ' Q' + P(e.Rc[2]) + ' ' + P(e.R[2]) + ' Q' + P(e.Rc[1]) + ' ' + P(e.R[1]) + ' Q' + P(e.Rc[0]) + ' ' + P(e.R[0]);
+  }
+  function web(a, b) { // from finger a's right-MCP point down into the web and up to finger b's left-MCP point
+    const w = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 28];
+    return 'C' + P([a[0] + 1, a[1] + 11]) + ' ' + P([w[0] - 2, w[1] - 5]) + ' ' + P(w) +
+      ' C' + P([w[0] + 2, w[1] - 6]) + ' ' + P([b[0] - 3, b[1] - 10]) + ' ' + P(b);
+  }
+
+  const E = FINGERS.map(edges), T = edges(THUMB);
+
+  // ---------- silhouette ----------
+  let d = 'M166 512 L172 458 C150 446 128 428 116 404 C108 388 104 372 ' + P(T.L[0]);
+  // thumb lower edge up to the tip
+  d += ' Q' + P(T.Lc[0]) + ' ' + P(T.L[1]) + ' Q' + P(T.Lc[1]) + ' ' + P(T.L[2]) + ' Q' + P(T.Lc[2]) + ' ' + P(T.L[3]);
+  d += ' A' + R(T.hw[3]) + ' ' + R(T.hw[3]) + ' 0 0 1 ' + P(T.R[3]);
+  d += ' Q' + P(T.Rc[2]) + ' ' + P(T.R[2]) + ' Q' + P(T.Rc[1]) + ' ' + P(T.R[1]);
+  // thumb-index web: from the thumb's right MCP point to the index's left MCP point
+  d += ' C132 302 146 312 158 318 C166 306 170 296 ' + P(E[0].L[0]);
+  for (let i = 0; i < 4; i++) {
+    d += upLeft(E[i]) + downRight(E[i]);
+    if (i < 3) d += web(E[i].R[0], E[i + 1].L[0]);
+  }
+  // ulnar edge of the palm down to the wrist
+  d += ' C358 312 358 328 358 348 C358 380 352 408 340 430 C334 440 330 450 328 458 L166 458 Z';
+  const HAND = d;
+  const clip = el('clipPath', { id: 'hand' }, defs);
+  path(HAND, {}, clip);
+
+  el('rect', { width: 512, height: 512, fill: 'url(#bg)' });
+  path('M166 512 L172 458 L328 458 L340 512 Z', { fill: 'url(#forearm)' });
+  path(HAND, { fill: 'url(#skin)' });
+
+  // ---------- shading (clipped to the hand) ----------
+  const sh = el('g', { 'clip-path': 'url(#hand)' });
+  // cylindrical stripes along each digit: highlight on the lit side, shadow on the far side
+  function stripe(e, from, to, attrs) {
+    let s = '';
+    for (let i = 0; i < 4; i++) s += (i ? ' L' : 'M') + P([e.pts[i][0] + from * e.hw[i] * e.ns[i][0], e.pts[i][1] + from * e.hw[i] * e.ns[i][1]]);
+    for (let i = 3; i >= 0; i--) s += ' L' + P([e.pts[i][0] + to * e.hw[i] * e.ns[i][0], e.pts[i][1] + to * e.hw[i] * e.ns[i][1]]);
+    return path(s + ' Z', attrs, sh);
+  }
+  E.forEach(e => {
+    stripe(e, 0.15, 0.85, { fill: '#fbe4d0', opacity: 0.5, filter: 'url(#soft)' });
+    stripe(e, -0.95, -0.45, { fill: '#8a5238', opacity: 0.35, filter: 'url(#soft)' });
+  });
+  stripe(T, 0.1, 0.8, { fill: '#fbe4d0', opacity: 0.4, filter: 'url(#soft)' });
+  stripe(T, -0.9, -0.4, { fill: '#8a5238', opacity: 0.35, filter: 'url(#soft)' });
+  // joint shading: knuckle highlights and crease shadows at PIP/DIP
+  const kn = el('g', { fill: '#fde8d5', opacity: 0.35, filter: 'url(#soft)' }, sh);
+  const cs = el('g', { fill: '#7e4529', opacity: 0.3, filter: 'url(#blur2)' }, sh);
+  E.forEach(e => {
+    for (let j = 1; j <= 2; j++) {
+      const p = e.pts[j], a = Math.atan2(e.ns[j][1], e.ns[j][0]) * 180 / Math.PI;
+      el('ellipse', { cx: R(p[0]), cy: R(p[1] + 2), rx: R(e.hw[j] * 0.8), ry: j === 1 ? 9 : 7, transform: 'rotate(' + R(-a - 90) + ' ' + R(p[0]) + ' ' + R(p[1]) + ')' }, kn);
+      el('ellipse', { cx: R(p[0]), cy: R(p[1] + 8), rx: R(e.hw[j] * 0.85), ry: j === 1 ? 3 : 2.5, transform: 'rotate(' + R(-a - 90) + ' ' + R(p[0]) + ' ' + R(p[1]) + ')' }, cs);
+    }
+  });
+  // web shadows
+  [[214, 304], [268, 300], [320, 318], [160, 316]].forEach(w => el('ellipse', { cx: w[0], cy: w[1], rx: 10, ry: 8, fill: '#7e4529', opacity: 0.42, filter: 'url(#soft)' }, sh));
+  // palm hollow, thenar and hypothenar eminences, overall side shading, wrist
+  el('ellipse', { cx: 262, cy: 372, rx: 60, ry: 48, fill: '#8a5238', opacity: 0.22, filter: 'url(#softer)' }, sh);
+  el('ellipse', { cx: 172, cy: 392, rx: 38, ry: 56, fill: '#fde8d5', opacity: 0.5, filter: 'url(#softer)' }, sh);
+  path('M160 320 C176 346 190 392 194 452', { fill: 'none', stroke: '#8a5238', 'stroke-width': 10, opacity: 0.25, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 332, cy: 390, rx: 20, ry: 52, fill: '#fde8d5', opacity: 0.35, filter: 'url(#softer)' }, sh);
+  path('M352 320 C356 360 356 400 344 436', { fill: 'none', stroke: '#7e4529', 'stroke-width': 10, opacity: 0.35, filter: 'url(#soft)' }, sh);
+  el('ellipse', { cx: 360, cy: 260, rx: 30, ry: 120, fill: '#7e4529', opacity: 0.2, filter: 'url(#softer)' }, sh);
+  el('rect', { x: 160, y: 458, width: 180, height: 56, fill: '#7e4529', opacity: 0.25, filter: 'url(#soft)' }, sh);
+
+  // ---------- creases (flexion lines across each joint + palm lines) ----------
+  const cr = el('g', { fill: 'none', stroke: '#9a5e44', 'stroke-linecap': 'round', filter: 'url(#blur1)' });
+  function crease(e, j, w, o) {
+    const p = e.pts[j], n = e.ns[j], a = e.pts[j + 1];
+    const dx = a[0] - p[0], dy = a[1] - p[1], L = Math.hypot(dx, dy), u = [dx / L, dy / L];
+    const l = [p[0] + n[0] * e.hw[j] * 0.8, p[1] + n[1] * e.hw[j] * 0.8], r = [p[0] - n[0] * e.hw[j] * 0.8, p[1] - n[1] * e.hw[j] * 0.8];
+    const m = [p[0] + u[0] * 4, p[1] + u[1] * 4];
+    path('M' + P(l) + ' Q' + P(m) + ' ' + P(r), { 'stroke-width': w, opacity: o }, cr);
+  }
+  E.forEach(e => { crease(e, 0, 1.6, 0.6); crease(e, 1, 1.8, 0.7); crease(e, 2, 1.4, 0.6); });
+  crease(T, 0, 1.8, 0.7); crease(T, 1, 1.6, 0.7);
+  // palm lines: thenar (life), proximal transverse (head), distal transverse (heart)
+  path('M164 320 C178 348 188 392 192 448', { 'stroke-width': 2.2, opacity: 0.75 }, cr);
+  path('M350 352 C304 342 252 332 200 312', { 'stroke-width': 2.2, opacity: 0.7 }, cr);
+  path('M352 320 C300 310 250 302 208 294', { 'stroke-width': 2, opacity: 0.65 }, cr);
+  path('M176 452 C230 462 290 462 326 452', { 'stroke-width': 2, opacity: 0.6 }, cr);
+  path('M182 466 C230 474 290 474 322 466', { 'stroke-width': 1.6, opacity: 0.5 }, cr);
+
+  // ---------- fingertip pads and the free edge of each nail peeking over the pad ----------
+  const digits = E.concat([T]);
+  digits.forEach(e => {
+    const t = e.pts[3], n = e.ns[3], u = [t[0] - e.pts[2][0], t[1] - e.pts[2][1]], L = Math.hypot(u[0], u[1]); u[0] /= L; u[1] /= L;
+    const w = e.hw[3] * 0.6;
+    const a = [t[0] + n[0] * w - u[0] * 4, t[1] + n[1] * w - u[1] * 4], b = [t[0] - n[0] * w - u[0] * 4, t[1] - n[1] * w - u[1] * 4];
+    const m = [t[0] + u[0] * e.hw[3] * 0.75, t[1] + u[1] * e.hw[3] * 0.75];
+    path('M' + P(a) + ' Q' + P(m) + ' ' + P(b), { fill: 'none', stroke: '#f7ece4', 'stroke-width': 1.5, opacity: 0.55, 'stroke-linecap': 'round' });
+    el('ellipse', { cx: R(t[0] - u[0] * 12), cy: R(t[1] - u[1] * 12), rx: R(e.hw[3] * 0.7), ry: R(e.hw[3] * 0.8), fill: '#fde8d5', opacity: 0.35, filter: 'url(#soft)' });
+  });
+
+  // ---------- signature ----------
+  el('rect', { x: 338, y: 488, width: 170, height: 20, rx: 4, fill: '#ffffff', opacity: 0.7 });
+  const sig = el('text', { x: 504, y: 502, 'text-anchor': 'end', 'font-family': 'Helvetica, Arial, sans-serif', 'font-size': 11, fill: '#222' });
+  sig.textContent = '2026-12-17 · opencode-go/glm-5.4 · max';
+
+  document.body.appendChild(svg);
+})();
+</script>
+</body>
+</html>

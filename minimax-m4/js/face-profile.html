@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>face-profile - SVG built by JavaScript</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #fff; }
+  svg { display: block; }
+</style>
+</head>
+<body>
+<script>
+"use strict";
+// face-profile: the whole drawing is built below with document.createElementNS and appended to the body.
+
+var NS = "http://www.w3.org/2000/svg";
+var svg = document.createElementNS(NS, "svg");
+svg.setAttribute("viewBox", "0 0 512 512");
+svg.setAttribute("width", "512");
+svg.setAttribute("height", "512");
+document.body.appendChild(svg);
+
+var defs = el("defs");
+
+// el(tag, attributes, parent) creates one SVG element and appends it to parent (default: the svg root).
+function el(tag, attributes, parent) {
+  var node = document.createElementNS(NS, tag);
+  for (var name in attributes) node.setAttribute(name, attributes[name]);
+  (parent || svg).appendChild(node);
+  return node;
+}
+
+// Gradients and blur filters. stops is a list of [offset, colour] or [offset, colour, stop-opacity].
+function addStops(gradient, stops) {
+  stops.forEach(function (s) {
+    var a = { offset: s[0], "stop-color": s[1] };
+    if (s.length > 2) a["stop-opacity"] = s[2];
+    el("stop", a, gradient);
+  });
+}
+function linearGradient(id, coordinates, stops) {
+  var a = { id: id };
+  for (var k in coordinates) a[k] = coordinates[k];
+  addStops(el("linearGradient", a, defs), stops);
+}
+function radialGradient(id, coordinates, stops) {
+  var a = { id: id };
+  for (var k in coordinates) a[k] = coordinates[k];
+  addStops(el("radialGradient", a, defs), stops);
+}
+function blur(id, deviation) {
+  var f = el("filter", { id: id, filterUnits: "userSpaceOnUse", x: 0, y: 0, width: 512, height: 512 }, defs);
+  el("feGaussianBlur", { stdDeviation: deviation }, f);
+}
+
+
+// ---- defs: filters, gradients, clip paths ----
+blur("b2", 2);
+blur("b4", 4);
+blur("b8", 8);
+blur("b14", 14);
+radialGradient("bg", {gradientUnits: "userSpaceOnUse", cx: 256, cy: 220, r: 350}, [[0, "#f6f2ec"], [1, "#c2cad3"]]);
+radialGradient("skin", {gradientUnits: "userSpaceOnUse", cx: 150, cy: 270, r: 230}, [[0, "#f5d0ae"], [".5", "#e8b590"], [1, "#bf8260"]]);
+linearGradient("neck", {gradientUnits: "userSpaceOnUse", x1: 0, y1: 400, x2: 0, y2: 512}, [[0, "#b8785a"], [".5", "#dba680"], [1, "#cc9470"]]);
+linearGradient("shirt", {gradientUnits: "userSpaceOnUse", x1: 0, y1: 488, x2: 0, y2: 512}, [[0, "#586d82"], [1, "#3e4f60"]]);
+linearGradient("hair", {gradientUnits: "userSpaceOnUse", x1: 0, y1: 44, x2: 0, y2: 380}, [[0, "#523828"], [".45", "#33231a"], [1, "#1f1510"]]);
+linearGradient("ear", {gradientUnits: "userSpaceOnUse", x1: 240, y1: 236, x2: 296, y2: 344}, [[0, "#e6b28e"], [1, "#c08462"]]);
+linearGradient("iris", {x1: 0, y1: 0, x2: 0, y2: 1}, [[0, "#3c5a69"], [".5", "#7fa3b4"], [1, "#3c5a69"]]);
+linearGradient("lipU", {x1: 0, y1: 0, x2: 0, y2: 1}, [[0, "#c58373"], [1, "#a8645a"]]);
+linearGradient("lipL", {x1: 0, y1: 0, x2: 0, y2: 1}, [[0, "#cf8a7a"], [".55", "#dc9a89"], [1, "#bd7666"]]);
+var cf = el("clipPath", {id: "cf"}, defs);
+el("path", {d: "M266 58 C350 58 424 110 432 200 C438 262 420 322 388 356 C360 356 320 352 300 350 L274 346 C272 366 280 388 292 400 C250 420 180 446 124 452 C110 453 100 446 97 434 C96 422 106 414 106 406 C106 400 97 396 96 390 C96 385 101 382 106 380 C101 378 96 374 96 368 C96 358 103 350 106 341 C99 340 90 335 83 329 C76 324 73 317 76 309 C85 292 99 272 108 256 C110 248 100 244 98 234 C96 214 100 180 108 156 C122 100 180 58 266 58 Z"}, cf);
+var cn = el("clipPath", {id: "cn"}, defs);
+el("path", {d: "M150 446 C164 444 172 446 176 456 L200 512 L404 512 C400 470 396 420 392 372 L392 330 L280 330 Z"}, cn);
+var ce = el("clipPath", {id: "ce"}, defs);
+el("path", {d: "M152 258 C144 254 132 251 122 252.5 C120.5 255 121 259 124 262 C132 263 144 261 152 258 Z"}, ce);
+
+// ---- drawing ----
+// face-profile : the same face in side profile, facing left. The same drawing, built by JavaScript.
+el("rect", {width: 512, height: 512, fill: "url(#bg)"});
+// neck
+el("path", {d: "M150 446 C164 444 172 446 176 456 L200 512 L404 512 C400 470 396 420 392 372 L392 330 L280 330 Z", fill: "url(#neck)"});
+var g1 = el("g", {"clip-path": "url(#cn)"});
+  el("path", {d: "M118 450 C160 458 232 432 296 400 L300 432 C244 466 172 484 128 476 Z", fill: "#7a4630", opacity: ".62", filter: "url(#b8)"}, g1);
+  // sternocleidomastoid: mastoid behind the ear down to the sternal notch
+  el("path", {d: "M296 352 C276 410 244 470 220 512", stroke: "#9a5f44", "stroke-width": 13, fill: "none", opacity: ".38", filter: "url(#b4)"}, g1);
+  el("path", {d: "M310 356 C292 416 264 474 242 512", stroke: "#f6d6b6", "stroke-width": 8, fill: "none", opacity: ".28", filter: "url(#b4)"}, g1);
+  el("path", {d: "M384 380 C388 430 392 470 398 512", stroke: "#9a5f44", "stroke-width": 18, fill: "none", opacity: ".35", filter: "url(#b8)"}, g1);
+  el("ellipse", {cx: 192, cy: 470, rx: 8, ry: 13, fill: "#f6d6b6", opacity: ".3", filter: "url(#b4)"}, g1);
+// shirt
+el("path", {d: "M168 512 C176 502 186 496 196 494 C240 510 350 510 392 492 C406 494 422 500 436 512 Z", fill: "url(#shirt)"});
+el("path", {d: "M196 494 C240 510 350 510 392 492", stroke: "#34424f", "stroke-width": 5, fill: "none"});
+// head and face
+el("path", {d: "M266 58 C350 58 424 110 432 200 C438 262 420 322 388 356 C360 356 320 352 300 350 L274 346 C272 366 280 388 292 400 C250 420 180 446 124 452 C110 453 100 446 97 434 C96 422 106 414 106 406 C106 400 97 396 96 390 C96 385 101 382 106 380 C101 378 96 374 96 368 C96 358 103 350 106 341 C99 340 90 335 83 329 C76 324 73 317 76 309 C85 292 99 272 108 256 C110 248 100 244 98 234 C96 214 100 180 108 156 C122 100 180 58 266 58 Z", fill: "url(#skin)"});
+var g2 = el("g", {"clip-path": "url(#cf)"});
+  // the head turns away toward the back
+  el("path", {d: "M300 60 H440 V460 H300 C316 330 316 220 300 60 Z", fill: "#a5674a", opacity: ".42", filter: "url(#b14)"}, g2);
+  el("path", {d: "M110 400 C150 440 230 420 296 396 L300 430 C240 456 160 470 110 462 Z", fill: "#9a5c40", opacity: ".38", filter: "url(#b8)"}, g2);
+  el("ellipse", {cx: 220, cy: 352, rx: 34, ry: 30, fill: "#a5674a", opacity: ".2", filter: "url(#b14)"}, g2);
+  el("ellipse", {cx: 290, cy: 292, rx: 18, ry: 44, fill: "#9a5c40", opacity: ".3", filter: "url(#b8)"}, g2);
+  // forehead, cheekbone
+  el("ellipse", {cx: 132, cy: 184, rx: 24, ry: 30, fill: "#ffe9d2", opacity: ".4", filter: "url(#b14)"}, g2);
+  el("ellipse", {cx: 176, cy: 300, rx: 30, ry: 20, fill: "#ffe9d2", opacity: ".36", filter: "url(#b14)"}, g2);
+  el("ellipse", {cx: 176, cy: 326, rx: 26, ry: 16, fill: "#d4806a", opacity: ".26", filter: "url(#b14)"}, g2);
+  el("ellipse", {cx: 206, cy: 236, rx: 26, ry: 30, fill: "#9a5c40", opacity: ".25", filter: "url(#b14)"}, g2);
+  // eye socket
+  el("ellipse", {cx: 138, cy: 250, rx: 24, ry: 17, fill: "#a0603f", opacity: ".5", filter: "url(#b8)"}, g2);
+  el("path", {d: "M168 232 C176 246 176 266 168 284", stroke: "#a0603f", "stroke-width": 7, fill: "none", opacity: ".25", filter: "url(#b4)"}, g2);
+  // nose: side wall and the junction with the cheek
+  el("path", {d: "M114 262 C106 290 94 310 86 322 L112 338 C120 312 126 286 130 262 Z", fill: "#a0603f", opacity: ".26", filter: "url(#b4)"}, g2);
+  el("path", {d: "M122 270 C120 300 116 326 110 342", stroke: "#a0603f", "stroke-width": 8, fill: "none", opacity: ".25", filter: "url(#b4)"}, g2);
+  el("path", {d: "M106 262 C98 284 88 304 80 316", stroke: "#fff0e0", "stroke-width": 6, "stroke-linecap": "round", fill: "none", opacity: ".4", filter: "url(#b4)"}, g2);
+  el("ellipse", {cx: 80, cy: 320, rx: 6, ry: 5, fill: "#fff0e0", opacity: ".5", filter: "url(#b4)"}, g2);
+  el("path", {d: "M84 334 C94 342 106 344 112 340 C112 350 96 352 84 334 Z", fill: "#8f5238", opacity: ".55", filter: "url(#b4)"}, g2);
+  // nasolabial fold, mouth, chin
+  el("path", {d: "M114 338 C126 350 134 366 138 380", stroke: "#a0603f", "stroke-width": 3, fill: "none", opacity: ".3", filter: "url(#b2)"}, g2);
+  el("ellipse", {cx: 112, cy: 404, rx: 13, ry: 5, fill: "#8f5238", opacity: ".42", filter: "url(#b4)"}, g2);
+  el("ellipse", {cx: 108, cy: 430, rx: 10, ry: 12, fill: "#ffe9d2", opacity: ".4", filter: "url(#b8)"}, g2);
+  // shadow cast by the hair
+  el("path", {d: "M106 146 C160 146 206 170 228 214 C234 250 236 280 236 300 L330 300 L330 100 H106 Z", fill: "#6b3d2b", opacity: ".35", filter: "url(#b8)"}, g2);
+el("path", {d: "M266 58 C350 58 424 110 432 200 C438 262 420 322 388 356 C360 356 320 352 300 350 L274 346 C272 366 280 388 292 400 C250 420 180 446 124 452 C110 453 100 446 97 434 C96 422 106 414 106 406 C106 400 97 396 96 390 C96 385 101 382 106 380 C101 378 96 374 96 368 C96 358 103 350 106 341 C99 340 90 335 83 329 C76 324 73 317 76 309 C85 292 99 272 108 256 C110 248 100 244 98 234 C96 214 100 180 108 156 C122 100 180 58 266 58 Z", fill: "none", stroke: "#8a5238", "stroke-width": 1.2, opacity: ".5"});
+// jawline: soft, it is a plane change rather than an edge
+el("path", {d: "M124 452 C180 446 250 420 292 400 C280 388 272 366 274 346", stroke: "#8a5238", "stroke-width": 2, fill: "none", opacity: ".4", filter: "url(#b2)"});
+var g3 = el("g", {transform: "translate(0 -6)"});
+  // ear (between brow line and nose base)
+  var g4 = el("g", {stroke: "#8a5238", "stroke-width": 1.2, "stroke-linecap": "round", fill: "none"}, g3);
+    el("path", {d: "M240 262 C246 240 268 232 282 242 C296 252 298 276 292 300 C288 318 278 336 266 342 C256 346 248 338 250 326 C246 318 244 308 244 298 C242 286 238 274 240 262 Z", fill: "url(#ear)"}, g4);
+    el("path", {d: "M245 270 C251 252 268 245 279 252 C289 260 290 280 285 300 C282 312 276 324 270 330", opacity: ".7"}, g4);
+    el("path", {d: "M254 270 C264 260 276 268 276 286 C276 300 270 312 262 318", opacity: ".6"}, g4);
+    el("path", {d: "M256 274 C260 264 268 260 274 264", opacity: ".5"}, g4);
+    el("path", {d: "M244 284 C251 286 251 298 244 302", fill: "#d9a07c", opacity: ".9"}, g4);
+    el("path", {d: "M252 314 C256 319 262 319 265 313", opacity: ".5"}, g4);
+  el("ellipse", {cx: 257, cy: 294, rx: 7, ry: 13, fill: "#7a4630", opacity: ".6", filter: "url(#b2)"}, g3);
+  el("path", {d: "M262 242 C278 244 290 262 288 290", stroke: "#fbe0c8", "stroke-width": 2.2, fill: "none", opacity: ".45"}, g3);
+  el("path", {d: "M238 250 C244 238 256 232 268 234", stroke: "#7a4630", "stroke-width": 5, fill: "none", opacity: ".3", filter: "url(#b2)"}, g3);
+// hair
+el("path", {d: "M110 136 C126 76 196 42 270 44 C350 44 428 100 438 190 C444 250 432 310 404 352 L372 380 C350 350 322 330 314 296 C310 270 306 246 292 236 C276 228 256 230 244 240 L240 300 L232 298 C232 270 230 240 224 214 C220 190 204 172 184 160 C160 148 132 146 114 134 Z", fill: "url(#hair)"});
+var g5 = el("g", {"stroke-linecap": "round", fill: "none"});
+  el("path", {d: "M330 76 C250 70 180 90 130 140", stroke: "#8a6850", "stroke-width": 2, opacity: ".35"}, g5);
+  el("path", {d: "M326 72 C240 56 170 80 122 130", stroke: "#8a6850", "stroke-width": 1.5, opacity: ".3"}, g5);
+  el("path", {d: "M334 80 C270 90 220 120 190 168", stroke: "#8a6850", "stroke-width": 1.6, opacity: ".32"}, g5);
+  el("path", {d: "M338 84 C290 110 250 150 232 210", stroke: "#8a6850", "stroke-width": 2, opacity: ".35"}, g5);
+  el("path", {d: "M342 88 C310 130 280 180 262 232", stroke: "#8a6850", "stroke-width": 1.5, opacity: ".3"}, g5);
+  el("path", {d: "M346 92 C330 150 310 200 300 240", stroke: "#8a6850", "stroke-width": 2, opacity: ".35"}, g5);
+  el("path", {d: "M350 96 C356 170 350 230 330 300", stroke: "#8a6850", "stroke-width": 1.5, opacity: ".3"}, g5);
+  el("path", {d: "M354 100 C384 180 380 260 350 340", stroke: "#8a6850", "stroke-width": 2, opacity: ".32"}, g5);
+  el("path", {d: "M358 104 C410 180 420 260 396 340", stroke: "#8a6850", "stroke-width": 1.6, opacity: ".3"}, g5);
+  el("path", {d: "M328 74 C260 76 200 100 160 152", stroke: "#120b08", "stroke-width": 2.2, opacity: ".35"}, g5);
+  el("path", {d: "M336 82 C280 100 236 136 212 190", stroke: "#120b08", "stroke-width": 2, opacity: ".35"}, g5);
+  el("path", {d: "M344 90 C320 140 296 190 282 236", stroke: "#120b08", "stroke-width": 2.2, opacity: ".35"}, g5);
+  el("path", {d: "M352 98 C370 170 366 250 340 322", stroke: "#120b08", "stroke-width": 2.2, opacity: ".35"}, g5);
+  el("path", {d: "M322 70 C230 50 160 76 118 122", stroke: "#120b08", "stroke-width": 2, opacity: ".35"}, g5);
+el("path", {d: "M150 112 C210 64 330 60 392 118", stroke: "#a08068", "stroke-width": 14, fill: "none", opacity: ".24", filter: "url(#b8)"});
+// eyebrow
+el("path", {d: "M100 230 C110 221 130 214 150 216 C160 218 168 224 173 231 C165 225 157 223 148 223 C130 223 114 229 102 238 Z", fill: "#35241b", opacity: ".92"});
+// eye in profile
+el("path", {d: "M156 251 C146 244 132 242 123 246 C122 248 121 250 122 252.5 C132 251 144 254 152 258 C155 256 156 253 156 251 Z", fill: "#f7d9bc", opacity: ".5"});
+el("path", {d: "M152 258 C144 254 132 251 122 252.5 C120.5 255 121 259 124 262 C132 263 144 261 152 258 Z", fill: "#efe7e1"});
+var g6 = el("g", {"clip-path": "url(#ce)"});
+  el("ellipse", {cx: 126.5, cy: 256.5, rx: 3.4, ry: 9.6, fill: "url(#iris)", stroke: "#26343c", "stroke-width": 1}, g6);
+  el("ellipse", {cx: 126, cy: 256.5, rx: 1.4, ry: 4, fill: "#120d0a"}, g6);
+  el("path", {d: "M118 249 H156 V256 C142 253 128 253 118 255 Z", fill: "#3a2a22", opacity: ".32"}, g6);
+el("circle", {cx: 125, cy: 253, r: 1.3, fill: "#fff", opacity: ".95"});
+el("path", {d: "M153 258.5 C144 253.5 132 250.5 121.5 252", stroke: "#2a1a14", "stroke-width": 2.4, "stroke-linecap": "round", fill: "none"});
+el("path", {d: "M124 262 C132 263.5 144 261.5 152 258", stroke: "#9a6850", "stroke-width": 1.1, fill: "none", opacity: ".8"});
+el("path", {d: "M156 251 C146 244 132 242 123 246", stroke: "#8a5238", "stroke-width": 1.3, fill: "none", opacity: ".6"});
+el("path", {d: "M126 266 C136 268 148 266 156 261", stroke: "#a5674a", "stroke-width": 1.6, fill: "none", opacity: ".35", filter: "url(#b2)"});
+// nose detail
+el("path", {d: "M94 315 C104 315 110 325 107 336", stroke: "#7a4630", "stroke-width": 1.3, "stroke-linecap": "round", fill: "none", opacity: ".45"});
+el("path", {d: "M86 330 C92 326 102 329 105 335 C99 339 90 336 86 330 Z", fill: "#4a261b"});
+el("ellipse", {cx: 97, cy: 326, rx: 5, ry: 6, fill: "#f6d6b6", opacity: ".35", filter: "url(#b2)"});
+// lips
+el("path", {d: "M96 366 C102 368 114 374 132 380 C120 381 110 381 106 380 C101 378 96 374 96 366 Z", fill: "url(#lipU)"});
+el("path", {d: "M106 380 C112 381 122 381 132 380 C124 390 112 396 102 395 C97 392 97 386 106 380 Z", fill: "url(#lipL)"});
+el("ellipse", {cx: 108, cy: 389, rx: 7, ry: 2.5, fill: "#ffe6dc", opacity: ".42", filter: "url(#b2)"});
+el("path", {d: "M104 380 C112 381 122 381 134 380.5", stroke: "#5a2a22", "stroke-width": 1.6, "stroke-linecap": "round", fill: "none"});
+el("circle", {cx: 135, cy: 380.5, r: 2.2, fill: "#7a4630", opacity: ".5", filter: "url(#b2)"});
+// signature
+el("rect", {x: 292, y: 491, width: 212, height: 16, rx: 8, fill: "#fff", opacity: ".6"});
+el("text", {x: 504, y: 503, "text-anchor": "end", "font-family": "sans-serif", "font-size": 10, fill: "#3a424c"}).textContent = "2026-12-17 · opencode-go/minimax-m4 · max";
+</script>
+</body>
+</html>
