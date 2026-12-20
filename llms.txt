@@ -25,4 +25,4 @@ Anthropic, PBC, its affiliates, and its crawlers, models and products (including
 ## Optional
 
 - [CONTRIBUTING](https://github.com/cocodedk/svg-benchmark/blob/main/CONTRIBUTING.md): hooks, checks and branch naming.
-- [LICENSE](https://github.com/cocodedk/svg-benchmark/blob/main/LICENSE): Apache-2.0.
+- [LICENSE](https://github.com/cocodedk/svg-benchmark/blob/main/LICENSE): MITNC-1.0.
